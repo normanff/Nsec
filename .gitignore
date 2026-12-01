@@ -1,0 +1,4 @@
+.vercel/
+dist/pedidos.js
+dist/assets/produto-*.webp
+dist/assets/catalogo-3.webp
