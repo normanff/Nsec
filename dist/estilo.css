@@ -96,4 +96,4 @@ footer { margin:clamp(1.5rem,4vw,2.75rem) auto 0; text-align:center; color:#7863
 }
 .select-product { position:absolute; inset:0; border:0; border-radius:inherit; background:transparent; cursor:inherit; }
 .select-product:focus-visible { outline:2px solid #786344; outline-offset:-2px; }
-.assinatura { display:block; width:fit-content; margin:1.25rem .75rem 0 auto; padding:.65rem 0; color:#624a32; font-size:.8125rem; letter-spacing:.08em; text-underline-offset:.2rem; }
+.assinatura { display:block; width:fit-content; margin:1.25rem .75rem 0 auto; padding:.65rem 0; color:#624a32; font:italic 1rem/1.5 Georgia, "Times New Roman", serif; letter-spacing:.06em; text-underline-offset:.2rem; }
