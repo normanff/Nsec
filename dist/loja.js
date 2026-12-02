@@ -26,7 +26,7 @@ function showProducts() {
   }
   for (const filter of filters) filter.setAttribute("aria-pressed", String(filter.dataset.filter === category));
   byId("results").textContent = count ? count + (count === 1 ? " produto" : " produtos") : "Nenhum produto encontrado.";
-  byId("clear").hidden = count !== 0;
+  byId("clear").hidden = category === "Todos" && !byId("query").value && byId("sort").value === "original";
 }
 filters.forEach(filter => filter.onclick = () => {
   category = filter.dataset.filter;
@@ -37,8 +37,21 @@ byId("clear").onclick = () => {
   category = "Todos";
   byId("query").value = "";
   showProducts();
+  byId("sort").value = "original";
+  sortProducts();
   byId("query").focus();
 };
+
+const orderByName = new Intl.Collator("pt-BR", { sensitivity: "base" });
+function sortProducts() {
+  const mode = byId("sort").value;
+  const ordered = [...products.values()];
+  if (mode === "name") ordered.sort((a,b) => orderByName.compare(a.name,b.name));
+  if (mode === "low" || mode === "high") ordered.sort((a,b) => (a.cents-b.cents) * (mode === "low" ? 1 : -1));
+  document.querySelector("#colecao .grid").append(...ordered.map(product => product.card));
+  showProducts();
+}
+byId("sort").onchange = sortProducts;
 
 const storageKey = "bruno.sacola.v1";
 function readBag() {
@@ -59,9 +72,13 @@ function announce(message) {
   noticeTimer = setTimeout(() => { byId("notice").textContent = ""; }, 2600);
 }
 function change(id, quantity) {
+  if (!Number.isSafeInteger(quantity) || quantity < 0) return;
   if (quantity > 999) return announce("Limite de 999 unidades por produto.");
   if (quantity > 0) bag.set(id, quantity);
   else bag.delete(id);
+  saveBag();
+}
+function saveBag() {
   try { localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(bag))); }
   catch { announce("A sacola está disponível apenas nesta sessão."); }
   renderBag();
@@ -80,7 +97,7 @@ function renderBag() {
   list.replaceChildren();
   let units = 0;
   let subtotal = 0;
-  const message = ["Olá! Gostaria de fazer este pedido:", ""];
+  const message = ["Olá! Montei esta sacola no Catálogo Bruno:", ""];
   for (const [id, qty] of bag) {
     const product = products.get(id);
     units += qty;
@@ -108,13 +125,15 @@ function renderBag() {
     list.append(row);
     message.push(qty + " × " + product.name + " (" + formatPrice(product.cents) + " cada) — " + price.textContent);
   }
-  if (!units) list.textContent = "Sua sacola está vazia.";
+  if (!units) list.textContent = "Sua sacola está vazia. Escolha um produto na coleção para começar.";
+  byId("empty-bag").hidden = !units;
   byId("badge").textContent = units;
   byId("subtotal").textContent = formatPrice(subtotal);
-  message.push("", "Subtotal dos produtos: " + formatPrice(subtotal));
+  message.push("", "Total dos produtos: " + formatPrice(subtotal), "Pode confirmar a disponibilidade, as formas de pagamento e a entrega?");
   const checkout = byId("checkout");
   checkout.hidden = units === 0;
-  checkout.href = byId("whatsapp").href + "?text=" + encodeURIComponent(message.join("\n"));
+  if (!units) checkout.removeAttribute("href");
+  else checkout.href = byId("whatsapp").href + "?text=" + encodeURIComponent(message.join("\n"));
   if (previousRow) {
     const next = list.querySelector('[data-id="' + previousRow.dataset.id + '"] [data-action="' + focused.dataset.action + '"]:enabled');
     (next || list.querySelector("button") || byId("continue")).focus();
@@ -127,11 +146,92 @@ byId("lines").onclick = event => {
   const qty = bag.get(id);
   change(id, button.dataset.action === "remove" ? 0 : qty + (button.dataset.action === "plus" ? 1 : -1));
 };
+function addProduct(id, amount) {
+  if (!Number.isSafeInteger(amount) || amount < 1) return false;
+  const quantity = (bag.get(id) || 0) + amount;
+  if (quantity > 999) {
+    announce("Limite de 999 unidades por produto.");
+    return false;
+  }
+  announce(products.get(id).name + " adicionado à sacola.");
+  change(id, quantity);
+  return true;
+}
+function activateCard(card, id) {
+  const product = products.get(id);
+  const details = control("Ver detalhes", "Ver detalhes de " + product.name, "detail");
+  details.className = "details-link";
+  card.querySelector(".add").before(details);
+  details.onclick = () => openDetails(id);
+  card.querySelector(".add").onclick = () => addProduct(id, 1);
+}
 for (const [id, product] of products) {
-  product.card.querySelector(".add").onclick = () => {
-    announce(product.name + " adicionado à sacola.");
-    change(id, (bag.get(id) || 0) + 1);
-  };
+  if (product.card.hasAttribute("data-featured")) {
+    const featured = product.card.cloneNode(true);
+    featured.removeAttribute("id");
+    document.querySelector(".feature-grid").append(featured);
+    activateCard(featured, id);
+  }
+  activateCard(product.card, id);
+}
+const detail = byId("detail");
+let selected;
+function openDetails(id) {
+  const product = products.get(id);
+  selected = id;
+  byId("detail-photo").src = product.image;
+  byId("detail-photo").alt = product.name;
+  byId("detail-name").textContent = product.name;
+  byId("detail-category").textContent = product.card.dataset.category;
+  byId("detail-price").textContent = formatPrice(product.cents);
+  byId("detail-spec").textContent = [product.card.querySelector(".spec").textContent,
+    product.card.dataset.volume].filter(Boolean).join(" · ");
+  byId("detail-qty").setCustomValidity("");
+  byId("detail-qty").value = 1;
+  detail.showModal();
+}
+function closeDetails() {
+  if (detail.classList.contains("leaving")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return detail.close();
+  detail.classList.add("leaving");
+  setTimeout(() => { detail.classList.remove("leaving"); detail.close(); }, 150);
+}
+byId("detail-close").onclick = closeDetails;
+detail.oncancel = event => { event.preventDefault(); closeDetails(); };
+byId("detail-qty").oninput = () => byId("detail-qty").setCustomValidity("");
+byId("detail-form").onsubmit = event => {
+  event.preventDefault();
+  if (addProduct(selected, byId("detail-qty").valueAsNumber)) closeDetails();
+  else {
+    byId("detail-qty").setCustomValidity("A sacola comporta até 999 unidades por produto.");
+    byId("detail-qty").reportValidity();
+  }
+};
+byId("empty-bag").onclick = () => {
+  if (confirm("Remover todos os produtos da sacola?")) {
+    bag.clear();
+    saveBag();
+    byId("continue").focus();
+  }
+};
+function textElement(tag, value) {
+  const el = document.createElement(tag);
+  el.textContent = value;
+  return el;
+}
+for (const info of comercial.informacoes) {
+  const tile = document.createElement("div");
+  tile.append(textElement("h3",info.titulo),textElement("p",info.texto));
+  byId("policies").append(tile);
+}
+for (const review of comercial.avaliacoes) {
+  if (review.autorizada !== true || !review.nome || !review.depoimento ||
+      !Number.isInteger(review.nota) || review.nota < 1 || review.nota > 5) continue;
+  const quote = document.createElement("figure");
+  quote.append(textElement("blockquote",review.depoimento),textElement("figcaption",
+    [review.nome,review.nota + "/5",review.data].filter(Boolean).join(" · ")));
+  byId("quotes").append(quote);
+  byId("reviews").hidden = false;
 }
 const dialog = byId("bag");
 byId("open").onclick = () => dialog.showModal();
