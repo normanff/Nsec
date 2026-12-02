@@ -157,8 +157,36 @@ function addProduct(id, amount) {
   change(id, quantity);
   return true;
 }
+const favoritesKey = "bruno.favoritos.v1";
+function readFavorites() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(favoritesKey) || "[]");
+    return new Set(Array.isArray(ids) ? ids.filter(id => products.has(id)) : []);
+  } catch { return new Set(); }
+}
+let favorites = readFavorites();
+function paintFavorite(button, id) {
+  const saved = favorites.has(id);
+  button.textContent = saved ? "♥" : "♡";
+  button.setAttribute("aria-pressed", String(saved));
+}
 function activateCard(card, id) {
   const product = products.get(id);
+  const media = document.createElement("div");
+  media.className = "card-media";
+  const photo = card.querySelector("img");
+  photo.before(media);
+  media.append(photo);
+  const favorite = control("", "Favoritar " + product.name, "favorite");
+  favorite.className = "heart";
+  paintFavorite(favorite, id);
+  favorite.onclick = () => {
+    if (favorites.has(id)) favorites.delete(id);
+    else favorites.add(id);
+    try { localStorage.setItem(favoritesKey, JSON.stringify([...favorites])); } catch {}
+    for (const button of document.querySelectorAll('article[data-id="' + id + '"] .heart')) paintFavorite(button, id);
+  };
+  media.append(favorite);
   const details = control("Ver detalhes", "Ver detalhes de " + product.name, "detail");
   details.className = "details-link";
   card.querySelector(".add").before(details);
