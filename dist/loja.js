@@ -15,18 +15,25 @@ for (const card of document.querySelectorAll("article[data-id]")) {
 
 const filters = [...document.querySelectorAll("[data-filter]")];
 let category = "Todos";
+let onlyFavorites = false;
+byId("only-favorites").onclick = () => {
+  onlyFavorites = !onlyFavorites;
+  showProducts();
+};
 function showProducts() {
   const words = normalize(byId("query").value).split(/\s+/);
   let count = 0;
   for (const {card, search} of products.values()) {
     const matches = (category === "Todos" || category === card.dataset.category) &&
-      words.every(word => search.includes(word));
+      (!onlyFavorites || favorites.has(card.dataset.id)) && words.every(word => search.includes(word));
     card.hidden = !matches;
     if (matches) count++;
   }
   for (const filter of filters) filter.setAttribute("aria-pressed", String(filter.dataset.filter === category));
   byId("results").textContent = count ? count + (count === 1 ? " produto" : " produtos") : "Nenhum produto encontrado.";
-  byId("clear").hidden = category === "Todos" && !byId("query").value && byId("sort").value === "original";
+  byId("only-favorites").setAttribute("aria-pressed", String(onlyFavorites));
+  if (!count && onlyFavorites && !favorites.size) byId("results").textContent = "Marque o coração de um produto para vê-lo aqui.";
+  byId("clear").hidden = !onlyFavorites && category === "Todos" && !byId("query").value && byId("sort").value === "original";
 }
 filters.forEach(filter => filter.onclick = () => {
   category = filter.dataset.filter;
@@ -35,6 +42,7 @@ filters.forEach(filter => filter.onclick = () => {
 byId("query").oninput = showProducts;
 byId("clear").onclick = () => {
   category = "Todos";
+  onlyFavorites = false;
   byId("query").value = "";
   showProducts();
   byId("sort").value = "original";
@@ -185,6 +193,7 @@ function activateCard(card, id) {
     else favorites.add(id);
     try { localStorage.setItem(favoritesKey, JSON.stringify([...favorites])); } catch {}
     for (const button of document.querySelectorAll('article[data-id="' + id + '"] .heart')) paintFavorite(button, id);
+    if (onlyFavorites) showProducts();
   };
   media.append(favorite);
   const details = control("Ver detalhes", "Ver detalhes de " + product.name, "detail");

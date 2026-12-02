@@ -157,3 +157,7 @@ article .details-link { color:#675e58;font-size:.875rem; }
 .bag-icon { width:.9rem;height:.83rem;flex:none;position:relative;border:1.5px solid currentColor;border-radius:2px;margin-top:.18rem; }
 .bag-icon::before { content:"";position:absolute;width:.38rem;height:.3rem;left:50%;bottom:100%;transform:translateX(-50%);border:1.4px solid currentColor;border-bottom:0;border-radius:.35rem .35rem 0 0; }
 @media(max-width:39.99rem) { .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem; } .feature-grid article:last-child:nth-child(odd) { grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1rem;align-items:center; } .feature-grid article:last-child:nth-child(odd) .card-media { grid-row:1/span 7; } }
+@font-face { font-family:Moduley;src:url("assets/fonts/moduley.otf") format("opentype");font-display:swap; }
+@font-face { font-family:"Romance Delighter";src:url("assets/fonts/romance-delighter.ttf") format("truetype");font-display:swap; }
+.brand { font-family:Moduley,Georgia,serif;letter-spacing:normal; }
+h1 em { font-family:"Romance Delighter",Georgia,serif;font-style:normal;letter-spacing:normal; }
