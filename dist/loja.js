@@ -143,7 +143,10 @@ function renderBag() {
     list.append(row);
     message.push(qty + " × " + product.name + " (" + formatPrice(product.cents) + " cada) — " + price.textContent);
   }
-  if (!units) list.textContent = "Sua sacola está vazia. Escolha um produto na coleção para começar.";
+  byId("bag-count").textContent = "(" + units + (units === 1 ? " item)" : " itens)");
+  byId("bag-empty").hidden = units > 0;
+  list.hidden = !units;
+  document.querySelector(".bag-foot").hidden = !units;
   byId("empty-bag").hidden = !units;
   byId("badge").textContent = units;
   byId("subtotal").textContent = formatPrice(subtotal);
@@ -154,7 +157,7 @@ function renderBag() {
   else checkout.href = byId("whatsapp").href + "?text=" + encodeURIComponent(message.join("\n"));
   if (previousRow) {
     const next = list.querySelector('[data-id="' + previousRow.dataset.id + '"] [data-action="' + focused.dataset.action + '"]:enabled');
-    (next || list.querySelector("button") || byId("continue")).focus();
+    (next || list.querySelector("button") || byId("bag-explore")).focus();
   }
 }
 byId("lines").onclick = event => {
@@ -288,6 +291,14 @@ for (const review of comercial.avaliacoes) {
   byId("reviews").hidden = false;
 }
 const dialog = byId("bag");
+byId("bag-explore").onclick = () => {
+  dialog.close();
+  onlyFavorites = false;
+  category = "Todos";
+  byId("query").value = "";
+  showProducts();
+  byId("colecao").focus({preventScroll:true});
+};
 byId("open").onclick = () => dialog.showModal();
 byId("close").onclick = byId("continue").onclick = () => dialog.close();
 window.addEventListener("storage", event => {
@@ -305,3 +316,14 @@ window.addEventListener("storage", event => {
   }
 });
 renderBag();
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("section-enter");
+      observer.unobserve(entry.target);
+    }
+  });
+  for (const heading of document.querySelectorAll("main section h2")) observer.observe(heading);
+}
