@@ -20,7 +20,17 @@ byId("only-favorites").onclick = () => {
   onlyFavorites = !onlyFavorites;
   showProducts();
 };
+const headerFavorites = byId("header-favorites");
+headerFavorites.onclick = () => {
+  onlyFavorites = true;
+  category = "Todos";
+  byId("query").value = "";
+  showProducts();
+  byId("only-favorites").focus({preventScroll:true});
+  byId("colecao").scrollIntoView();
+};
 function showProducts() {
+  headerFavorites.setAttribute("aria-pressed", String(onlyFavorites));
   const words = normalize(byId("query").value).split(/\s+/);
   let count = 0;
   for (const {card, search} of products.values()) {
@@ -173,6 +183,12 @@ function readFavorites() {
   } catch { return new Set(); }
 }
 let favorites = readFavorites();
+function updateFavoriteCount() {
+  const count = favorites.size;
+  byId("favorite-count").textContent = count;
+  headerFavorites.setAttribute("aria-label", "Ver favoritos, " + count + (count === 1 ? " produto" : " produtos"));
+}
+updateFavoriteCount();
 function paintFavorite(button, id) {
   const saved = favorites.has(id);
   button.textContent = saved ? "♥" : "♡";
@@ -193,6 +209,7 @@ function activateCard(card, id) {
     else favorites.add(id);
     try { localStorage.setItem(favoritesKey, JSON.stringify([...favorites])); } catch {}
     for (const button of document.querySelectorAll('article[data-id="' + id + '"] .heart')) paintFavorite(button, id);
+    updateFavoriteCount();
     if (onlyFavorites) showProducts();
   };
   media.append(favorite);
@@ -274,6 +291,14 @@ const dialog = byId("bag");
 byId("open").onclick = () => dialog.showModal();
 byId("close").onclick = byId("continue").onclick = () => dialog.close();
 window.addEventListener("storage", event => {
+  if (event.key === favoritesKey || event.key === null) {
+    favorites = readFavorites();
+    updateFavoriteCount();
+    for (const button of document.querySelectorAll("article[data-id] .heart")) {
+      paintFavorite(button, button.closest("article").dataset.id);
+    }
+    showProducts();
+  }
   if (event.key === storageKey || event.key === null) {
     bag = readBag();
     renderBag();
