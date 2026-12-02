@@ -1,6 +1,21 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const millisecondsPerTurn = 120000;
 
+let scrolling = false;
+let scrollTimer;
+const motionControllers = [];
+window.addEventListener("scroll", () => {
+  if (!scrolling) {
+    scrolling = true;
+    motionControllers.forEach(schedule => schedule());
+  }
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => {
+    scrolling = false;
+    motionControllers.forEach(schedule => schedule());
+  }, 120);
+}, { passive: true });
+
 function mountCarousel(section) {
   const ring = section.querySelector("ul");
   const cards = Array.from(ring.children);
@@ -103,7 +118,7 @@ function mountCarousel(section) {
   function schedule() {
     cancelAnimationFrame(frame);
     previousTime = undefined;
-    if (!drag && !reducedMotion.matches && visible && !document.hidden) {
+    if (!drag && !scrolling && !reducedMotion.matches && visible && !document.hidden) {
       frame = requestAnimationFrame(tick);
     }
   }
@@ -159,9 +174,11 @@ function mountCarousel(section) {
   viewport.onpointercancel = finishDrag;
   viewport.onlostpointercapture = finishDrag;
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry.intersectionRatio >= .25;
+    viewport.classList.toggle("in-view", visible);
     schedule();
   }, { threshold: .25 }).observe(viewport);
+  motionControllers.push(schedule);
   document.addEventListener("visibilitychange", schedule);
   reducedMotion.addEventListener("change", schedule);
   function resize() {
@@ -176,21 +193,29 @@ document.querySelectorAll("main section").forEach(mountCarousel);
 function trackCategory(menu) {
   const links = Array.from(menu.querySelectorAll("a"));
   const headings = links.map(link => document.querySelector(link.hash));
+  let offsets = [];
+  let current = -1;
   function update() {
-    const threshold = menu.offsetHeight + window.innerHeight * .22;
-    const index = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= threshold);
+    const index = Math.max(0, offsets.findLastIndex(top => top <= window.scrollY));
+    if (index === current) return;
+    current = index;
     links.forEach((link, i) => {
       if (i === Math.max(0, index)) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
   }
   function measure() {
-    document.documentElement.style.setProperty("--altura-menu", menu.offsetHeight + "px");
+    const height = menu.offsetHeight;
+    const threshold = height + window.innerHeight * .22;
+    offsets = headings.map(heading => heading.getBoundingClientRect().top + window.scrollY - threshold);
+    document.documentElement.style.setProperty("--altura-menu", height + "px");
     update();
   }
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", measure);
-  new ResizeObserver(measure).observe(menu);
+  const observer = new ResizeObserver(measure);
+  observer.observe(menu);
+  headings.forEach(heading => observer.observe(heading.parentElement));
   measure();
 }
 trackCategory(document.querySelector(".categorias"));
