@@ -251,6 +251,7 @@ function openDetails(id) {
   byId("detail-name").textContent = product.name;
   byId("detail-category").textContent = product.card.dataset.category;
   byId("detail-price").textContent = formatPrice(product.cents);
+  byId("detail-description").textContent = product.card.dataset.description || "";
   byId("detail-spec").textContent = [product.card.querySelector(".spec").textContent,
     product.card.dataset.volume].filter(Boolean).join(" · ");
   byId("detail-qty").setCustomValidity("");
