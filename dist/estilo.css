@@ -298,3 +298,23 @@ footer .brand img { display:block; width:7rem; height:auto; filter:brightness(0)
   object-fit:cover;
   mask-image:linear-gradient(to right,transparent,#000 28%,#000 72%,transparent);
 }
+
+/* Navegação da coleção */
+.collection-head { align-items:center; gap:1rem 2rem; margin-bottom:1.2rem; }
+.collection-head h2 { color:#452718; font-size:clamp(2.45rem,4.6vw,4rem); }
+.collection .search { position:relative; width:100%; }
+.collection .search::before,.collection .search::after { content:""; position:absolute; pointer-events:none; color:#7d6350; }
+.collection .search::before { top:50%; left:1rem; width:.75rem; height:.75rem; border:1.5px solid; border-radius:50%; transform:translateY(-65%); }
+.collection .search::after { top:calc(50% + .27rem); left:1.72rem; width:.42rem; height:1.5px; background:currentColor; transform:rotate(45deg); }
+.collection .search input { padding-left:2.65rem; border-radius:1rem; background:#fffdf9; }
+.collection-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.7rem 1.2rem; padding-block:1rem; border-block:1px solid var(--line); }
+.collection-toolbar .filters,.collection-toolbar .tools { margin:0; }
+.collection-toolbar .filters { gap:.35rem; }
+.collection-toolbar .filters button { padding-inline:.8rem; background:#fffcf8; color:#584235; }
+.collection-toolbar .filters button:hover { border-color:#ae8973; }
+.collection-toolbar .filters [aria-pressed=true] { background:#502e1c; border-color:#502e1c; color:white; }
+.collection-toolbar .tools label { display:flex; align-items:center; gap:.6rem; }
+.collection-toolbar select { background:#fffdf9; border-radius:.8rem; padding-inline:.7rem; }
+.collection-status { display:flex; align-items:center; gap:1rem; min-height:3rem; }
+.collection-status #clear { background:transparent; border:0; color:#77472d; text-decoration:underline; padding-inline:.25rem; }
+@media(min-width:40rem) { .collection .search { width:min(42%,22rem); } }
