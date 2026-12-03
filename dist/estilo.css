@@ -318,3 +318,4 @@ footer .brand img { display:block; width:4.5rem; height:auto; border-radius:50%;
 .collection-status { display:flex; align-items:center; gap:1rem; min-height:3rem; }
 .collection-status #clear { background:transparent; border:0; color:#77472d; text-decoration:underline; padding-inline:.25rem; }
 @media(min-width:40rem) { .collection .search { width:min(42%,22rem); } }
+.hero-emphasis { color:#aa5e36; font-weight:700; white-space:nowrap; }
