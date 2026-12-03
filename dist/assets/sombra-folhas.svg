@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 270" fill="#aa704c">
+  <defs><filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter></defs>
+  <g filter="url(#soft)">
+    <path d="M9 263Q65 159 129 83Q152 54 165 26" fill="none" stroke="#aa704c" stroke-width="3"/>
+    <path d="M127 86Q127 48 169 12Q164 53 127 86ZM108 109Q83 83 93 28Q117 60 108 109ZM97 125Q117 83 177 83Q143 122 97 125ZM79 151Q48 123 53 70Q81 100 79 151ZM64 176Q94 139 154 144Q116 177 64 176ZM47 205Q19 179 15 135Q42 155 47 205ZM37 221Q70 192 126 201Q80 230 37 221Z"/>
+  </g>
+</svg>
