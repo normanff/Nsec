@@ -13,6 +13,12 @@ for (const card of document.querySelectorAll("article[data-id]")) {
   });
 }
 
+const hasFeatured = document.querySelector("article[data-featured]") !== null;
+byId("destaques").hidden = !hasFeatured;
+document.querySelector('nav a[href="#destaques"]').hidden = !hasFeatured;
+for (const control of document.querySelectorAll("#colecao .search, #colecao .filters, #colecao .tools")) {
+  control.hidden = products.size === 0;
+}
 const filters = [...document.querySelectorAll("[data-filter]")];
 let category = "Todos";
 let onlyFavorites = false;
@@ -22,6 +28,10 @@ byId("only-favorites").onclick = () => {
 };
 const headerFavorites = byId("header-favorites");
 headerFavorites.onclick = () => {
+  if (!products.size) {
+    byId("colecao").focus();
+    return;
+  }
   onlyFavorites = true;
   category = "Todos";
   byId("query").value = "";
@@ -30,6 +40,7 @@ headerFavorites.onclick = () => {
   byId("colecao").scrollIntoView();
 };
 function showProducts() {
+  if (!products.size) return;
   headerFavorites.setAttribute("aria-pressed", String(onlyFavorites));
   const words = normalize(byId("query").value).split(/\s+/);
   let count = 0;
@@ -326,6 +337,7 @@ window.addEventListener("storage", event => {
     renderBag();
   }
 });
+showProducts();
 renderBag();
 
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
