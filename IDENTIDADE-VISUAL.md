@@ -1,12 +1,14 @@
-# UNIO Code
+# UNIO Code · Obsidian Red
 
 O símbolo U do aplicativo aparece no cabeçalho, no rodapé, no manual e no ícone da aba. Use o arquivo vetorial `assets/favicon.svg` para preservar a forma e a cor do original.
 
 | Uso | Cor |
 | --- | --- |
-| Fundo | `#0B0B0F` |
-| Superfícies | `#1A1A1F` |
-| Destaque | `#E10600` |
-| Texto principal | `#E5E5E5` |
+| Fundo | `#030304` |
+| Superfícies | `#151518` |
+| Destaque | `#FF5B55` |
+| Texto principal | `#F6F3F4` |
+
+O menu e os painéis usam vidro fosco sobre o fundo carbono. O texto dos botões de destaque usa `#17080B`. O fundo do editor usa `#0B0B0E`.
 
 A fotografia enviada para o site foi otimizada em WebP. Na abertura, o texto ocupa a área escura ao lado do notebook. Em telas estreitas, a foto aparece acima do título. A galeria contém seis capturas da ferramenta e permite ampliar as imagens em um visualizador na própria página. O movimento acompanha a preferência de acessibilidade do visitante.
