@@ -1,4 +1,4 @@
-# UNIO Code — site
+# NSEC Tech
 
 Site publicado em https://www.nsectech.com.br/ pelo repositório normanff/Nsec e Vercel. HTML, CSS, JavaScript e esbuild.
 
@@ -6,7 +6,13 @@ Site publicado em https://www.nsectech.com.br/ pelo repositório normanff/Nsec e
 
 Node.js 20+. Execute npm ci, npm run build, npm test e npm run preview. Prévia em http://127.0.0.1:4181. Build somente em dist.
 
-## Marca e interface
+## Editar o catálogo
+
+A página inicial, Produtos e Sobre são montadas por `scripts/studio.mjs` usando os trechos HTML da raiz. Para adicionar um produto, duplique a entrada em `produtos.json`, preencha os dados, adicione a página HTML completa na raiz e a capa e o ícone em `assets/`. Use nomes de arquivos sem espaços. O primeiro produto aparece em destaque na home. Inclua cada nova página em `sitemap.xml` e confira a prévia antes de publicar.
+
+A página do UNIO Code está em `unio-code.html`. Os links antigos com âncoras são tratados em `js/rotas.js`. As ilustrações da home são geradas em Canvas no navegador, com imagem estática se JavaScript estiver indisponível.
+
+## UNIO Code
 
 O site usa o símbolo U da edição desktop, a foto da bancada e a fonte Inter hospedada localmente. A galeria reúne capturas da Beta 2.0.0 em WebP. Os arquivos estão em `assets/`. Consulte [a identidade visual](IDENTIDADE-VISUAL.md).
 
@@ -14,4 +20,4 @@ O manual de instalação está disponível e o download público permanece desat
 
 Os pedidos de aviso chegam a suporte@nsectech.com.br com o assunto “Aviso de lançamento do UNIO Code”. Ao abrir o download, a equipe deve responder individualmente aos interessados, deduplicar remetentes e excluir da fila quem pediu cancelamento. O site não dispara e-mails automaticamente.
 
-O conteúdo editorial dos sete mundos fica na lista da página inicial. Durante o build, o site usa essa lista para montar as seções expansíveis de `mundos.html`.
+O conteúdo editorial dos sete mundos fica na lista de `unio-code.html`. Durante o build, o site usa essa lista para montar as seções expansíveis de `mundos.html`.

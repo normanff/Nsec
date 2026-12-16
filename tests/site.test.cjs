@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const pages = ['index.html', 'mundos.html', 'sobre.html', 'manual-instalacao.html', 'privacidade.html', 'termos.html'];
-const home = fs.readFileSync('dist/index.html', 'utf8');
+const pages = ['index.html','produtos.html','unio-code.html', 'mundos.html', 'sobre.html', 'manual-instalacao.html', 'privacidade.html', 'termos.html'];
+const product = fs.readFileSync('dist/unio-code.html', 'utf8');
 const domain = 'https://www.nsectech.com.br/';
 
 for (const page of pages) {
@@ -33,15 +33,15 @@ for (const page of pages) {
 
 test('the preview is free to try, with an integrated gallery and no download or checkout', () => {
   assert.doesNotThrow(() => new vm.Script(fs.readFileSync('dist/js/app.js','utf8')));
-  assert.match(home, /href="#demo">Experimentar um desafio/);
-  assert.match(home, /id="exercise-form"/);
-  assert.match(home, /<details id="exercise-key"><summary>Conferir a solução/);
-  assert.match(home, /<dialog[^>]+id="viewer"/);
-  assert.equal([...home.matchAll(/<figure class="screen-card">/g)].length,6);
-  assert.equal([...home.matchAll(/<article\b/g)].length,4);
-  assert.match(home, /href="mailto:suporte@nsectech.com.br"/);
-  assert.doesNotMatch(home, /target="_blank"|contact-modal|github.com\/normanff|onclick=|777/);
-  const button = home.match(/<button class="download-button"[^>]*>[\s\S]*?<\/button>/)[0];
+  assert.match(product, /href="#demo">Experimentar um desafio/);
+  assert.match(product, /id="exercise-form"/);
+  assert.match(product, /<details id="exercise-key"><summary>Conferir a solução/);
+  assert.match(product, /<dialog[^>]+id="viewer"/);
+  assert.equal([...product.matchAll(/<figure class="screen-card">/g)].length,6);
+  assert.equal([...product.matchAll(/<article\b/g)].length,4);
+  assert.match(product, /href="mailto:suporte@nsectech.com.br"/);
+  assert.doesNotMatch(product, /target="_blank"|contact-modal|github.com\/normanff|onclick=|777/);
+  const button = product.match(/<button class="download-button"[^>]*>[\s\S]*?<\/button>/)[0];
   assert.match(button,/disabled aria-describedby="download-note"/);
   assert.match(button,/<svg aria-hidden="true"/);
   assert.match(button,/Baixar UNIO Code/);
@@ -60,7 +60,7 @@ test('pages have distinct search and social titles and descriptions', () => {
     const image = new URL(html.match(/property="og:image" content="([^"]+)"/)[1]);
     assert.equal(image.origin, new URL(domain).origin);
     assert.ok(fs.statSync(path.join('dist',image.pathname)).size > 0);
-    assert.match(html, /<footer[^>]*><a class="studio-wordmark" href="sobre.html">NSEC/);
+    assert.match(html, /<footer[\s\S]*?<a class="(?:studio-wordmark|logo)" href="\/"/);
   }
   assert.equal(titles.size, pages.length);
   assert.equal(descriptions.size, pages.length);
@@ -68,12 +68,12 @@ test('pages have distinct search and social titles and descriptions', () => {
 });
 
 test('gallery controls, exercise choices and launch request are available in the HTML', () => {
-  const dialog = home.match(/<dialog\b[\s\S]+?<\/dialog>/)[0];
+  const dialog = product.match(/<dialog\b[\s\S]+?<\/dialog>/)[0];
   for (const text of ['Fechar galeria','Anterior','Próxima']) assert.ok(dialog.includes('>' + text + '</button>'));
-  assert.match(home, /<section id="contato"/);
-  assert.match(home, /<form id="exercise-form">/);
-  assert.equal([...home.matchAll(/type="radio"/g)].length,3);
-  const mail = new URL(home.match(/href="(mailto:[^"]+)">Pedir aviso por e-mail/)[1].replaceAll('&amp;','&'));
+  assert.match(product, /<section id="contato"/);
+  assert.match(product, /<form id="exercise-form">/);
+  assert.equal([...product.matchAll(/type="radio"/g)].length,3);
+  const mail = new URL(product.match(/href="(mailto:[^"]+)">Pedir aviso por e-mail/)[1].replaceAll('&amp;','&'));
   assert.equal(mail.pathname,'suporte@nsectech.com.br');
   assert.equal(mail.searchParams.get('subject'),'Aviso de lançamento do UNIO Code');
   assert.match(mail.searchParams.get('body'), /download público/);
@@ -81,7 +81,7 @@ test('gallery controls, exercise choices and launch request are available in the
 
 test('the world trail has seven ordered and directly reachable chapters', () => {
   const slugs = ['genesis','nexus','prisma','vortice','orbita','aurora','ascensao'];
-  const story = home.match(/<section id="mundos"[\s\S]*?<\/section>/)[0];
+  const story = product.match(/<section id="mundos"[\s\S]*?<\/section>/)[0];
   assert.deepEqual([...story.matchAll(/<li id="mundo-([^"]+)"/g)].map(match => match[1]), slugs);
   for (const [i,slug] of slugs.entries()) {
     assert.ok(story.includes('href="#mundo-' + slug + '"'));
@@ -89,11 +89,26 @@ test('the world trail has seven ordered and directly reachable chapters', () => 
   }
 });
 
-test('the homepage leads to the launch notice and the mobile world guide', () => {
-  assert.doesNotMatch(home, /id="reserva"|href="#reserva"/);
-  assert.match(home, /class="download-actions">[^\n]*href="#aviso"/);
-  assert.match(home, /href="mundos.html">Expandir mundos/);
+test('the product page leads to the launch notice and the mobile world guide', () => {
+  assert.doesNotMatch(product, /id="reserva"|href="#reserva"/);
+  assert.match(product, /class="download-actions">[^\n]*href="#aviso"/);
+  assert.match(product, /href="mundos.html">Expandir mundos/);
   const guide = fs.readFileSync('dist/mundos.html', 'utf8');
   assert.equal([...guide.matchAll(/<details id="mundo-/g)].length, 7);
   assert.ok(!guide.includes('<!-- world-chapters -->'));
+});
+
+test('the studio links to a dedicated catalog with a page per product', () => {
+  const studio = fs.readFileSync('dist/index.html','utf8');
+  const catalog = fs.readFileSync('dist/produtos.html','utf8');
+  const data = JSON.parse(fs.readFileSync('produtos.json','utf8'));
+  assert.ok(data.length);
+  assert.equal(new Set(data.map(p=>p.url)).size, data.length);
+  assert.match(studio, /href="produtos.html">Explorar produtos/);
+  assert.ok(studio.includes('href="'+data[0].url+'"'));
+  for(const item of data) {
+    assert.ok(catalog.includes('href="'+item.url+'"'));
+    assert.ok(catalog.includes('src="'+item.image+'"'));
+    assert.ok(catalog.includes('src="'+item.icon+'"'));
+  }
 });

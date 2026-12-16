@@ -1,3 +1,7 @@
+# NSEC Tech
+
+A marca do estúdio usa o monograma em `assets/nsec.svg`, preto carbono #09090b, vermelho #ff3c41 e branco #f6f5f2. A Inter é combinada com Instrument Serif itálica, ambas locais e acompanhadas das licenças. O símbolo U identifica apenas o produto.
+
 # UNIO Code · Obsidian Red
 
 O símbolo U do aplicativo aparece no cabeçalho, no rodapé, no manual e no ícone da aba. Use o arquivo vetorial `assets/favicon.svg` para preservar a forma e a cor do original.

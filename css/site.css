@@ -292,3 +292,5 @@ body:has(.viewer[open]) {overflow:hidden}
   .button,.world-index a,.exercise label {border:1px solid ButtonText}
   .exercise label:has(:checked),.world-index a[aria-selected=true],.gallery-picker button[aria-pressed=true] {outline:2px solid Highlight}
 }
+
+.return-nsec{display:block;padding:.5rem 5%;color:#f6d4d4;background:#241013;font-size:.9rem;text-decoration:none}.return-nsec:hover{text-decoration:underline}
