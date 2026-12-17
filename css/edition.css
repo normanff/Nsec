@@ -93,3 +93,10 @@ main.shell.installation-guide{width:min(90%,1100px);padding-top:clamp(38px,6vw,9
 }
 @keyframes fold{from{transform:perspective(1200px) rotateX(0deg)}to{transform:perspective(1200px) rotateX(-36deg) scale(.88)}}
 @keyframes pan{from{object-position:50% 25%}to{object-position:50% 85%}}
+
+.world-chapter summary img{aspect-ratio:1.36;object-fit:cover}
+#mundo-ascensao summary img{object-position:50% 27%}
+.world-chapter .world-frame{aspect-ratio:auto;grid-template-rows:auto auto}
+.world-chapter .world-frame img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.world-chapter .world-frame strong{display:block}
+@media(max-width:780px){.world-chapter .world-frame{margin-top:1rem}}

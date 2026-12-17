@@ -40,13 +40,12 @@ export async function studio(){
     const tour=tab==='Produtos';
     const switcher='<nav class="wrap product-switch" aria-label="Escolher produto">'+
       catalog.map(item=>{
-        const isUnio=item.url==='unio-code.html';
-        const href=isUnio?'produtos.html':item.url;
+        const href=item.url;
         return '<a href="'+href+'"'+(href===file?' aria-current="page"':'')+'><img src="'+item.icon+'" width="22" height="22" alt="">'+escape(item.name.replace(' OMNISYSTEM',''))+'</a>';
       }).join('')+'</nav>';
     const body=(await readFile(file,'utf8')).replaceAll('<!-- arrow -->',arrow)
       .replace('<!-- product-switch -->',switcher)
-      .replace('<!-- showcase -->',(home?catalog.slice(0,1):catalog.filter(item=>item.url!=='unio-code.html')).map(product).join('\n'));
+      .replace('<!-- showcase -->',(home?catalog.slice(0,1):catalog.filter(item=>item.url!==file)).map(product).join('\n'));
     const nav=pages.map(([source,label])=>`<a href="${source==='index.html'?'/':source}"${label===tab?' aria-current="page"':''}>${label}</a>`).join('');
     const graph=[
       {'@type':'Organization','@id':site+'#nsec',name:'NSEC Tech',url:site,email},
@@ -76,7 +75,7 @@ export async function studio(){
 <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/studio.css">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>
-${home?'<script src="js/rotas.js"></script>':''}
+${home||file==='produtos.html'?'<script src="js/rotas.js"></script>':''}
 <script defer src="js/studio.js"></script>
 <link rel="stylesheet" href="css/edition.css">
 ${tour?'<link rel="stylesheet" href="css/showroom.css"><script defer src="js/showroom.js"></script>':''}

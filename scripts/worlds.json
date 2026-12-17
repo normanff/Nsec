@@ -1,0 +1,51 @@
+[
+  {
+    "id": "mundo-genesis",
+    "title": "Gênesis",
+    "body": "Planeje uma expedição com variáveis e cálculos. Quando o orçamento muda, seu relatório precisa acompanhar. No próximo mundo, o programa começa a escolher o que fazer.",
+    "level": "Mundo 1 de 7 · Dificuldade 30%",
+    "subtitle": "O jardim do primeiro código"
+  },
+  {
+    "id": "mundo-nexus",
+    "title": "Nexus",
+    "body": "Dê caminhos diferentes a uma aventura. Condições decidem o desfecho e laços repetem ações. Quando as escolhas se acumulam, você precisa organizar os dados.",
+    "level": "Mundo 2 de 7 · Dificuldade 50%",
+    "subtitle": "A cidade das escolhas"
+  },
+  {
+    "id": "mundo-prisma",
+    "title": "Prisma",
+    "body": "Monte um estoque com histórico. Listas e dicionários guardam os itens, e o JSON preserva as alterações. Agora vale perguntar como encontrar um registro quando o estoque cresce.",
+    "level": "Mundo 3 de 7 · Dificuldade 70%",
+    "subtitle": "O arquivo de cristal"
+  },
+  {
+    "id": "mundo-vortice",
+    "title": "Vórtice",
+    "body": "Compare estratégias em um planejador de rotas. Teste buscas, ordenações e casos extremos para explicar por que um caminho exige menos trabalho que outro.",
+    "level": "Mundo 4 de 7 · Dificuldade 80%",
+    "subtitle": "O motor dos caminhos"
+  },
+  {
+    "id": "mundo-orbita",
+    "title": "Órbita",
+    "body": "Leve o algoritmo para uma central de automação. Consuma uma API e repita uma sincronização interrompida sem duplicar registros. O próximo desafio é manter essa aplicação funcionando enquanto ela muda.",
+    "level": "Mundo 5 de 7 · Dificuldade 88%",
+    "subtitle": "A estação de conexões"
+  },
+  {
+    "id": "mundo-aurora",
+    "title": "Aurora",
+    "body": "Separe as responsabilidades de uma aplicação de tarefas. Antes de alterar uma função, escreva um teste que registre o comportamento que precisa continuar funcionando.",
+    "level": "Mundo 6 de 7 · Dificuldade 94%",
+    "subtitle": "A cidadela de engenharia"
+  },
+  {
+    "id": "mundo-ascensao",
+    "title": "Ascensão",
+    "body": "Reúna a bagagem dos seis mundos em um projeto de dados. Compare seu modelo com uma referência, explique os erros e apresente uma análise que outra pessoa consiga reproduzir.",
+    "level": "Mundo 7 de 7 · Dificuldade 100%",
+    "subtitle": "O observatório do possível"
+  }
+]

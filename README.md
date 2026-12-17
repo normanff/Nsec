@@ -10,7 +10,7 @@ Node.js 20+. Execute npm ci, npm run build, npm test e npm run preview. Prévia 
 
 A página inicial, Produtos e Sobre são montadas por `scripts/studio.mjs` usando os trechos HTML da raiz. Para adicionar um produto, duplique a entrada em `produtos.json`, preencha os dados, adicione a página HTML completa na raiz e a capa e o ícone em `assets/`. Use nomes de arquivos sem espaços. O primeiro produto aparece em destaque na home. Inclua cada nova página em `sitemap.xml` e confira a prévia antes de publicar.
 
-A página do UNIO Code está em `unio-code.html`. Os links antigos com âncoras são tratados em `js/rotas.js`. As ilustrações da home são geradas em Canvas no navegador, com imagem estática se JavaScript estiver indisponível.
+O UNIO Code e a galeria ficam em `produtos.html#telas`. A rota antiga redireciona para Produtos na Vercel e na prévia local. O arquivo `js/rotas.js` trata os atalhos antigos. As ilustrações da home são geradas em Canvas no navegador, com imagem estática se JavaScript estiver indisponível.
 
 ## NSEC Nexus OMNISYSTEM
 
@@ -20,8 +20,8 @@ A página `nsec-nexus.html` usa o cabeçalho de `scripts/studio.mjs` e o visuali
 
 O site usa o símbolo U da edição desktop, a foto da bancada e a fonte Inter hospedada localmente. A galeria reúne capturas da Beta 2.0.0 em WebP. Os arquivos estão em `assets/`. Consulte [a identidade visual](IDENTIDADE-VISUAL.md).
 
-O manual de instalação está disponível e o download público permanece desativado. O desafio Codinome Nova confere a escolha no navegador. O suporte abre o aplicativo de e-mail do visitante. As páginas sobre a NSEC Tech, privacidade e termos de uso ficam acessíveis no rodapé de todas as páginas.
+O manual de instalação está disponível e o download público permanece desativado. O suporte abre o aplicativo de e-mail do visitante. As páginas sobre a NSEC Tech, privacidade e termos de uso ficam acessíveis no rodapé de todas as páginas.
 
 Os pedidos de aviso chegam a suporte@nsectech.com.br com o assunto “Aviso de lançamento do UNIO Code”. Ao abrir o download, a equipe deve responder individualmente aos interessados, deduplicar remetentes e excluir da fila quem pediu cancelamento. O site não dispara e-mails automaticamente.
 
-O conteúdo editorial dos sete mundos fica na lista de `unio-code.html`. Durante o build, o site usa essa lista para montar as seções expansíveis de `mundos.html`.
+O conteúdo editorial dos sete mundos fica na lista de `scripts/worlds.json`. Durante o build, o site usa essa lista para montar as seções expansíveis de `mundos.html`.

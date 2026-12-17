@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const pages = ['index.html','produtos.html','nsec-nexus.html','unio-code.html', 'mundos.html', 'sobre.html', 'manual-instalacao.html', 'privacidade.html', 'termos.html'];
-const product = fs.readFileSync('dist/unio-code.html', 'utf8');
+const pages = ['index.html','produtos.html','nsec-nexus.html', 'mundos.html', 'sobre.html', 'manual-instalacao.html', 'privacidade.html', 'termos.html'];
+const product = fs.readFileSync('dist/produtos.html', 'utf8');
 const domain = 'https://www.nsectech.com.br/';
 
 for (const page of pages) {
@@ -32,20 +32,20 @@ for (const page of pages) {
   });
 }
 
-test('the preview is free to try, with an integrated gallery and no download or checkout', () => {
-  assert.doesNotThrow(() => new vm.Script(fs.readFileSync('dist/js/app.js','utf8')));
-  assert.match(product, /href="#demo">Experimentar um desafio/);
-  assert.match(product, /id="exercise-form"/);
-  assert.match(product, /<details id="exercise-key"><summary>Conferir a solução/);
-  assert.match(product, /<dialog[^>]+id="viewer"/);
+test('UNIO lives in Produtos with an integrated gallery and no download or checkout', () => {
+  assert.match(product, /href="#telas">Ver galeria/);
+  assert.match(product, /<section id="telas"/);
+  assert.match(product, /<dialog[^>]+id="zoom"/);
   assert.equal([...product.matchAll(/<figure class="screen-card">/g)].length,6);
-  assert.equal([...product.matchAll(/<article\b/g)].length,4);
   assert.match(product, /href="mailto:suporte@nsectech.com.br"/);
-  assert.doesNotMatch(product, /target="_blank"|contact-modal|github.com\/normanff|onclick=|777/);
-  const button = product.match(/<button class="download-button"[^>]*>[\s\S]*?<\/button>/)[0];
-  assert.match(button,/disabled aria-describedby="download-note"/);
-  assert.match(button,/<svg aria-hidden="true"/);
-  assert.match(button,/Baixar UNIO Code/);
+  assert.doesNotMatch(product, /unio-code\.html|#demo|exercise-form|id="comecar"|Testar desafio|target="_blank"|onclick=|\bdownload[=>]|\.(exe|msi|zip)\b|checkout/);
+});
+
+test('the retired page redirects to the catalog and is no longer indexed', () => {
+  assert.ok(!fs.existsSync('dist/unio-code.html'));
+  assert.doesNotMatch(fs.readFileSync('dist/sitemap.xml','utf8'),/unio-code\.html/);
+  const {redirects} = JSON.parse(fs.readFileSync('vercel.json','utf8'));
+  assert.ok(redirects.some(r=>r.source==='/unio-code.html' && r.destination==='/produtos.html' && r.permanent));
 });
 
 test('pages have distinct search and social titles and descriptions', () => {
@@ -68,13 +68,12 @@ test('pages have distinct search and social titles and descriptions', () => {
   assert.match(fs.readFileSync('dist/robots.txt', 'utf8'), /Sitemap: https:\/\/www\.nsectech\.com\.br\/sitemap\.xml/);
 });
 
-test('gallery controls, exercise choices and launch request are available in the HTML', () => {
+test('gallery controls and launch request are available in the HTML', () => {
   const dialog = product.match(/<dialog\b[\s\S]+?<\/dialog>/)[0];
   for (const text of ['Fechar galeria','Anterior','Próxima']) assert.ok(dialog.includes('>' + text + '</button>'));
-  assert.match(product, /<section id="contato"/);
-  assert.match(product, /<form id="exercise-form">/);
-  assert.equal([...product.matchAll(/type="radio"/g)].length,3);
-  const mail = new URL(product.match(/href="(mailto:[^"]+)">Pedir aviso por e-mail/)[1].replaceAll('&amp;','&'));
+  assert.match(product, /<footer id="contato"/);
+  assert.match(product, /aria-controls="capturas"/);
+  const mail = new URL(product.match(/href="(mailto:[^"]+)" class="line-link">Pedir aviso de lançamento/)[1].replaceAll('&amp;','&'));
   assert.equal(mail.pathname,'suporte@nsectech.com.br');
   assert.equal(mail.searchParams.get('subject'),'Aviso de lançamento do UNIO Code');
   assert.match(mail.searchParams.get('body'), /download público/);
@@ -83,17 +82,20 @@ test('gallery controls, exercise choices and launch request are available in the
 test('the world trail has seven ordered and directly reachable chapters', () => {
   const slugs = ['genesis','nexus','prisma','vortice','orbita','aurora','ascensao'];
   const story = product.match(/<section id="mundos"[\s\S]*?<\/section>/)[0];
-  assert.deepEqual([...story.matchAll(/<li id="mundo-([^"]+)"/g)].map(match => match[1]), slugs);
-  for (const [i,slug] of slugs.entries()) {
-    assert.ok(story.includes('href="#mundo-' + slug + '"'));
-    assert.ok(story.includes('assets/world-atlas.svg#world-' + (i + 1)));
+  const guide = fs.readFileSync('dist/mundos.html','utf8');
+  assert.deepEqual([...guide.matchAll(/<details id="mundo-([^"]+)"/g)].map(match => match[1]), slugs);
+  for (const slug of slugs) {
+    assert.ok(story.includes('href="mundos.html#mundo-' + slug + '"'));
+    const art = 'assets/mundo-' + slug + '.webp';
+    assert.ok(story.includes('data-art="'+art+'"') && guide.includes(art));
+    assert.ok(fs.statSync('dist/'+art).size > 0);
   }
 });
 
 test('the product page leads to the launch notice and the mobile world guide', () => {
   assert.doesNotMatch(product, /id="reserva"|href="#reserva"/);
-  assert.match(product, /class="download-actions">[^\n]*href="#aviso"/);
-  assert.match(product, /href="mundos.html">Expandir mundos/);
+  assert.ok(product.includes('id="aviso"'));
+  assert.ok(product.includes('href="mundos.html"'));
   const guide = fs.readFileSync('dist/mundos.html', 'utf8');
   assert.equal([...guide.matchAll(/<details id="mundo-/g)].length, 7);
   assert.ok(!guide.includes('<!-- world-chapters -->'));
@@ -120,7 +122,7 @@ test('interactive product tour uses six real screens and seven linked illustrati
     assert.ok(html.includes('href="assets/'+screen+'.webp"'));
   }
   assert.equal([...html.matchAll(/href="mundos.html#mundo-/g)].length,7);
-  assert.ok(html.includes('href="unio-code.html#demo"'));
+  assert.ok(html.includes('href="#telas"'));
   assert.ok(html.includes('id="zoom"'));
   assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/showroom.js','utf8')));
 });
@@ -132,7 +134,7 @@ test('all pages load the motion layer, including motion preferences', () => {
   }
   assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/motion.js','utf8')));
   assert.match(fs.readFileSync('dist/css/motion.css','utf8'), /prefers-reduced-motion/);
-  const product = fs.readFileSync('dist/unio-code.html','utf8');
+  const product = fs.readFileSync('dist/produtos.html','utf8');
   assert.equal([...product.matchAll(/<img src="assets\/[a-z]+\.webp" width="1600" height="1000"/g)].length,6);
 });
 
@@ -160,7 +162,7 @@ test('Nexus tour provides six local previews, a simulation and no installer',()=
 });
 
 test('worlds and both product galleries share the fan viewer and retain their links', () => {
-  for (const file of ['produtos.html','nsec-nexus.html','unio-code.html']) {
+  for (const file of ['produtos.html','nsec-nexus.html']) {
     const html=fs.readFileSync('dist/'+file,'utf8');
     assert.equal(html.split('<dialog class="fan"').length,2);
     assert.equal(html.split('class="fan-wing ').length,3);

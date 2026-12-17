@@ -79,3 +79,45 @@
    update();
  }
 })();
+
+(() => {
+  const track = document.querySelector('#capturas');
+  if (!track) return;
+  const picker = document.querySelector('.gallery-picker');
+  const [prev,next] = picker.querySelectorAll('button');
+  const count = picker.querySelector('[role=status]');
+  const cards = [...track.children];
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const number = value => String(value).padStart(2,'0');
+  let current = -1;
+  let stride;
+  function sync() {
+    const index = Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft / stride)));
+    if (index === current) return;
+    current = index;
+    cards.forEach((card,i)=>card.classList.toggle('is-current',i===index));
+    count.textContent = number(index+1)+' / '+number(cards.length);
+  }
+  function measure() {
+    stride = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+    sync();
+  }
+  function go(index) {
+    const target = (index+cards.length)%cards.length;
+    track.scrollTo({left:stride*target,behavior:reduced.matches?'instant':'smooth'});
+  }
+  prev.onclick = ()=>go(current-1);
+  next.onclick = ()=>go(current+1);
+  track.addEventListener('scroll',sync,{passive:true});
+  track.addEventListener('keydown',event=>{
+    if(event.target!==track || event.ctrlKey || event.altKey || event.metaKey)return;
+    const index = {ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:cards.length-1}[event.key];
+    if(index===undefined)return;
+    event.preventDefault();
+    go(index);
+  });
+  measure();
+  if('ResizeObserver' in window)new ResizeObserver(measure).observe(track);
+  else window.addEventListener('resize',measure);
+  picker.hidden = false;
+})();

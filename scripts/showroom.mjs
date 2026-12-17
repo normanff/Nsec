@@ -1,6 +1,10 @@
 const unio = [
-  ['worlds','Mundos'],['academy','Python Academy'],['battle','Battle Time'],['workshop','Oficina Python'],
-  ['map','Mapa mental'],['achievements','Conquistas']
+  ["academy","Python Academy","Aula Seu primeiro sinal com a saída de print no modo Explorar","Acompanhe a saída de cada instrução."],
+  ["map","Mapa mental","Mapa dos sete mundos com Gênesis selecionado","Encontre o módulo que quer estudar."],
+  ["battle","Battle Time","Prova Primeiro sprint com a solução no editor e o cronômetro em andamento","Escreva sua solução antes de o tempo acabar."],
+  ["worlds","Mundos","As sete paisagens da trilha com a ponte de Gênesis em destaque","Explore a primeira etapa da trilha em Gênesis."],
+  ["workshop","Oficina Python","Oficina Python de Gênesis com o projeto Central de um festival","Organize um festival com variáveis e cálculos."],
+  ["achievements","Conquistas","Coleção de conquistas com medalhas de aulas, desafios e projetos","Acompanhe as medalhas de aulas, desafios e projetos."]
 ];
 export const nexus = [
   ['painel','Visão geral','0.25','Acompanhe o que já foi feito na sessão e abra os módulos da bancada.'],
@@ -11,15 +15,17 @@ export const nexus = [
   ['ajustes','Preferências','0.25','Ajuste o tema e a disposição das abas para o seu jeito de trabalhar.']
 ];
 export function showroom(html, chapters, isNexus=false){
-  const product=isNexus?'NSEC Nexus':'UNIO Code';
-  const screens=(isNexus?nexus:unio).map(([asset,title,version,description],i)=>{
+  const tour = isNexus ? nexus : [3,0,2,4,1,5].map(index=>unio[index]);
+  const screens=tour.map(([asset,title,detail,description],i)=>{
     const src=isNexus?'assets/nexus-'+asset+'.png':'assets/'+asset+'.webp';
-    const caption=isNexus?'v'+version+' · '+description:'';
-    const label=isNexus?title+'. '+description:title+' no UNIO Code';
+    const caption=isNexus?'v'+detail+' · '+description:'';
+    const label=isNexus?title+'. '+description:detail;
     return `<a href="${src}" ${i===0?'aria-current="true"':''} data-title="${title}" data-caption="${caption}" data-alt="${label}"><img src="${src}" alt=""><span><small>0${i+1}</small>${title}</span></a>`;
   });
   return html.replace('<!-- slides -->',screens.join(''))
+    .replace('<!-- unio-gallery -->',()=>unio.map(([asset,name,alt,description])=>
+      `<figure class="screen-card"><a href="assets/${asset}.webp" aria-label="Ampliar ${name}"><img src="assets/${asset}.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="${alt}"></a><figcaption><strong>${name}</strong><span>${description}</span></figcaption></figure>`).join('\n    '))
     .replace('<!-- caption -->','v'+nexus[0][2]+' · '+nexus[0][3])
-    .replace('<!-- worlds -->',chapters.map(([,id,,title],i)=>
-     `<a href="mundos.html#${id}"><img src="assets/${id}.svg" alt="" loading="lazy"><small>0${i+1}</small><b>${title}</b></a>`).join(''));
+    .replace('<!-- worlds -->',chapters.map(({id,title},i)=>
+     `<a href="mundos.html#${id}"><img src="assets/${id}-card.webp" data-art="assets/${id}.webp" alt="" loading="lazy"><small>0${i+1}</small><b>${title}</b></a>`).join(''));
 }

@@ -96,7 +96,7 @@
   }
   const worlds = [...document.querySelectorAll('.panorama a')];
   const atlas = worlds.map(link=>({
-    href:link.href, src:link.querySelector('img').src,
+    href:link.href, src:link.querySelector('img').dataset.art,
     name:link.querySelector('b').textContent, alt:'Ilustração de '+link.querySelector('b').textContent
   }));
   worlds.forEach((link,i)=>bind(link,event=>open(event,atlas,i)));
