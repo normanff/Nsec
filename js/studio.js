@@ -45,6 +45,16 @@
     }, {threshold:.09});
     document.querySelectorAll('.feature,.behind,.contact,.desk').forEach(el=>reveal.observe(el));
   }
+  const nameField=document.querySelector('#nome');
+  if(nameField){
+    const answer=document.querySelector('#answer');
+    const example=document.querySelector('#live-example');
+    example.hidden=false;
+    nameField.addEventListener('input',()=>{
+      answer.textContent='Olá, '+nameField.value+'!';
+      if(!motion.matches)answer.animate([{color:'#fff',transform:'translateY(3px)'},{color:'#ff8080',transform:'none'}],{duration:270});
+    });
+  }
   const art = document.querySelector('.drawing');
   if (!art) return;
   const canvas = art.querySelector('canvas');
@@ -56,7 +66,17 @@
   let x=0, y=0, aimX=0, aimY=0, visible=true;
   const {sin,cos,PI,exp} = Math;
   // Each section of the surface is a continuous filament. A ridge folds over its neighbors.
-  function surface(u,v) {
+  let previous=0, morph=1, start=0;
+  function surface(u,v){
+    const target=shape(u,v,mode);
+    if(morph===1) return target;
+    // Sweep the change across the filaments, from the lower edge to the crest.
+    const p=Math.max(0,Math.min(1,morph*1.4-.4*v));
+    const blend=p*p*(3-2*p);
+    const source=shape(u,v,previous);
+    return [source[0]+(target[0]-source[0])*blend,source[1]+(target[1]-source[1])*blend];
+  }
+  function shape(u,v,mode) {
     const a=v-.5, t=time;
     if (mode===1) {
       const angle=2*PI*u, twist=angle*3+t*.3;
@@ -138,6 +158,7 @@
         x+=(aimX-x)*.12;
         y+=(aimY-y)*.12;
       }
+      morph=motion.matches ? 1 : Math.min(1,(now-start)/1050);
       last=now;
       scene();
     }
@@ -160,7 +181,7 @@
   resize();
   art.querySelector('img').hidden=true;
   window.addEventListener('resize',resize);
-  motion.addEventListener('change',()=>{time=x=y=aimX=aimY=0;resize()});
+  motion.addEventListener('change',()=>{time=x=y=aimX=aimY=0;morph=1;resize()});
   art.parentElement.addEventListener('pointermove',event=>{
     if(motion.matches || event.pointerType==='touch')return;
     const box=art.getBoundingClientRect();
@@ -168,14 +189,22 @@
     aimY=(event.clientY-box.top)/box.height*2-1;
     wake(1100);
   });
+  let touch;
+  art.addEventListener('touchstart',e=>touch=e.touches[0],{passive:true});
+  art.addEventListener('touchend',e=>{
+    const end=e.changedTouches[0];
+    if(!touch || Math.abs(end.clientY-touch.clientY)>40 || Math.abs(end.clientX-touch.clientX)<55)return;
+    controls.querySelector(end.clientX>touch.clientX?'[data-step="-1"]':'[data-step="1"]').click();
+  });
   controls.onclick=event=>{
     const button=event.target.closest('button');
     if(!button)return;
+    previous=mode;
+    start=performance.now();
+    morph=motion.matches?1:0;
     mode=(mode+Number(button.dataset.step)+names.length)%names.length;
     controls.querySelector('.art-name').textContent='0'+(mode+1)+' / '+names[mode];
     scene();
-    if(!motion.matches && canvas.animate)
-      canvas.animate([{opacity:.2,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:490,easing:'ease-out'});
     wake(4000);
   };
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{

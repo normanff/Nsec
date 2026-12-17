@@ -112,3 +112,14 @@ test('the studio links to a dedicated catalog with a page per product', () => {
     assert.ok(catalog.includes('src="'+item.icon+'"'));
   }
 });
+
+test('interactive product tour uses four real screens and seven linked illustrations', () => {
+  const html = fs.readFileSync('dist/produtos.html','utf8');
+  for(const screen of ['worlds','academy','battle','workshop']) {
+    assert.ok(html.includes('href="assets/'+screen+'.webp"'));
+  }
+  assert.equal([...html.matchAll(/href="mundos.html#mundo-/g)].length,7);
+  assert.ok(html.includes('href="unio-code.html#demo"'));
+  assert.ok(html.includes('id="zoom"'));
+  assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/showroom.js','utf8')));
+});

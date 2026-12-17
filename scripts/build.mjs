@@ -1,3 +1,4 @@
+import {showroom} from './showroom.mjs';
 import {studio} from './studio.mjs';
 import { mkdir, copyFile, rm, readFile, writeFile } from 'node:fs/promises';
 
@@ -25,22 +26,25 @@ for (const file of ['unio-code.html', 'manual-instalacao.html', 'privacidade.htm
   await copyFile(path.join(root, file), path.join(output, file));
 }
 
-await studio();
+
 const productPage = await readFile(path.join(root, 'unio-code.html'), 'utf8');
 const worldList = productPage.match(/<ol class="story-steps">([\s\S]*?)<\/ol>/)[1];
 const entries = [...worldList.matchAll(/<li id="(mundo-[a-z]+)" class="(world-\d+)"><h3>([^<]+)<\/h3>([\s\S]*?)<\/li>/g)];
 if (entries.length !== 7) throw new Error('A trilha precisa conter os sete mundos.');
+await studio();
+await writeFile('dist/produtos.html',showroom(await readFile('dist/produtos.html','utf8'),entries));
+for(const [,id] of entries)await copyFile('assets/'+id+'.svg','dist/assets/'+id+'.svg');
 const chapters = entries.map(([, id, theme, name, body]) =>
-  `<details id="${id}" class="world-chapter ${theme}"><summary>${name}</summary><div class="chapter-body">${body}</div></details>`
+  `<details id="${id}" class="world-chapter ${theme}"><summary><img src="assets/${id}.svg" alt="" loading="lazy">${name}</summary><div class="chapter-body">${body}</div></details>`
 ).join('\n');
 const atlas = await readFile(path.join(root, 'mundos.html'), 'utf8');
 await writeFile(path.join(output, 'mundos.html'), atlas.replace('<!-- world-chapters -->', chapters));
 
 for (const asset of ['nsec.svg','editorial.woff2','Instrument-Serif-LICENSE.txt','ondas.webp','nsec-social.jpg','favicon.svg', 'ambient-particles.svg', 'ambient-particles-still.svg', 'preview-unio.jpg', 'bancada-unio.webp', 'academy.webp', 'map.webp', 'battle.webp', 'world-atlas.svg', 'worlds.webp', 'workshop.webp', 'achievements.webp', 'InterVariable.woff2', 'Inter-LICENSE.txt']) await copyFile(path.join(root, 'assets', asset), path.join(output, 'assets', asset));
 
-await build({ entryPoints: ['css/site.css','css/studio.css'], outdir: path.join(output, 'css'), minify: true });
+await build({ entryPoints: ['css/site.css','css/studio.css','css/showroom.css','css/edition.css'], outdir: path.join(output, 'css'), minify: true });
 
-await build({ entryPoints: ['app', 'reveal', 'studio', 'rotas'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
+await build({ entryPoints: ['app', 'reveal', 'studio', 'rotas', 'showroom'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
 
 console.log('Site compilado em dist/');
 

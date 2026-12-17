@@ -36,7 +36,7 @@ export async function studio(){
     const home=file==='index.html';
     const url=site+(home?'':file);
     const body=(await readFile(file,'utf8')).replaceAll('<!-- arrow -->',arrow)
-      .replace('<!-- showcase -->',(home?catalog.slice(0,1):catalog).map(product).join('\n'));
+      .replace('<!-- showcase -->',(home?catalog.slice(0,1):catalog.filter(item=>item.url!=='unio-code.html')).map(product).join('\n'));
     const nav=pages.map(([source,label])=>`<a href="${source==='index.html'?'/':source}"${label===tab?' aria-current="page"':''}>${label}</a>`).join('');
     const graph=[
       {'@type':'Organization','@id':site+'#nsec',name:'NSEC Tech',url:site,email},
@@ -68,6 +68,8 @@ export async function studio(){
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>
 ${home?'<script src="js/rotas.js"></script>':''}
 <script defer src="js/studio.js"></script>
+<link rel="stylesheet" href="css/edition.css">
+${file==='produtos.html'?'<link rel="stylesheet" href="css/showroom.css"><script defer src="js/showroom.js"></script>':''}
 </head>
 <body id="inicio">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
