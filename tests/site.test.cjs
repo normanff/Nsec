@@ -11,6 +11,7 @@ const domain = 'https://www.nsectech.com.br/';
 for (const page of pages) {
   test(page + ' has a unique identity and resolvable internal links', () => {
     const html = fs.readFileSync('dist/' + page, 'utf8');
+    assert.match(html.split('<link')[0], /@media\(prefers-reduced-motion:no-preference\)\{@view-transition\{navigation:auto\}\}/);
     const canonical = domain + (page === 'index.html' ? '' : page);
     assert.ok(html.includes('rel="canonical" href="' + canonical + '"'));
     assert.ok(html.includes('property="og:url" content="' + canonical + '"'));

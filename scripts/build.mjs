@@ -1,6 +1,6 @@
 import {showroom,nexus} from './showroom.mjs';
 import {studio} from './studio.mjs';
-import { mkdir, copyFile, rm, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, copyFile, rm, readFile, writeFile, readdir } from 'node:fs/promises';
 
 import { fileURLToPath } from 'node:url';
 
@@ -47,6 +47,15 @@ for (const asset of ['nsec.svg','editorial.woff2','Instrument-Serif-LICENSE.txt'
 await build({ entryPoints: ['css/site.css','css/studio.css','css/showroom.css','css/edition.css','css/motion.css'], outdir: path.join(output, 'css'), minify: true });
 
 await build({ entryPoints: ['app', 'reveal', 'studio', 'rotas', 'showroom', 'motion'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
+
+// The browser needs the cross-document opt-in before the first external stylesheet arrives.
+const transition='<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>';
+for(const file of await readdir(output)){
+  if(!file.endsWith('.html'))continue;
+  const page=path.join(output,file);
+  const html=await readFile(page,'utf8');
+  await writeFile(page,html.replace(/<meta charset="utf-8">/i,tag=>tag+'\n'+transition));
+}
 
 console.log('Site compilado em dist/');
 
