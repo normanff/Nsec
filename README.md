@@ -12,6 +12,10 @@ A página inicial, Produtos e Sobre são montadas por `scripts/studio.mjs` usand
 
 A página do UNIO Code está em `unio-code.html`. Os links antigos com âncoras são tratados em `js/rotas.js`. As ilustrações da home são geradas em Canvas no navegador, com imagem estática se JavaScript estiver indisponível.
 
+## NSEC Nexus OMNISYSTEM
+
+A página `nsec-nexus.html` usa o cabeçalho de `scripts/studio.mjs` e o visualizador de `scripts/showroom.mjs`. As seis imagens originais em `assets/nexus-*.png` mostram versões de desenvolvimento de 0.19 a 0.25. Ao trocar uma captura, atualize sua versão e legenda. A triagem de carga é uma simulação local. Não inclua binários, links de instalação ou dados reais de clientes na vitrine.
+
 ## UNIO Code
 
 O site usa o símbolo U da edição desktop, a foto da bancada e a fonte Inter hospedada localmente. A galeria reúne capturas da Beta 2.0.0 em WebP. Os arquivos estão em `assets/`. Consulte [a identidade visual](IDENTIDADE-VISUAL.md).

@@ -9,5 +9,16 @@
     "image": "assets/bancada-unio.webp",
     "alt": "Notebook com um exemplo de Python aberto na bancada do UNIO Code",
     "icon": "assets/favicon.svg"
+  },
+  {
+    "name": "NSEC Nexus OMNISYSTEM",
+    "category": "Assistência técnica Android",
+    "platform": "Windows x64",
+    "stage": "Em desenvolvimento",
+    "description": "Do diagnóstico do Android à gestão das ordens de serviço, conheça a bancada do Nexus e experimente uma triagem de bateria.",
+    "url": "nsec-nexus.html",
+    "image": "assets/nexus-painel.png",
+    "alt": "Visão geral da bancada do NSEC Nexus",
+    "icon": "assets/nexus.svg"
   }
 ]

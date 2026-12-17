@@ -133,6 +133,11 @@ footer{background:#121214;border-top:1px solid var(--line)}
   .head .logo{font-size:19px}
   .head .talk{font-size:13px;padding:6px 9px}
 }
+@media(max-width:370px){
+  .head .logo{font-size:17px}
+  .head .talk{font-size:12px;padding:8px}
+  .head .talk svg{display:none}
+}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

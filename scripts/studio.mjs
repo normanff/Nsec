@@ -4,7 +4,7 @@ const site='https://www.nsectech.com.br/';
 const email='suporte@nsectech.com.br';
 const pages=[
   ['index.html','Início','NSEC Tech · Estúdio de software','A NSEC Tech desenvolve ferramentas para aprender programação na prática. Conheça o estúdio e os produtos.'],
-  ['produtos.html','Produtos','Produtos da NSEC Tech','Explore os aplicativos da NSEC Tech. Conheça o UNIO Code para Windows e experimente um desafio de Python.'],
+  ['produtos.html','Produtos','Produtos da NSEC Tech','Conheça o UNIO Code para estudar Python e o NSEC Nexus OMNISYSTEM para diagnóstico de Android e gestão da oficina.'],
   ['sobre.html','Sobre','Sobre a NSEC Tech · O estúdio','Saiba como a NSEC Tech constrói ferramentas para escrever, testar e entender código enquanto você aprende.']
 ];
 const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>';
@@ -18,7 +18,7 @@ export async function studio(){
       if(!/^[a-z0-9-]+\.html$|^assets\/[\w.-]+$/.test(file))throw Error('Caminho inválido '+file);
       await access(file);
       if (file.startsWith('assets/')) await copyFile(file,'dist/'+file);
-      else if (!['index.html','produtos.html','sobre.html','mundos.html'].includes(file)) await copyFile(file,'dist/'+file);
+      else if (!['nsec-nexus.html','index.html','produtos.html','sobre.html','mundos.html'].includes(file)) await copyFile(file,'dist/'+file);
     }
   }
   function product(item){
@@ -32,16 +32,26 @@ export async function studio(){
         <a class="line-link" href="${url}">Conhecer ${name} ${arrow}</a>
       </div></article>`;
   }
-  for(const [file,tab,title,desc] of pages){
+  const nexusPage=['nsec-nexus.html','Produtos','NSEC Nexus OMNISYSTEM · NSEC Tech','Explore a bancada para assistência técnica Android no Windows. Veja as telas do NSEC Nexus e simule uma triagem de bateria.'];
+  for(const [file,tab,title,desc] of [...pages,nexusPage]){
     const home=file==='index.html';
     const url=site+(home?'':file);
+    const isNexus=file===nexusPage[0];
+    const tour=tab==='Produtos';
+    const switcher='<nav class="wrap product-switch" aria-label="Escolher produto">'+
+      catalog.map(item=>{
+        const isUnio=item.url==='unio-code.html';
+        const href=isUnio?'produtos.html':item.url;
+        return '<a href="'+href+'"'+(href===file?' aria-current="page"':'')+'><img src="'+item.icon+'" width="22" height="22" alt="">'+escape(item.name.replace(' OMNISYSTEM',''))+'</a>';
+      }).join('')+'</nav>';
     const body=(await readFile(file,'utf8')).replaceAll('<!-- arrow -->',arrow)
+      .replace('<!-- product-switch -->',switcher)
       .replace('<!-- showcase -->',(home?catalog.slice(0,1):catalog.filter(item=>item.url!=='unio-code.html')).map(product).join('\n'));
     const nav=pages.map(([source,label])=>`<a href="${source==='index.html'?'/':source}"${label===tab?' aria-current="page"':''}>${label}</a>`).join('');
     const graph=[
       {'@type':'Organization','@id':site+'#nsec',name:'NSEC Tech',url:site,email},
       {'@type':'WebSite','@id':site+'#site',name:'NSEC Tech',url:site,publisher:{'@id':site+'#nsec'}},
-      {'@type':home?'WebPage':tab==='Sobre'?'AboutPage':'CollectionPage',url,name:title,inLanguage:'pt-BR',isPartOf:{'@id':site+'#site'}}
+      {'@type':home?'WebPage':tab==='Sobre'?'AboutPage':isNexus?'WebPage':'CollectionPage',url,name:title,inLanguage:'pt-BR',isPartOf:{'@id':site+'#site'}}
     ];
     await writeFile('dist/'+file,`<!doctype html>
 <html lang="pt-BR">
@@ -58,9 +68,9 @@ export async function studio(){
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="${site}assets/nsec-social.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="${site}assets/${isNexus?'nexus-painel.png':'nsec-social.jpg'}">
+<meta property="og:image:width" content="${isNexus?1512:1200}">
+<meta property="og:image:height" content="${isNexus?948:630}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/nsec.svg" type="image/svg+xml">
 <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -69,7 +79,7 @@ export async function studio(){
 ${home?'<script src="js/rotas.js"></script>':''}
 <script defer src="js/studio.js"></script>
 <link rel="stylesheet" href="css/edition.css">
-${file==='produtos.html'?'<link rel="stylesheet" href="css/showroom.css"><script defer src="js/showroom.js"></script>':''}
+${tour?'<link rel="stylesheet" href="css/showroom.css"><script defer src="js/showroom.js"></script>':''}
 <link rel="stylesheet" href="css/motion.css">
 <script defer src="js/motion.js"></script>
 </head>

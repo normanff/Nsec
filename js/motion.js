@@ -73,7 +73,7 @@
   },{passive:true});
 
   // Magnetism moves the surface a few pixels, keeping the hit target stable.
-  const buttons=document.querySelectorAll('.primary,.talk,.button,.top,.guide-nav a,.gallery-picker button,.world-index a,.viewer button');
+  const buttons=document.querySelectorAll('.primary:not(:disabled),.talk,.button,.top,.guide-nav a,.gallery-picker button,.world-index a,.viewer button');
   for(const el of buttons){
     let frame=0;
     function reset(){

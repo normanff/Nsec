@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const pages = ['index.html','produtos.html','unio-code.html', 'mundos.html', 'sobre.html', 'manual-instalacao.html', 'privacidade.html', 'termos.html'];
+const pages = ['index.html','produtos.html','nsec-nexus.html','unio-code.html', 'mundos.html', 'sobre.html', 'manual-instalacao.html', 'privacidade.html', 'termos.html'];
 const product = fs.readFileSync('dist/unio-code.html', 'utf8');
 const domain = 'https://www.nsectech.com.br/';
 
@@ -142,4 +142,18 @@ test('the home page keeps only the interactive wave with a static fallback', () 
   const studio=fs.readFileSync('dist/js/studio.js','utf8');
   assert.doesNotThrow(()=>new vm.Script(studio));
   assert.doesNotMatch(studio,/data-step|art-control|touchend/);
+});
+
+test('Nexus tour provides six local previews, a simulation and no installer',()=>{
+  const html=fs.readFileSync('dist/nsec-nexus.html','utf8');
+  const catalog=fs.readFileSync('dist/produtos.html','utf8');
+  assert.match(catalog,/class="wrap product-switch"[\s\S]*?href="nsec-nexus.html"/);
+  assert.match(html,/id="charge" min="0" max="100"/);
+  assert.match(html,/<button [^>]*disabled>Baixar NSEC Nexus<\/button>/);
+  assert.doesNotMatch(html,/\bdownload[=>]|<form|\.(exe|msi|apk|zip)\b|checkout|—|–/i);
+  assert.equal(new Set([...html.matchAll(/data-title="([^"]+)"/g)].map(m=>m[1])).size,6);
+  for(const name of ['painel','celular','monitor','automacao','oficina','ajustes']){
+    assert.ok(html.includes('href="assets/nexus-'+name+'.png"'));
+  }
+  assert.ok(!fs.readdirSync('dist',{recursive:true}).some(x=>/\.(exe|msi|apk|zip)$/i.test(x)));
 });

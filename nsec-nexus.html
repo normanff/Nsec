@@ -1,0 +1,56 @@
+<!-- product-switch -->
+<section class="showroom nexus" aria-labelledby="nexus-heading">
+  <div class="wrap stage">
+    <div class="product-info intro">
+      <h1 id="nexus-heading"><img src="assets/nexus.svg" width="64" height="64" alt="">NSEC Nexus</h1>
+      <p class="nx-edition">OMNISYSTEM</p>
+      <p>Do primeiro teste à entrega do celular, acompanhe o desempenho do Android, organize diagnósticos e gerencie a oficina pelo Windows.</p>
+      <div class="actions">
+        <a class="primary" href="#triagem">Simular triagem <!-- arrow --></a>
+        <a class="line-link" href="#disponibilidade">Disponibilidade <!-- arrow --></a>
+      </div>
+      <div class="platform"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows x64 <span>Para assistência técnica</span></div>
+    </div>
+    <div class="rig">
+      <a class="laptop" href="assets/nexus-painel.png" aria-label="Ampliar visão geral"><img id="screen" src="assets/nexus-painel.png" width="1512" height="948" alt="Painel do NSEC Nexus com atalhos e gráfico da sessão" fetchpriority="high"><span aria-hidden="true">⤢</span></a>
+    </div>
+    <div class="reel" role="group" aria-label="Telas do NSEC Nexus"><!-- slides --></div>
+    <div class="nx-caption"><p aria-live="polite" id="caption"><!-- caption --></p>
+      <div hidden id="nx-arrows">
+        <button type="button" aria-label="Tela anterior" data-step-dir="-1">←</button>
+        <button type="button" aria-label="Próxima tela" data-step-dir="1">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap block nx-lab" id="triagem" aria-labelledby="triage-title">
+  <div>
+    <h2 id="triage-title">Uma triagem <em>na prática</em><span>.</span></h2>
+    <p>No Automation Studio, você escolhe o que verificar primeiro. Neste exemplo, a carga abaixo de 25% leva ao teste de bateria. A partir de 25%, o fluxo confere o espaço livre.</p>
+    <p>Mude a carga para testar os dois caminhos. A simulação roda no navegador, sem conexão com um aparelho.</p>
+  </div>
+  <div class="nx-flow" data-branch="low">
+    <div class="nx-level"><label for="charge">Carga simulada</label><output id="charge-value" for="charge">18%</output></div>
+    <input type="range" id="charge" min="0" max="100" value="18" disabled>
+    <div class="nx-path" aria-hidden="true">
+      <span class="origin">Triagem</span>
+      <svg viewBox="0 0 100 120" preserveAspectRatio="none">
+        <path class="low" d="M0 60 C50 60 50 22 100 22"/><path class="high" d="M0 60 C50 60 50 98 100 98"/>
+      </svg>
+      <span class="low">Bateria</span><span class="high">Armazenamento</span>
+      <svg viewBox="0 0 100 120" preserveAspectRatio="none">
+        <path class="low" d="M0 22 C50 22 50 60 100 60"/><path class="high" d="M0 98 C50 98 50 60 100 60"/>
+      </svg>
+      <span class="report">Relatório</span>
+    </div>
+    <p role="status" id="branch-result">O relatório recebe o nível de bateria.</p>
+    <noscript>Ative o JavaScript para alterar o nível de carga.</noscript>
+  </div>
+</section>
+<section class="wrap block nx-access" id="disponibilidade">
+  <div><h2>Disponibilidade<span>.</span></h2>
+    <p>O NSEC Nexus OMNISYSTEM ainda não está disponível para download público. As capturas mostram versões de desenvolvimento com dados de teste.</p>
+  </div>
+  <button class="primary" type="button" disabled>Baixar NSEC Nexus</button>
+</section>
+<!-- viewer -->

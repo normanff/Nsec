@@ -1,4 +1,4 @@
-import {showroom} from './showroom.mjs';
+import {showroom,nexus} from './showroom.mjs';
 import {studio} from './studio.mjs';
 import { mkdir, copyFile, rm, readFile, writeFile } from 'node:fs/promises';
 
@@ -33,6 +33,8 @@ const entries = [...worldList.matchAll(/<li id="(mundo-[a-z]+)" class="(world-\d
 if (entries.length !== 7) throw new Error('A trilha precisa conter os sete mundos.');
 await studio();
 await writeFile('dist/produtos.html',showroom(await readFile('dist/produtos.html','utf8'),entries));
+await writeFile('dist/nsec-nexus.html',showroom(await readFile('dist/nsec-nexus.html','utf8'),entries,true));
+for(const [id] of nexus.slice(1))await copyFile('assets/nexus-'+id+'.png','dist/assets/nexus-'+id+'.png');
 for(const [,id] of entries)await copyFile('assets/'+id+'.svg','dist/assets/'+id+'.svg');
 const chapters = entries.map(([, id, theme, name, body]) =>
   `<details id="${id}" class="world-chapter ${theme}"><summary><img src="assets/${id}.svg" alt="" loading="lazy">${name}</summary><div class="chapter-body">${body}</div></details>`
