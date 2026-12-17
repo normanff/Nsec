@@ -113,13 +113,24 @@ test('the studio links to a dedicated catalog with a page per product', () => {
   }
 });
 
-test('interactive product tour uses four real screens and seven linked illustrations', () => {
+test('interactive product tour uses six real screens and seven linked illustrations', () => {
   const html = fs.readFileSync('dist/produtos.html','utf8');
-  for(const screen of ['worlds','academy','battle','workshop']) {
+  for(const screen of ['worlds','academy','battle','workshop','map','achievements']) {
     assert.ok(html.includes('href="assets/'+screen+'.webp"'));
   }
   assert.equal([...html.matchAll(/href="mundos.html#mundo-/g)].length,7);
   assert.ok(html.includes('href="unio-code.html#demo"'));
   assert.ok(html.includes('id="zoom"'));
   assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/showroom.js','utf8')));
+});
+
+test('all pages load the motion layer, including motion preferences', () => {
+  for (const page of pages) {
+    const html = fs.readFileSync('dist/'+page,'utf8');
+    for (const file of ['css/motion.css','js/motion.js']) assert.ok(html.includes(file));
+  }
+  assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/motion.js','utf8')));
+  assert.match(fs.readFileSync('dist/css/motion.css','utf8'), /prefers-reduced-motion/);
+  const product = fs.readFileSync('dist/unio-code.html','utf8');
+  assert.equal([...product.matchAll(/<img src="assets\/[a-z]+\.webp" width="1600" height="1000"/g)].length,6);
 });

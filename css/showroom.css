@@ -14,13 +14,13 @@
 .rig{position:relative;perspective:1100px;padding:2% 5% 4%}
 .laptop{display:block;position:relative;background:#070709;padding:2.5% 1.6% 1.65%;border-radius:3% 3% .7% .7% /5% 5% 1% 1%;box-shadow:0 0 0 1px #171414,0 0 0 2px #978083,0 0 0 3px #3c3738,0 35px 60px #0009,-2px -2px 3px #ff6666;transition:transform .4s ease-out}
 .laptop:before{content:'';position:absolute;left:50%;top:1.4%;width:5px;height:5px;border-radius:50%;background:#1a1a23}
-.laptop img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+.laptop img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#111}
 .laptop span{position:absolute;right:4%;bottom:7%;background:#111e;border:1px solid #fff6;border-radius:var(--control-radius);width:40px;height:40px;display:grid;place-items:center;font-size:24px;transition:background .25s}
 .laptop:hover span{background:#cc1521}
 .rig:after,.rig:before{position:absolute;content:"";pointer-events:none;bottom:3%;left:-2%;width:104%;height:4.4%;border-radius:2px 2px 4% 4% /10% 10% 85% 85%;background:linear-gradient(#ffffff77,transparent 19%,#0002 48%,#000c 92%),linear-gradient(90deg,#b33333,#f8a19c 1%,#53494c 6%,#999499 21%,#545057 40%,#28282e 41%,#292931 59%,#665f63 60%,#9c9599 88%,#332f34 98%,#ff706b);box-shadow:0 5px 9px #000,0 9px 44px #f00a}
 .rig:before{filter:blur(15px);background:#e5242a;transform:translateY(95%) scaleX(.9)}
-.reel{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(62px,7vw,130px);gap:24px;padding-bottom:32px}
-.reel a{display:flex;align-items:center;gap:16px;padding:20px 0;position:relative;border-top:1px solid #ffffff38;color:#aaa7aa;transition:color .3s}
+.reel{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);margin-top:clamp(62px,7vw,130px);gap:16px;padding-bottom:32px}
+.reel a{display:flex;align-items:center;gap:10px;font-size:clamp(13px,1vw,16px);padding:20px 0;position:relative;border-top:1px solid #ffffff38;color:#aaa7aa;transition:color .3s}
 .reel a:before{content:"";position:absolute;inset:-1px 0 auto;background:var(--red);height:2px;transform-origin:left;transform:scaleX(0);transition:transform .5s}
 .reel a[aria-current]:before{transform:scaleX(1)}
 .reel img{width:32%;border-radius:5px;opacity:.6;transition:.4s;outline:1px solid #ffffff40}
@@ -46,6 +46,7 @@
 #zoom button{padding:10px 0}
 #zoom button:hover{color:#ff777b}
 #zoom img{display:block;max-height:73svh;width:100%;object-fit:contain}
+@media(min-width:781px) and (max-width:1190px){.reel{grid-template-columns:repeat(3,1fr);row-gap:0}.reel img{max-width:80px}}
 @media(max-width:1100px){
  .panorama{display:grid;grid-template-columns:repeat(4,1fr)}
  .panorama a{height:190px}

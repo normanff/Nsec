@@ -1,5 +1,6 @@
 const slides = [
-  ['worlds','Mundos'],['academy','Python Academy'],['battle','Battle Time'],['workshop','Oficina Python']
+  ['worlds','Mundos'],['academy','Python Academy'],['battle','Battle Time'],['workshop','Oficina Python'],
+  ['map','Mapa mental'],['achievements','Conquistas']
 ];
 export function showroom(html, chapters){
   return html.replace('<!-- slides -->',slides.map(([asset,title],i)=>

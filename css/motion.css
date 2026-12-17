@@ -1,0 +1,93 @@
+/* The overlay only paints. The original links stay in the tab order. */
+.laptop{overflow:hidden}
+.laptop .shutter{position:absolute;top:3.7%;left:1.6%;width:96.8%;pointer-events:none}
+.laptop span{z-index:2}
+@keyframes aperture {
+  from {clip-path:polygon(0 0,0 0,0 100%,0 100%);transform:scale(1.11)}
+  to {clip-path:polygon(0 0,120% 0,100% 100%,0 100%);transform:scale(1)}
+}
+@keyframes recede {to{transform:scale(.91) rotate(-2deg);filter:brightness(.45)}}
+@keyframes sweep {0%{translate:-150% 0}100%{translate:150% 0}}
+@keyframes arrow-run {
+  34%{translate:115% -115%;opacity:0}
+  35%{translate:-115% 115%;opacity:0}
+  100%{translate:0 0;opacity:1}
+}
+@keyframes punch {
+  0%{transform:perspective(980px) rotateX(70deg) translateY(55px);opacity:.1}
+  72%{transform:perspective(980px) rotateX(-5deg) translateY(-5px)}
+  100%{transform:none}
+}
+@keyframes scan {0%{background-position:115% 0}100%{background-position:-15% 0}}
+@keyframes open-book {from{transform:perspective(1000px) rotateX(-35deg) scale(.75);opacity:0}}
+@keyframes stage-light {from{transform:scale(1.25) rotate(-9deg);opacity:.1}to{transform:scale(1.2) rotate(0deg);opacity:.76}}
+@keyframes arrow-dive {50%{translate:0 7px}}
+@keyframes intro-logo {from{rotate:-35deg;scale:.55;opacity:0}65%{scale:1.2;rotate:6deg}}
+@keyframes pop {from{scale:.91;opacity:.5}55%{scale:1.03}}
+@keyframes gallery-depth {
+  0%{transform:perspective(1100px) rotateY(28deg) scale(.78);filter:brightness(.45)}
+  42%,58%{transform:none;filter:brightness(1)}
+  100%{transform:perspective(1100px) rotateY(-28deg) scale(.78);filter:brightness(.45)}
+}
+@keyframes move-scene {from{translate:0 0}to{translate:0 22%;scale:1.18}}
+@keyframes unveil {from{clip-path:inset(0 98% 0 0);scale:1.18}to{clip-path:inset(0);scale:1}}
+@keyframes curtain {from{clip-path:inset(0 48% 0 48%);scale:.85}to{clip-path:inset(0);scale:1}}
+@keyframes rail {from{translate:-12% 0}to{translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+  :root::view-transition-old(root){animation:recede .58s ease-in both}
+  :root::view-transition-new(root){animation:aperture .7s cubic-bezier(.72,0,.12,1) both}
+  .cover h1 em,.profile h1 em,.hero .hero-copy h1 em{display:inline-block;transform-origin:bottom left;animation:punch .86s cubic-bezier(.21,.76,.35,1) .14s backwards}
+  .logo img,.wordmark img,.product-info h2 img{animation:intro-logo .82s cubic-bezier(.26,.78,.4,1)}
+  .logo:hover img,.wordmark:hover img{rotate:-12deg;scale:1.13}
+  .logo img,.wordmark img{transition:rotate .32s,scale .3s}
+  .scroll svg{animation:arrow-dive 1s ease-in-out 4}
+  .showroom:before{animation:stage-light 1.8s cubic-bezier(.18,.67,.23,1)}
+  .reel a,.head nav a,.mobile-nav:not(.hidden) a,.doc-nav a{animation:rail .52s ease-out both;animation-delay:calc(var(--slot,0) * 70ms)}
+  :is(.reel,nav)>a:nth-of-type(2){--slot:1}
+  :is(.reel,nav)>a:nth-of-type(3){--slot:2}
+  :is(.reel,nav)>a:nth-of-type(4){--slot:3}
+  :is(.reel,nav)>a:nth-of-type(5){--slot:4}
+  :is(.reel,nav)>a:nth-of-type(6){--slot:5}
+  :is(.primary,.talk,.button,.art-control button,.top,.viewer button,.world-index a,.guide-nav a,.gallery-picker button){
+    position:relative;isolation:isolate;overflow:hidden;
+  }
+  :is(.primary,.talk,.button,.art-control button,.top,.viewer button,.world-index a,.guide-nav a,.gallery-picker button)::before{
+    content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(circle at var(--hot-x,50%) var(--hot-y,50%),#fff3,transparent 60%);
+    opacity:0;transition:opacity .3s
+  }
+  :is(.primary,.talk,.button,.art-control button,.top,.viewer button,.world-index a,.guide-nav a,.gallery-picker button):hover::before{opacity:1}
+  :is(.primary,.talk,.button,.laptop,.screen-card a,.panorama a)::after{
+    content:"";pointer-events:none;position:absolute;inset:0;translate:-150% 0;
+    background:linear-gradient(111deg,transparent 36%,#fff4,transparent 64%)
+  }
+  .screen-card a{position:relative}
+  :is(.primary,.talk,.button,.laptop,.screen-card a,.panorama a):is(:hover,:focus-visible)::after{animation:sweep .85s ease-out}
+  .primary svg,.talk svg,.line-link svg{pointer-events:none}
+  :is(.primary,.talk,.line-link):is(:hover,:focus-visible) svg{animation:arrow-run .46s ease}
+  .line-link:hover,.contact a:hover{background:linear-gradient(100deg,currentColor 30%,#ff6266 50%,currentColor 70%) 115% 0/400% 100%;background-clip:text;-webkit-text-fill-color:transparent;animation:scan 1.05s}
+  .exercise label{transition:translate .32s,background-color .25s}
+  .exercise label:has(input:checked){translate:5px 0}
+  .exercise label:has(input:checked) code{color:#ffaaa6}
+  .exercise label input:checked{animation:pop .5s}
+  .story-steps li:not([hidden]) :is(h3,p){animation:rail .55s cubic-bezier(.2,.8,.2,1)}
+  .story-steps li:not([hidden]) .world-frame svg{animation:open-book .72s cubic-bezier(.21,.9,.25,1)}
+  details[open]:not(.world-chapter)>:not(summary){animation:rail .42s ease-out}
+  dialog[open]{animation:open-book .45s cubic-bezier(.16,.95,.25,1)}
+  .reel a:nth-child(5){--slot:4}
+  .reel a:nth-child(6){--slot:5}
+  .screen-card.is-current figcaption{animation:rail .45s ease-out}
+  .screen-card a:hover img{scale:1.042}
+  .screen-card a img{transition:scale .68s}
+  .reel a[aria-current] img{animation:pop .38s}
+  .reel a[aria-current] small{animation:rail .45s}
+  @supports (animation-timeline:view()){
+    .screen-card a{animation:gallery-depth linear both;animation-timeline:view(inline);animation-range:entry 0% exit 100%}
+    .cover .drawing,.hero .hero-photo{animation:move-scene linear both;animation-timeline:view();animation-range:exit 0% exit 95%}
+    #destaque .photo,.launch img{animation:curtain linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    .panorama a img{animation:unveil linear both;animation-timeline:view();animation-range:entry 0% entry 68%}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .laptop,.panorama a,.reel *{transition:none!important}
+}

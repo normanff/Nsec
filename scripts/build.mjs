@@ -42,9 +42,9 @@ await writeFile(path.join(output, 'mundos.html'), atlas.replace('<!-- world-chap
 
 for (const asset of ['nsec.svg','editorial.woff2','Instrument-Serif-LICENSE.txt','ondas.webp','nsec-social.jpg','favicon.svg', 'ambient-particles.svg', 'ambient-particles-still.svg', 'preview-unio.jpg', 'bancada-unio.webp', 'academy.webp', 'map.webp', 'battle.webp', 'world-atlas.svg', 'worlds.webp', 'workshop.webp', 'achievements.webp', 'InterVariable.woff2', 'Inter-LICENSE.txt']) await copyFile(path.join(root, 'assets', asset), path.join(output, 'assets', asset));
 
-await build({ entryPoints: ['css/site.css','css/studio.css','css/showroom.css','css/edition.css'], outdir: path.join(output, 'css'), minify: true });
+await build({ entryPoints: ['css/site.css','css/studio.css','css/showroom.css','css/edition.css','css/motion.css'], outdir: path.join(output, 'css'), minify: true });
 
-await build({ entryPoints: ['app', 'reveal', 'studio', 'rotas', 'showroom'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
+await build({ entryPoints: ['app', 'reveal', 'studio', 'rotas', 'showroom', 'motion'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
 
 console.log('Site compilado em dist/');
 

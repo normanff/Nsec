@@ -67,7 +67,7 @@
   const {sin,cos,PI,exp} = Math;
   // Each section of the surface is a continuous filament. A ridge folds over its neighbors.
   let previous=0, morph=1, start=0;
-  function surface(u,v){
+  function morphPoint(u,v){
     const target=shape(u,v,mode);
     if(morph===1) return target;
     // Sweep the change across the filaments, from the lower edge to the crest.
@@ -96,6 +96,40 @@
       - (208+38*cos(t*.65)+y*62)*ridge*cos(a*3.65+dx*4)
       + (100+22*x)*rise*sin(v*3.8+u*3.4+t*.28)
       + 107*exp(-((u-.86)*(u-.86))*39)*cos(v*5.2+t*.32)];
+  }
+
+  // Assemble the mesh from three illuminated strokes of the studio monogram.
+  const launch=performance.now();
+  let waveStart=-2000, waveX=0, waveY=0, radius=0;
+  let opening=motion.matches?1:0, pointerX=-999, pointerY=-999, impulse=0;
+  function surface(u,v) {
+    const p=morphPoint(u,v);
+    if(opening<1){
+      const fraction=Math.max(0,Math.min(1,(opening-.22*v)/.78));
+      const progress=fraction*fraction*(3-2*fraction);
+      const segment=Math.min(2,Math.floor(u*3)), q=u*3-segment;
+      const sx=338+segment*114+q*114+(v-.5)*52;
+      const sy=segment===1?173+q*300:473-q*300;
+      p[0]+=(sx-p[0])*(1-progress);
+      p[1]+=(sy-p[1])*(1-progress)+sin(progress*PI)*58*cos(u*8+v*5);
+    }
+    if(impulse>.01){
+      const dx=p[0]-pointerX,dy=p[1]-pointerY,d=dx*dx+dy*dy;
+      if(d<95000){
+        const push=impulse*1.5*exp(-d/13500);
+        p[0]+=dx*push;p[1]+=dy*push;
+      }
+    }
+    if(radius>0 && radius<840){
+      const dx=p[0]-waveX, dy=p[1]-waveY;
+      const d=Math.sqrt(dx*dx+dy*dy)+1;
+      const delta=(d-radius)/54;
+      if(Math.abs(delta)<3){
+        const kick=96*exp(-delta*delta)*(1-radius/840)/d;
+        p[0]+=dx*kick;p[1]+=dy*kick;
+      }
+    }
+    return p;
   }
   function scene(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -158,6 +192,9 @@
         x+=(aimX-x)*.12;
         y+=(aimY-y)*.12;
       }
+      opening=motion.matches?1:Math.min(1,Math.max(0,(now-launch-190)/1550));
+      radius=motion.matches?0:(now-waveStart)*.72;
+      impulse*=.92;
       morph=motion.matches ? 1 : Math.min(1,(now-start)/1050);
       last=now;
       scene();
@@ -165,7 +202,7 @@
     if (!motion.matches && now<until) frame=requestAnimationFrame(tick);
   }
   function wake(ms){
-    until=performance.now()+ms;
+    until=Math.max(until,performance.now()+ms);
     if(!frame && !motion.matches && visible)frame=requestAnimationFrame(tick);
   }
   function resize(){
@@ -181,13 +218,26 @@
   resize();
   art.querySelector('img').hidden=true;
   window.addEventListener('resize',resize);
-  motion.addEventListener('change',()=>{time=x=y=aimX=aimY=0;morph=1;resize()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake(1800)});
+  motion.addEventListener('change',()=>{opening=1;time=x=y=aimX=aimY=impulse=radius=0;morph=1;resize()});
   art.parentElement.addEventListener('pointermove',event=>{
     if(motion.matches || event.pointerType==='touch')return;
     const box=art.getBoundingClientRect();
+    const ratio=width/box.width;
+    pointerX=((event.clientX-box.left)*ratio-origin)/scale;
+    pointerY=((event.clientY-box.top)*ratio-height*.49)/scale+325;
+    impulse=1;
     aimX=(event.clientX-box.left)/box.width*2-1;
     aimY=(event.clientY-box.top)/box.height*2-1;
     wake(1100);
+  });
+  art.addEventListener('click',event=>{
+    if(motion.matches)return;
+    const box=art.getBoundingClientRect(),ratio=width/box.width;
+    waveX=((event.clientX-box.left)*ratio-origin)/scale;
+    waveY=((event.clientY-box.top)*ratio-height*.49)/scale+325;
+    waveStart=performance.now();
+    wake(1600);
   });
   let touch;
   art.addEventListener('touchstart',e=>touch=e.touches[0],{passive:true});
@@ -199,7 +249,7 @@
   controls.onclick=event=>{
     const button=event.target.closest('button');
     if(!button)return;
-    previous=mode;
+    opening=1;previous=mode;
     start=performance.now();
     morph=motion.matches?1:0;
     mode=(mode+Number(button.dataset.step)+names.length)%names.length;

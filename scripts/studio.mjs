@@ -70,6 +70,8 @@ ${home?'<script src="js/rotas.js"></script>':''}
 <script defer src="js/studio.js"></script>
 <link rel="stylesheet" href="css/edition.css">
 ${file==='produtos.html'?'<link rel="stylesheet" href="css/showroom.css"><script defer src="js/showroom.js"></script>':''}
+<link rel="stylesheet" href="css/motion.css">
+<script defer src="js/motion.js"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
