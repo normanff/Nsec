@@ -134,3 +134,12 @@ test('all pages load the motion layer, including motion preferences', () => {
   const product = fs.readFileSync('dist/unio-code.html','utf8');
   assert.equal([...product.matchAll(/<img src="assets\/[a-z]+\.webp" width="1600" height="1000"/g)].length,6);
 });
+
+test('the home page keeps only the interactive wave with a static fallback', () => {
+  const html=fs.readFileSync('dist/index.html','utf8');
+  assert.match(html,/class="drawing">\s*<img src="assets\/ondas.webp"[^>]*>\s*<canvas/);
+  assert.doesNotMatch(html,/art-control|art-name|data-step/);
+  const studio=fs.readFileSync('dist/js/studio.js','utf8');
+  assert.doesNotThrow(()=>new vm.Script(studio));
+  assert.doesNotMatch(studio,/data-step|art-control|touchend/);
+});

@@ -21,6 +21,7 @@
   const sections = [...document.querySelectorAll('main section[id]')];
 
   let active = null, hovered = null, frame = 0;
+  let currentSection;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -32,7 +33,8 @@
 
     const link = links.find(a => a === document.activeElement) || hovered || active;
 
-    nav.classList.toggle('has-marker', Boolean(link && nav.offsetWidth));
+    if (!nav.offsetWidth) return;
+    nav.classList.toggle('has-marker', Boolean(link));
 
     if (link) {
 
@@ -94,17 +96,17 @@
 
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = sections.at(-1);
 
-    active = links.find(a => a.hash === `#${current?.id}`) || null;
-
-    [...links, ...mobileLinks].forEach(a => {
-
-      if (a.hash === `#${current?.id}`) a.setAttribute('aria-current', 'location');
-
-      else a.removeAttribute('aria-current');
-
-    });
-
-    paint();
+    // Only update the links when the active section changes, not every scroll frame.
+    if(currentSection !== current){
+      currentSection=current;
+      const hash = "#" + current?.id;
+      active = links.find(a => a.hash === hash) || null;
+      for (const a of [...links,...mobileLinks]) {
+        if(a.hash===hash) a.setAttribute("aria-current","location");
+        else a.removeAttribute("aria-current");
+      }
+      paint();
+    }
 
   }
 
@@ -165,11 +167,12 @@
 
   addEventListener('scroll', schedule, {passive:true});
 
-  addEventListener('resize', schedule);
+  function remeasure(){currentSection=null;destination="";schedule()}
+  addEventListener('resize', remeasure);
 
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(nav);
+  if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(nav);
 
-  document.fonts?.ready.then(schedule);
+  document.fonts?.ready.then(remeasure);
 
   schedule();
 
@@ -191,8 +194,16 @@
     return rect.left + rect.width / 2;
   }
 
+  // Snap positions only depend on layout. Reuse them throughout the swipe.
+  let positions;
+  function measure() {
+    const origin = track.scrollLeft - centerOf(track);
+    positions = cards.map(card => origin + centerOf(card));
+    schedule();
+  }
+
   function goTo(index) {
-    const left = track.scrollLeft + centerOf(cards[index]) - centerOf(track);
+    const left = positions[index];
     track.scrollTo({left, behavior: motion.matches ? 'auto' : 'smooth'});
   }
 
@@ -211,8 +222,8 @@
   let frame = 0;
   function syncSelection() {
     frame = 0;
-    const middle = centerOf(track);
-    const distances = cards.map(card => Math.abs(centerOf(card) - middle));
+    const left = track.scrollLeft;
+    const distances = positions.map(position => Math.abs(position - left));
     const next = distances.indexOf(Math.min(...distances));
     if (selected === next) return;
     selected = next;
@@ -223,8 +234,8 @@
     if (!frame) frame = requestAnimationFrame(syncSelection);
   }
   track.addEventListener('scroll', schedule, {passive:true});
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(track);
-  else window.addEventListener('resize', schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
+  else window.addEventListener('resize', measure);
   track.addEventListener('keydown', event => {
     if (event.target !== track || event.altKey || event.metaKey || event.ctrlKey) return;
     const targets = {ArrowLeft:selected-1, ArrowRight:selected+1, Home:0, End:cards.length-1};
@@ -232,7 +243,7 @@
     event.preventDefault();
     goTo(Math.max(0, Math.min(cards.length-1, targets[event.key])));
   });
-  syncSelection();
+  measure();
 
 
 })();

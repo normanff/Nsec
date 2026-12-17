@@ -8,6 +8,7 @@
  const dialog=document.querySelector('#zoom');
  const large=dialog.querySelector('img');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const compact=matchMedia('(max-width:900px), (pointer:coarse)');
  let selected=0, start;
  function show(i){
    const old=screen.src;
@@ -22,13 +23,14 @@
    dialog.querySelector('strong').textContent=name;
    if(!reduced.matches && !dialog.open && old!==screen.src) {
      link.querySelectorAll('.shutter').forEach(node=>node.remove());
-     for(let j=0;j<8;j++){
+     const panes=compact.matches?5:8;
+     for(let j=0;j<panes;j++){
        const strip=document.createElement('img');
        strip.alt='';strip.src=old;strip.className='shutter';
-       strip.style.clipPath='inset(0 '+(87.5-j*12.5)+'% 0 '+j*12.5+'%)';
+       strip.style.clipPath='inset(0 '+(100-(j+1)*100/panes)+'% 0 '+(j*100/panes)+'%)';
        link.append(strip);
        strip.animate([{transform:'none'},{transform:'translateY('+(j%2?'':'-')+'103%)'}],
-        {duration:530,delay:j*42,fill:'both',easing:'cubic-bezier(.66,0,.24,1)'}).onfinish=()=>strip.remove();
+        {duration:compact.matches?420:530,delay:j*(compact.matches?26:42),fill:'both',easing:compact.matches?'cubic-bezier(.33,.08,.18,1)':'cubic-bezier(.66,0,.24,1)'}).onfinish=()=>strip.remove();
      }
    }
    if(!reduced.matches && dialog.open) large.animate([{opacity:.35,transform:'scale(1.045)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
@@ -47,12 +49,12 @@
      show(selected+(e.key==='ArrowLeft'?-1:1));
      if(el===reel)slides[selected].focus({preventScroll:true});
    });
-   el.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+   el.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
    el.addEventListener('touchend',e=>{
-     const end=e.changedTouches[0];
-     if(!start||Math.abs(start.clientY-end.clientY)>42)return;
-     const dx=start.clientX-end.clientX;
-     if(Math.abs(dx)>50)show(selected+Math.sign(dx));
+     if(!start)return;
+     const end=e.changedTouches[0], dx=start.clientX-end.clientX, dy=start.clientY-end.clientY;
+     start=null;
+     if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.8)show(selected+Math.sign(dx));
    });
  }
  rig.onpointermove=e=>{

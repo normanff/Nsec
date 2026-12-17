@@ -23,7 +23,7 @@ nav a{display:block;position:relative;padding-block:12px;transition:color .2s}
 nav a:hover,nav a[aria-current]{color:#fff}
 .head nav a::after{content:"";position:absolute;bottom:3px;height:2px;left:0;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .27s}
 .head nav a:hover:after,.head nav [aria-current]:after{transform:scaleX(1)}
-.talk,.primary,.line-link,.scroll,.art-control:not([hidden]),.spec,.contact a{display:inline-flex;align-items:center}
+.talk,.primary,.line-link,.scroll,.spec,.contact a{display:inline-flex;align-items:center}
 .talk,.primary{gap:23px;border-radius:var(--control-radius);font-size:15px;letter-spacing:-.02em;font-weight:560;transition:background .25s,transform .25s,border .25s}
 .talk{border:1px solid #ffffff52;padding:10px 18px;gap:17px}
 .talk svg{width:16px}
@@ -32,11 +32,11 @@ nav a:hover,nav a[aria-current]{color:#fff}
 #menu{display:none}
 .cover{position:relative;isolation:isolate;border-bottom:1px solid var(--line);overflow:hidden}
 .cover-inner{min-height:clamp(620px,calc(92svh - 90px),960px);display:flex;flex-direction:column;justify-content:center;position:relative;padding:80px 0 115px;pointer-events:none}
-.cover-inner a,.cover-inner button{pointer-events:auto}
+.cover-inner :is(a,h1,p){pointer-events:auto}
 .drawing{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 48% 53% at 80% 52%,#32080c88,transparent)}
 .drawing>*{position:absolute;inset:0;width:100%;height:100%}
 .drawing img{object-fit:fill}
-.label,.spec,.art-name,.scroll{font-family:'Cascadia Mono',Consolas,monospace}
+.label,.spec,.scroll{font-family:'Cascadia Mono',Consolas,monospace}
 .label{color:#e2dedf;display:flex;align-items:center;gap:14px;letter-spacing:.13em;text-transform:uppercase;font-size:14px;margin-bottom:1.65rem}
 .label:before{content:'';background:var(--red);width:36px;height:2px}
 h1,h2{font-weight:520;letter-spacing:-.068em;line-height:1.04;text-wrap:balance}
@@ -49,15 +49,11 @@ h1 span,h2 span{color:var(--red)}
 .primary:hover{background:#f02930;transform:translateY(-2px)}
 .primary:active{transform:scale(.98)}
 .cover-bottom{position:absolute;inset:auto 0 34px}
-.scroll,.art-name{font-size:13px;letter-spacing:.035em;color:#c5c1c2;gap:11px}
+.scroll{font-size:13px;letter-spacing:.035em;color:#c5c1c2;gap:11px}
 .scroll svg{width:17px;height:20px;color:var(--red)}
 .scroll:hover svg{transform:translateY(4px)}
-.art-control{gap:9px}
-.art-name{margin-right:10px}
-.art-control button,.top{width:44px;height:44px;border-radius:var(--control-radius);border:1px solid #ffffff47;display:grid;place-items:center;transition:background .3s,color .3s}
-.art-control button:hover,.top:hover{background:var(--text);color:#121215}
-.art-control button:first-of-type svg{transform:rotate(-135deg)}
-.art-control button:last-of-type svg{transform:rotate(45deg)}
+.top{width:44px;height:44px;border-radius:var(--control-radius);border:1px solid #ffffff47;display:grid;place-items:center;transition:background .3s,color .3s}
+.top:hover{background:var(--text);color:#121215}
 .top svg{transform:rotate(-45deg)}
 .block,.profile,.catalog,.contact{padding-block:clamp(64px,6.6vw,120px)}
 .block+.block{border-top:1px solid var(--line)}
@@ -122,12 +118,9 @@ footer{background:#121214;border-top:1px solid var(--line)}
   h1{font-size:clamp(44px,12.9vw,85px)}
   .label{font-size:12px;margin-bottom:20px}
   .lead{max-width:27em;margin:22px 0 26px;font-size:17px}
-  .cover-bottom{bottom:17px}
+  .cover-bottom{bottom:10px;justify-content:center}
   .primary{font-size:15px;padding:14px 18px}
-  .scroll,.art-name{font-size:12px;letter-spacing:0;gap:6px}
-  .art-control{gap:6px}
-  .art-name{margin-right:4px}
-  .art-control button{width:40px;height:40px}
+  .scroll{min-height:44px;padding-inline:12px;font-size:12px;letter-spacing:0;gap:6px}
   .behind,.feature,.contact{grid-template-columns:1fr;gap:26px}
   .row{align-items:center;flex-wrap:wrap;gap:10px}
   .photo img,.desk{aspect-ratio:1.6}
@@ -140,8 +133,6 @@ footer{background:#121214;border-top:1px solid var(--line)}
   .head{gap:9px}
   .head .logo{font-size:19px}
   .head .talk{font-size:13px;padding:6px 9px}
-  .scroll{font-size:0}
-  .scroll svg{width:22px}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}

@@ -38,9 +38,10 @@
       for (const {target,isIntersecting} of entries) {
         if (!isIntersecting) continue;
         reveal.unobserve(target);
-        if (!motion.matches && !target.matches(':focus-within'))
-          target.animate([{opacity:.4,transform:'translateY(28px)'},{opacity:1,transform:'none'}],
-            {duration:650,easing:'cubic-bezier(.17,.7,.24,1)'});
+        if (motion.matches || target.matches(':focus-within')) continue;
+        const phone=matchMedia('(max-width:900px), (pointer:coarse)').matches;
+        target.animate([{opacity:phone ? .58 : .4,transform:phone?'translateY(14px)':'translateY(28px)'},{opacity:1,transform:'none'}],
+          {duration:phone?480:650,easing:'cubic-bezier(.17,.7,.24,1)'});
       }
     }, {threshold:.09});
     document.querySelectorAll('.feature,.behind,.contact,.desk').forEach(el=>reveal.observe(el));
@@ -60,33 +61,11 @@
   const canvas = art.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const controls = document.querySelector('.art-control');
-  const names = ['Ondas','Órbita','Hélice'];
-  let width, height, scale, origin, mode=0, time=0, frame=0, last=0, until=0;
+  let width, height, scale, origin, mobile, time=0, frame=0, last=0, until=0;
   let x=0, y=0, aimX=0, aimY=0, visible=true;
   const {sin,cos,PI,exp} = Math;
-  // Each section of the surface is a continuous filament. A ridge folds over its neighbors.
-  let previous=0, morph=1, start=0;
-  function morphPoint(u,v){
-    const target=shape(u,v,mode);
-    if(morph===1) return target;
-    // Sweep the change across the filaments, from the lower edge to the crest.
-    const p=Math.max(0,Math.min(1,morph*1.4-.4*v));
-    const blend=p*p*(3-2*p);
-    const source=shape(u,v,previous);
-    return [source[0]+(target[0]-source[0])*blend,source[1]+(target[1]-source[1])*blend];
-  }
-  function shape(u,v,mode) {
+  function shape(u,v) {
     const a=v-.5, t=time;
-    if (mode===1) {
-      const angle=2*PI*u, twist=angle*3+t*.3;
-      const radius=221+90*a*cos(twist)+26*sin(2*angle+t)+30*x;
-      return [528+radius*cos(angle)+a*74*sin(twist),337+radius*sin(angle)*.87+88*a*sin(twist)+y*50*cos(angle)];
-    }
-    if(mode===2){
-      const b=u*7.8+v*2.4+t*.45;
-      return [77+u*930+67*cos(b),470-295*u+158*sin(b+x*.48)+a*96+40*y*cos(3*u)];
-    }
     const center=.57+.22*a+.036*sin(t*.4)+.048*x;
     const dx=u-center;
     const ridge=exp(-dx*dx*20);
@@ -103,7 +82,7 @@
   let waveStart=-2000, waveX=0, waveY=0, radius=0;
   let opening=motion.matches?1:0, pointerX=-999, pointerY=-999, impulse=0;
   function surface(u,v) {
-    const p=morphPoint(u,v);
+    const p=shape(u,v);
     if(opening<1){
       const fraction=Math.max(0,Math.min(1,(opening-.22*v)/.78));
       const progress=fraction*fraction*(3-2*fraction);
@@ -131,6 +110,12 @@
     }
     return p;
   }
+  // Keep the same sparkle distribution without rerunning the generator per frame.
+  let seed=519;
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  const dust=Array.from({length:1750},()=>({
+    u:rand(),v:rand(),offset:(rand()-.5)*420*rand(),size:.25+rand()**5*1.6,alpha:.09+rand()**3*.74
+  }));
   function scene(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.save();
@@ -143,36 +128,36 @@
     fade.addColorStop(.82,'#ff2a2a');
     fade.addColorStop(1,'#e21225');
     ctx.globalCompositeOperation='lighter';
-    let seed=519;
-    const rand=()=>((seed=seed*16807%2147483647)/2147483647);
     ctx.fillStyle=fade;
-    for(let i=0;i<1750;i++){
-      const u=rand(),v=rand();
+    const particles=mobile?680:dust.length;
+    for(let i=0;i<particles;i++){
+      const {u,v,offset,size,alpha}=dust[i];
       const [px,py]=surface(u,v);
-      const offset=(rand()-.5)*420*rand();
-      const r=.25+rand()**5*1.6;
-      ctx.globalAlpha=.09+rand()**3*.74;
-      ctx.fillRect(px+offset*.37,py+offset,r,r);
+      ctx.globalAlpha=alpha;
+      ctx.fillRect(px+offset*.37,py+offset,size,size);
     }
-    const lines=width<800 ? 76 : 104;
+    // The smaller mesh still samples all three corners of the opening mark.
+    const lines=mobile?60:104, steps=mobile?90:200;
     ctx.strokeStyle=fade;
     for(let i=0;i<=lines;i++){
       const v=i/lines;
+      const dots=i%4===0;
       ctx.beginPath();
-      for(let j=0;j<=200;j++){
-        const [px,py]=surface(j/200,v);
+      for(let j=0;j<=steps;j++){
+        const [px,py]=surface(j/steps,v);
         ctx.lineTo(px,py);
+        if(mobile && dots){ctx.globalAlpha=.6;ctx.fillRect(px,py,1.28,1.28)}
       }
       const strength=.16+.62*(.5+.5*cos(v*18+time*.31))**2;
       ctx.globalAlpha=strength;
-      ctx.lineWidth=.85;
+      ctx.lineWidth=mobile?1:.85;
       ctx.stroke();
       if(i%3===0){
         ctx.globalAlpha=.045*strength;
         ctx.lineWidth=14;
         ctx.stroke();
       }
-      if(i%4===0){
+      if(!mobile && dots){
         ctx.globalAlpha=.6;
         for(let j=0;j<108;j++){
           const [px,py]=surface(j/108,v);
@@ -185,7 +170,7 @@
   function tick(now){
     frame=0;
     if (!visible || document.hidden) return;
-    if (now-last>=32 || motion.matches) {
+    if (now-last>=(mobile?15:32) || motion.matches) {
       const dt=Math.min(50,now-last);
       if(!motion.matches){
         time+=dt/1000;
@@ -195,7 +180,6 @@
       opening=motion.matches?1:Math.min(1,Math.max(0,(now-launch-190)/1550));
       radius=motion.matches?0:(now-waveStart)*.72;
       impulse*=.92;
-      morph=motion.matches ? 1 : Math.min(1,(now-start)/1050);
       last=now;
       scene();
     }
@@ -206,20 +190,22 @@
     if(!frame && !motion.matches && visible)frame=requestAnimationFrame(tick);
   }
   function resize(){
-    const dpr=Math.min(devicePixelRatio,1.7);
-    width=canvas.width=Math.round(art.clientWidth*dpr);
-    height=canvas.height=Math.round(art.clientHeight*dpr);
-    const mobile=innerWidth<=780;
+    mobile=innerWidth<=780;
+    const dpr=Math.min(devicePixelRatio,mobile?1.5:1.7);
+    const w=Math.round(art.clientWidth*dpr),h=Math.round(art.clientHeight*dpr);
+    if(width===w && height===h)return;
+    width=canvas.width=w;
+    height=canvas.height=h;
     scale=Math.min(width/(mobile?725:1450),height/(mobile?540:635));
     origin=width*(mobile ? .51 : .765)-scale*520;
     scene();
   }
-  controls.hidden=false;
   resize();
   art.querySelector('img').hidden=true;
-  window.addEventListener('resize',resize);
+  if('ResizeObserver' in window)new ResizeObserver(resize).observe(art);
+  else window.addEventListener('resize',resize);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake(1800)});
-  motion.addEventListener('change',()=>{opening=1;time=x=y=aimX=aimY=impulse=radius=0;morph=1;resize()});
+  motion.addEventListener('change',()=>{opening=1;time=x=y=aimX=aimY=impulse=radius=0;waveStart=-2000;scene();wake(1800)});
   art.parentElement.addEventListener('pointermove',event=>{
     if(motion.matches || event.pointerType==='touch')return;
     const box=art.getBoundingClientRect();
@@ -239,24 +225,6 @@
     waveStart=performance.now();
     wake(1600);
   });
-  let touch;
-  art.addEventListener('touchstart',e=>touch=e.touches[0],{passive:true});
-  art.addEventListener('touchend',e=>{
-    const end=e.changedTouches[0];
-    if(!touch || Math.abs(end.clientY-touch.clientY)>40 || Math.abs(end.clientX-touch.clientX)<55)return;
-    controls.querySelector(end.clientX>touch.clientX?'[data-step="-1"]':'[data-step="1"]').click();
-  });
-  controls.onclick=event=>{
-    const button=event.target.closest('button');
-    if(!button)return;
-    opening=1;previous=mode;
-    start=performance.now();
-    morph=motion.matches?1:0;
-    mode=(mode+Number(button.dataset.step)+names.length)%names.length;
-    controls.querySelector('.art-name').textContent='0'+(mode+1)+' / '+names[mode];
-    scene();
-    wake(4000);
-  };
   if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
     if(visible)wake(4200);

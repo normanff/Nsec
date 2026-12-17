@@ -1,18 +1,79 @@
 (() => {
   if(!Element.prototype.animate) return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const compact=matchMedia('(max-width:900px), (pointer:coarse)');
   const active=new Set();
   const ease='cubic-bezier(.2,.88,.25,1)';
-  function animate(node,frames,duration,delay=0) {
+  function animate(node,frames,duration,delay=0,easing=ease) {
     if (reduced.matches || !node) return;
-    const animation=node.animate(frames,{duration,delay,easing:ease,fill:'backwards'});
+    const animation=node.animate(frames,{duration,delay,easing,fill:'backwards'});
     active.add(animation);
     animation.oncancel=animation.onfinish=()=>active.delete(animation);
     return animation;
   }
 
+  // Preserve the original text nodes' spaces, emphasis and line breaks.
+  const hover=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
+  function setupHover(){
+    if(!hover.matches)return;
+    for(const title of document.querySelectorAll('main :is(h1,h2,h3),footer .contact h2')){
+      if(title.querySelector('a,button,input,.lift-word'))continue;
+      const nodes=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+      const texts=[];
+      while(nodes.nextNode())if(/\p{L}/u.test(nodes.currentNode.data))texts.push(nodes.currentNode);
+      const words=[];
+      for(const text of texts){
+        const fragment=document.createDocumentFragment();
+        for(const part of text.data.split(/(\s+)/)){
+          if(!part.trim()){fragment.append(part);continue}
+          const word=document.createElement('span');
+          word.className='lift-word';
+          word.textContent=part;
+          words.push(word);
+          fragment.append(word);
+        }
+        // Keep product name and icon as two separate flex items.
+        if(text.parentElement===title && title.querySelector('img')){
+          const group=document.createElement('span');
+          group.className='lift-group';
+          group.append(fragment);
+          text.replaceWith(group);
+        }else text.replaceWith(fragment);
+      }
+      let wave=[];
+      title.addEventListener('pointerenter',event=>{
+        if(!hover.matches || event.pointerType!=='mouse')return;
+        for(const fx of wave)fx.cancel();
+        const reverse=event.clientX>title.getBoundingClientRect().left+title.offsetWidth/2;
+        wave=words.map((word,i)=>animate(word,[
+          {transform:'translateY(0)',color:'currentColor'},
+          {transform:'translateY(-.085em) rotate(-1.3deg)',color:'#ff8888',offset:.36},
+          {transform:'translateY(.015em)',offset:.74},
+          {transform:'translateY(0)',color:'currentColor'}
+        ],660,Math.min(320,(reverse?words.length-1-i:i)*65),'ease-in-out'));
+      });
+    }
+  }
+  setupHover();
+  hover.addEventListener('change',setupHover);
+
+  // Light follows the pointer only over prose. Leave forms, links and code intact.
+  let lightFrame=0;
+  document.addEventListener('pointermove',event=>{
+    if(!hover.matches || event.pointerType!=='mouse' || lightFrame)return;
+    const el=event.target.closest('main p,.screen-card figcaption span');
+    if(!el)return;
+    lightFrame=requestAnimationFrame(()=>{
+      lightFrame=0;
+      if(!el.matches(':hover'))return;
+      const rect=el.getBoundingClientRect();
+      el.style.setProperty('--light-x',event.clientX-rect.left+'px');
+      el.style.setProperty('--light-y',event.clientY-rect.top+'px');
+    });
+  },{passive:true});
+
   // Magnetism moves the surface a few pixels, keeping the hit target stable.
-  const buttons=document.querySelectorAll('.primary,.talk,.button,.top,.art-control button,.guide-nav a,.gallery-picker button,.world-index a,.viewer button');
+  const buttons=document.querySelectorAll('.primary,.talk,.button,.top,.guide-nav a,.gallery-picker button,.world-index a,.viewer button');
   for(const el of buttons){
     let frame=0;
     function reset(){
@@ -40,7 +101,13 @@
       if(offset)animate(el,[{translate:offset},{translate:'0 0'}],350);
     });
     reduced.addEventListener('change',reset);
-    el.addEventListener('pointerdown',()=>animate(el,[{scale:1},{scale:.93,offset:.28},{scale:1.035,offset:.65},{scale:1}],440));
+    // A finger resting on a button may be starting a scroll. Confirm a tap first.
+    el.addEventListener('pointerdown',event=>{
+      if(event.pointerType!=='touch')animate(el,[{scale:1},{scale:.93,offset:.28},{scale:1.035,offset:.65},{scale:1}],440);
+    });
+    el.addEventListener('click',event=>{
+      if(event.pointerType==='touch')animate(el,[{scale:1},{scale:.965,offset:.35},{scale:1}],285);
+    });
   }
 
   // Stagger panels within each section without splitting their accessible labels.
@@ -53,13 +120,21 @@
         if(target.matches(':focus-within'))continue;
         const row=target.matches('article,a');
         const rank=row ? Array.from(target.parentElement.children).indexOf(target) : 0;
+        if(compact.matches){
+          animate(target,[{opacity:.55,transform:'translateY(15px)'},{opacity:1,transform:'none'}],490,rank*35);
+          continue;
+        }
         animate(target,[
           {opacity:.22,translate:'0 42px',rotate:row?'3deg':'-2deg',clipPath:'inset(0 0 78% 0)'},
           {opacity:1,translate:'0 0',rotate:'0deg',clipPath:'inset(-12% -12% -12% -12%)'}
         ],780,rank*62);
       }
     },{rootMargin:'0px 0px -4% 0px'});
-    headings.forEach(el=>observer.observe(el));
+    headings.forEach(el=>{
+      // On phones the parent section already handles these entrances.
+      if(compact.matches && el.closest('.installation-guide,.demo-section,.scope-section,.screen-gallery,.launch-notice,.contact,.pillars'))return;
+      observer.observe(el);
+    });
   }
 
   const response=document.querySelector('#exercise-result');

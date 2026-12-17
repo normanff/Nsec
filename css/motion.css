@@ -48,15 +48,15 @@
   :is(.reel,nav)>a:nth-of-type(4){--slot:3}
   :is(.reel,nav)>a:nth-of-type(5){--slot:4}
   :is(.reel,nav)>a:nth-of-type(6){--slot:5}
-  :is(.primary,.talk,.button,.art-control button,.top,.viewer button,.world-index a,.guide-nav a,.gallery-picker button){
+  :is(.primary,.talk,.button,.top,.viewer button,.world-index a,.guide-nav a,.gallery-picker button){
     position:relative;isolation:isolate;overflow:hidden;
   }
-  :is(.primary,.talk,.button,.art-control button,.top,.viewer button,.world-index a,.guide-nav a,.gallery-picker button)::before{
+  :is(.primary,.talk,.button,.top,.viewer button,.world-index a,.guide-nav a,.gallery-picker button)::before{
     content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;
     background:radial-gradient(circle at var(--hot-x,50%) var(--hot-y,50%),#fff3,transparent 60%);
     opacity:0;transition:opacity .3s
   }
-  :is(.primary,.talk,.button,.art-control button,.top,.viewer button,.world-index a,.guide-nav a,.gallery-picker button):hover::before{opacity:1}
+  :is(.primary,.talk,.button,.top,.viewer button,.world-index a,.guide-nav a,.gallery-picker button):hover::before{opacity:1}
   :is(.primary,.talk,.button,.laptop,.screen-card a,.panorama a)::after{
     content:"";pointer-events:none;position:absolute;inset:0;translate:-150% 0;
     background:linear-gradient(111deg,transparent 36%,#fff4,transparent 64%)
@@ -90,4 +90,55 @@
 }
 @media(prefers-reduced-motion:reduce){
   .laptop,.panorama a,.reel *{transition:none!important}
+}
+/* Keep the camera moves on phones, with shorter travel and no animated blur. */
+@keyframes soft-in {from{opacity:0;transform:translateY(12px) scale(.993)}}
+@keyframes soft-out {to{opacity:0;transform:translateY(-8px) scale(.99)}}
+@keyframes soft-type {from{opacity:.45;translate:0 .18em}to{opacity:1;translate:0 0}}
+@keyframes gentle-pan {to{translate:0 9%;scale:1.065}}
+@keyframes gentle-fold {to{transform:perspective(1200px) rotateX(-14deg) scale(.955)}}
+@keyframes card-glide {
+  0%{transform:perspective(1000px) rotateY(13deg) scale(.93);opacity:.72}
+  42%,58%{transform:none;opacity:1}
+  100%{transform:perspective(1000px) rotateY(-13deg) scale(.93);opacity:.72}
+}
+@keyframes panel-in {from{opacity:.35;transform:translateY(12px) scale(.97)}}
+@media (max-width:900px), (pointer:coarse){
+  @media (prefers-reduced-motion:no-preference){
+    :root{scroll-behavior:smooth}
+    :root::view-transition-old(root){animation:soft-out .3s ease-in both}
+    :root::view-transition-new(root){animation:soft-in .4s cubic-bezier(.22,.72,.28,1) both}
+    ::view-transition-group(*){animation-duration:.4s}
+    .cover h1 em,.profile h1 em,.hero .hero-copy h1 em{animation:soft-type .54s ease-out .08s backwards}
+    .reel a,.head nav a,.mobile-nav:not(.hidden) a,.doc-nav a{
+      animation:panel-in .34s ease-out backwards;animation-delay:calc(var(--slot,0) * 32ms)
+    }
+    dialog[open],.screen-card.is-current figcaption,details[open]:not(.world-chapter)>:not(summary){
+      animation:panel-in .36s cubic-bezier(.2,.75,.25,1)
+    }
+    @supports(animation-timeline:view()){
+      .cover .drawing,.hero .hero-photo{animation-name:gentle-pan}
+      .stage .rig{animation-name:gentle-fold}
+      .screen-card a{animation-name:card-glide}
+      #destaque .photo,.launch img,.panorama a img{animation-name:panel-in}
+    }
+  }
+  @media (prefers-reduced-transparency:no-preference){
+    .site-header{backdrop-filter:blur(10px)}
+    .exercise,.launch-notice,.viewer{backdrop-filter:blur(7px)}
+  }
+}
+/* The headline remains selectable and retains its original accessible name. */
+:is(main,footer) .lift-word,main .lift-group{color:inherit}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .lift-word{display:inline-block}
+  @supports ((background-clip:text) or (-webkit-background-clip:text)) and (-webkit-text-fill-color:transparent){
+    :is(main p:not(:has(*)),.hero-description,.screen-card figcaption span):hover{
+      background-image:radial-gradient(ellipse 150px 75px at var(--light-x,50%) var(--light-y,50%),#ff9391 0%,#fff3ef 48%,currentColor 100%);
+      background-clip:text;
+      -webkit-text-fill-color:transparent
+    }
+    .hero-description a{-webkit-text-fill-color:currentColor}
+    :is(main p,.screen-card figcaption span)::selection{background:#ff9595;-webkit-text-fill-color:#10090a}
+  }
 }
