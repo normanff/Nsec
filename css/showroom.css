@@ -40,17 +40,6 @@
 .launch div{max-width:40%}
 .launch h2{font-size:clamp(32px,3.5vw,64px)}
 .launch p{margin:18px 0;color:#ddd}
-#zoom{padding:12px 20px;border:1px solid #fff3;background:#111114;color:#fff;width:min(96vw,148vh);max-width:none;border-radius:12px}
-#zoom::backdrop{background:#030304ed}
-#zoom div{display:flex;justify-content:space-between;align-items:center}
-#zoom button{padding:10px 0}
-#zoom button:hover{color:#ff777b}
-#zoom img{display:block;max-height:73svh;width:100%;object-fit:contain}
-#zoom .zoom-port{display:block;overflow:auto;max-height:calc(90svh - 112px);overscroll-behavior:contain;outline-offset:-3px}
-#zoom .expanded img{width:auto;max-height:none;min-width:125%}
-#zoom button{min-height:44px}
-#zoom [data-scale]{color:#ff9696}
-@media(max-width:460px){#zoom{padding:6px 10px;font-size:14px}#zoom button{font-size:13px}}
 @media(min-width:781px) and (max-width:1190px){.reel{grid-template-columns:repeat(3,1fr);row-gap:0}.reel img{max-width:80px}}
 @media(max-width:1100px){
  .panorama{display:grid;grid-template-columns:repeat(4,1fr)}

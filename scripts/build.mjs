@@ -44,16 +44,22 @@ await writeFile(path.join(output, 'mundos.html'), atlas.replace('<!-- world-chap
 
 for (const asset of ['nsec.svg','editorial.woff2','Instrument-Serif-LICENSE.txt','ondas.webp','nsec-social.jpg','favicon.svg', 'ambient-particles.svg', 'ambient-particles-still.svg', 'preview-unio.jpg', 'bancada-unio.webp', 'academy.webp', 'map.webp', 'battle.webp', 'world-atlas.svg', 'worlds.webp', 'workshop.webp', 'achievements.webp', 'InterVariable.woff2', 'Inter-LICENSE.txt']) await copyFile(path.join(root, 'assets', asset), path.join(output, 'assets', asset));
 
-await build({ entryPoints: ['css/site.css','css/studio.css','css/showroom.css','css/edition.css','css/motion.css'], outdir: path.join(output, 'css'), minify: true });
+await build({ entryPoints: ['css/site.css','css/studio.css','css/showroom.css','css/edition.css','css/motion.css','css/fan.css'], outdir: path.join(output, 'css'), minify: true });
 
-await build({ entryPoints: ['app', 'reveal', 'studio', 'rotas', 'showroom', 'motion'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
+await build({ entryPoints: ['app', 'reveal', 'studio', 'rotas', 'showroom', 'motion', 'fan'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
 
 // The browser needs the cross-document opt-in before the first external stylesheet arrives.
 const transition='<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>';
+const gallery=await readFile(path.join(root,'scripts/gallery.html'),'utf8');
 for(const file of await readdir(output)){
   if(!file.endsWith('.html'))continue;
   const page=path.join(output,file);
-  const html=await readFile(page,'utf8');
+  let html=await readFile(page,'utf8');
+  if(html.includes('<!-- viewer -->')){
+    const id=file==='unio-code.html'?'viewer':'zoom';
+    html=html.replace('<!-- viewer -->',gallery.replace('<!-- viewer-id -->',id))
+      .replace('</head>','<link rel="stylesheet" href="css/fan.css">\n<script defer src="js/fan.js"></script>\n</head>');
+  }
   await writeFile(page,html.replace(/<meta charset="utf-8">/i,tag=>tag+'\n'+transition));
 }
 

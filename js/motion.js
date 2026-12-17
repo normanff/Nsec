@@ -73,7 +73,7 @@
   },{passive:true});
 
   // Magnetism moves the surface a few pixels, keeping the hit target stable.
-  const buttons=document.querySelectorAll('.primary:not(:disabled),.talk,.button,.top,.guide-nav a,.gallery-picker button,.world-index a,.viewer button');
+  const buttons=document.querySelectorAll('.primary:not(:disabled),.talk,.button,.top,.guide-nav a,.gallery-picker button,.world-index a');
   for(const el of buttons){
     let frame=0;
     function reset(){
@@ -153,9 +153,6 @@
       fx.finished.then(()=>spark.remove(),()=>spark.remove());
     }
   }).observe(response,{childList:true});
-  const viewer=document.querySelector('#viewer img');
-  if(viewer)viewer.addEventListener('load',()=>animate(viewer,[{clipPath:'inset(0 92% 0 0)',scale:1.06},{clipPath:'inset(0)',scale:1}],540));
-
   // A short-lived light trace follows fast sweeps across the artwork.
   const zone=document.querySelector('.cover,.showroom,.profile');
   if(zone && matchMedia('(pointer:fine)').matches){

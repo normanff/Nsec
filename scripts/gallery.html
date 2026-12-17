@@ -1,0 +1,20 @@
+<dialog class="fan" id="<!-- viewer-id -->" aria-labelledby="viewer-title">
+  <div class="fan-head">
+    <div aria-live="polite" aria-atomic="true"><span class="fan-count"></span><strong id="viewer-title"></strong></div>
+    <button type="button" data-close aria-label="Fechar galeria" autofocus>Fechar galeria</button>
+  </div>
+  <div class="fan-stage">
+    <button class="fan-wing left" data-dir="-1" type="button" tabindex="-1"></button>
+    <button class="fan-wing right" data-dir="1" type="button" tabindex="-1"></button>
+    <div class="fan-front">
+      <div class="zoom-port" role="region" aria-label="Detalhes da imagem" tabindex="-1"><img alt=""></div>
+      <div class="fan-world" aria-hidden="true"><small></small><b></b></div>
+    </div>
+  </div>
+  <div class="fan-foot">
+    <button type="button" data-dir="-1" data-prev>Anterior</button>
+    <button type="button" data-scale data-zoom aria-pressed="false">Ampliar</button>
+    <a class="fan-visit" hidden>Explorar mundo</a>
+    <button type="button" data-dir="1" data-next>Próxima</button>
+  </div>
+</dialog>

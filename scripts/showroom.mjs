@@ -20,11 +20,6 @@ export function showroom(html, chapters, isNexus=false){
   });
   return html.replace('<!-- slides -->',screens.join(''))
     .replace('<!-- caption -->','v'+nexus[0][2]+' · '+nexus[0][3])
-    .replace('<!-- viewer -->',`<dialog id="zoom" aria-label="Galeria do ${product}">
-  <div><strong aria-live="polite"></strong><button type="button" aria-label="Fechar">Fechar ×</button></div>
-  <div class="zoom-port" tabindex="0" role="region" aria-label="Detalhes da captura"><img alt=""></div>
-  <div><button type="button" data-dir="-1">← Anterior</button><button type="button" data-scale aria-pressed="false">Ampliar</button><button type="button" data-dir="1">Próxima →</button></div>
-</dialog>`)
     .replace('<!-- worlds -->',chapters.map(([,id,,title],i)=>
      `<a href="mundos.html#${id}"><img src="assets/${id}.svg" alt="" loading="lazy"><small>0${i+1}</small><b>${title}</b></a>`).join(''));
 }

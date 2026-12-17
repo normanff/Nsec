@@ -158,3 +158,18 @@ test('Nexus tour provides six local previews, a simulation and no installer',()=
   }
   assert.ok(!fs.readdirSync('dist',{recursive:true}).some(x=>/\.(exe|msi|apk|zip)$/i.test(x)));
 });
+
+test('worlds and both product galleries share the fan viewer and retain their links', () => {
+  for (const file of ['produtos.html','nsec-nexus.html','unio-code.html']) {
+    const html=fs.readFileSync('dist/'+file,'utf8');
+    assert.equal(html.split('<dialog class="fan"').length,2);
+    assert.equal(html.split('class="fan-wing ').length,3);
+    for(const name of ['data-close','data-prev','data-next','data-zoom','css/fan.css','js/fan.js']){
+      assert.ok(html.includes(name),file+' '+name);
+    }
+  }
+  const catalog=fs.readFileSync('dist/produtos.html','utf8');
+  assert.equal(catalog.split('href="mundos.html#mundo-').length,8);
+  assert.ok(catalog.includes('class="fan-visit"'));
+  assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/fan.js','utf8')));
+});

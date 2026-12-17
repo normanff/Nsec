@@ -1,0 +1,109 @@
+/* Shared lightbox for artwork and software screens. */
+html:has(dialog.fan[open]){overflow:hidden}
+dialog.fan{
+  --angle:7deg;
+  --spread:25%;
+  --radius:clamp(9px,1.1vw,20px);
+  position:fixed;inset:0;margin:auto;padding:0;border:0;
+  width:100vw;height:100vh;width:100dvw;height:100dvh;max-width:none;max-height:none;
+  background:transparent;color:#f8f6f5;overflow:hidden;
+  font:500 16px/1.3 Inter,Arial,sans-serif
+}
+dialog.fan[open]{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  padding:clamp(12px,3.8vh,40px) max(14px,4vw);
+  animation:none
+}
+dialog.fan::backdrop{background:#07070af2;backdrop-filter:blur(12px)}
+.fan-head,.fan-head>div,.fan-foot,.fan-foot a,.fan button{
+  display:flex;align-items:center
+}
+.fan-head,.fan-foot{position:relative;z-index:3;justify-content:space-between}
+.fan-head>div{gap:clamp(12px,2vw,30px)}
+.fan-count,.fan-world small{font:500 14px/1.2 Consolas,monospace;letter-spacing:.06em;color:#cecacf}
+.fan-head strong{font-size:clamp(18px,1.8vw,32px);letter-spacing:-.04em}
+.fan button,.fan-foot a{
+  cursor:pointer;justify-content:center;gap:12px;min-height:46px;
+  font:600 14px/1.2 Inter,Arial,sans-serif;text-decoration:none;color:inherit;
+  border-radius:6px;padding:10px 17px;background:#151517;border:1px solid #44444a
+}
+.fan [hidden]{display:none}
+.fan [data-close]:after{content:'×';font:400 23px/1 Arial}
+.fan-foot{justify-content:center;gap:12px}
+.fan-foot [data-prev]:before{content:'←'}
+.fan-foot [data-next]:after{content:'→'}
+.fan-foot a:after{content:'↗'}
+.fan-foot a{background:#e2212c;border-color:#ff4b50}
+.fan :is(button,a):focus-visible{outline:3px solid #ff9499;outline-offset:4px}
+.fan-stage{
+  display:grid;place-items:center;position:relative;min-height:0;isolation:isolate;
+  touch-action:pan-y pinch-zoom;container-type:size
+}
+.fan-stage>*{
+  grid-area:1/1;
+  width:min(62vw,98vh);width:min(68cqw,128cqh);
+  aspect-ratio:1.6;min-width:0;min-height:0;
+  box-shadow:0 16px 54px #0009
+}
+.fan .fan-wing,.fan .fan-front{
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid #ffffff38;position:relative
+}
+.fan .fan-wing{
+  padding:0;background-color:#131316;
+  background-size:cover;background-position:center;
+  transform:translate(var(--spread),4%) rotate(var(--angle)) scale(.94);
+  filter:brightness(.65)
+}
+.fan .fan-wing.left{transform:translate(calc(-1 * var(--spread)),4%) rotate(calc(-1 * var(--angle))) scale(.94)}
+.fan .fan-front{z-index:1;background:#09090b}
+.fan .zoom-port,.fan .zoom-port img{display:block;width:100%;height:100%}
+.fan .zoom-port img{object-fit:contain;user-select:none}
+.fan:not(.worlds,.expanded) .zoom-port img{cursor:zoom-in}
+.fan .zoom-port:focus-visible{outline:2px solid #ff8888;outline-offset:-3px}
+.fan .fan-world{display:none}
+.fan.worlds{--spread:56%;--angle:8deg}
+.fan.worlds .fan-stage>*{width:min(38vw,46vh);width:min(42cqw,56cqh);aspect-ratio:2/3}
+.fan.worlds .zoom-port img{object-fit:cover}
+.fan.worlds .fan-world{
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:absolute;inset:0;padding:8%;
+  background:linear-gradient(#06060a88,transparent 28%,transparent 60%,#040406ef)
+}
+.fan .fan-world b{font-size:clamp(26px,4.4vw,7vh);letter-spacing:-.055em;line-height:1.08}
+.fan .fan-world small{color:white;font-size:clamp(14px,1.3vw,22px)}
+.fan.expanded .fan-stage{touch-action:auto}
+.fan.expanded .fan-wing{display:none}
+.fan.expanded .fan-front{width:100%;height:96%;aspect-ratio:auto}
+.fan.expanded .zoom-port{overflow:auto;overscroll-behavior:contain}
+.fan.expanded .zoom-port img{width:auto;height:auto;max-width:none;min-width:125%}
+@media(max-width:760px){
+  dialog.fan[open]{padding:16px 12px;--spread:17%;--angle:6deg}
+  dialog.fan.worlds{--spread:34%;--angle:8deg}
+  .fan .fan-stage>*{width:min(76vw,94vh);width:min(80cqw,132cqh)}
+  .fan.worlds .fan-stage>*{width:min(56vw,45vh);width:min(58cqw,55cqh)}
+  .fan-head>div{display:grid;gap:4px}
+  .fan-head{gap:8px}
+  .fan button,.fan-foot a{font-size:13px;gap:6px;padding:9px;min-height:44px}
+  .fan-count{font-size:12px}
+  .fan-foot{gap:7px}
+  .fan-head [data-close]{font-size:0;gap:0;width:44px;flex:none}
+}
+@media(max-width:760px) and (orientation:portrait){
+  dialog.fan[open]:not(.expanded){height:min(100dvh,calc(66vw + 175px))}
+  dialog.fan[open].worlds{height:min(100dvh,calc(105vw + 165px))}
+}
+@media(max-width:400px){
+  .fan-foot [data-prev]:before,.fan-foot [data-next]:after,.fan-foot a:after{display:none}
+  .fan-foot a,.fan-foot button{padding:8px}
+}
+@media(hover:hover){
+  .fan .fan-wing:hover{filter:brightness(1);border-color:#fff9}
+  .fan :is(.fan-head,.fan-foot) button:hover{background:#242428;border-color:#fafafba1}
+  .fan .fan-foot a:hover{background:#bf1723}
+}
+@media(prefers-reduced-motion:no-preference){
+  .fan .fan-wing{transition:filter .25s,border-color .25s}
+  .fan[open]::backdrop{animation:fan-fade .3s ease-out}
+}
+@keyframes fan-fade{from{opacity:0}}
