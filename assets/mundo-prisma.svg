@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
-<title>Prisma — o lago das geodas</title>
+<title>O lago das geodas em Prisma</title>
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#393457"/><stop offset="1" stop-color="#a887b6"/></linearGradient><linearGradient id="pool" x2="0" y2="1"><stop stop-color="#967aab"/><stop offset="1" stop-color="#343956"/></linearGradient></defs>
 <rect x="0" y="0" width="480" height="320" fill="url(#sky)"/>
 <path d="M0 170L55 104 91 128 120 76 149 119 180 98 207 142 235 107 272 146 314 94 348 115 388 83 424 123 480 94V225H0Z" fill="#746485" />

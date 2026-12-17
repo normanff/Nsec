@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
-<title>Nexus — o entroncamento sobre o canal</title>
+<title>O entroncamento sobre o canal em Nexus</title>
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#606184"/><stop offset="1" stop-color="#f7bd90"/></linearGradient><linearGradient id="canal" x2="0" y2="1"><stop stop-color="#dfa283"/><stop offset="1" stop-color="#574a68"/></linearGradient></defs>
 <rect x="0" y="0" width="480" height="320" fill="url(#sky)"/>
 <circle cx="110" cy="81" r="43" fill="#ffd6a4" />

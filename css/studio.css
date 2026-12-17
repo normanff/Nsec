@@ -38,7 +38,6 @@ nav a:hover,nav a[aria-current]{color:#fff}
 .drawing img{object-fit:fill}
 .label,.spec,.scroll{font-family:'Cascadia Mono',Consolas,monospace}
 .label{color:#e2dedf;display:flex;align-items:center;gap:14px;letter-spacing:.13em;text-transform:uppercase;font-size:14px;margin-bottom:1.65rem}
-.label:before{content:'';background:var(--red);width:36px;height:2px}
 h1,h2{font-weight:520;letter-spacing:-.068em;line-height:1.04;text-wrap:balance}
 h1{font-size:clamp(74px,7.02vw,132px)}
 h1 em{font:italic 1.15em/.98 Instrument,'Times New Roman',serif;letter-spacing:-.037em}

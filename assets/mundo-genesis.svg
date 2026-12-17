@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
-<title>Gênesis — a ponte sob a figueira</title>
+<title>A ponte sob a figueira em Gênesis</title>
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#38848c"/><stop offset="1" stop-color="#ffe4a5"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#a1d6b5"/><stop offset="1" stop-color="#376c72"/></linearGradient></defs>
 <rect x="0" y="0" width="480" height="320" fill="url(#sky)"/>
 <circle cx="285" cy="81" r="43" fill="#ffe8aa" />

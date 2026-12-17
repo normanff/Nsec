@@ -28,8 +28,6 @@ main.shell.installation-guide{width:min(90%,1100px);padding-top:clamp(38px,6vw,9
 .installation-guide h1 em{font:italic 1.12em/1 Instrument,serif;letter-spacing:-.03em}
 .installation-guide section{padding-block:clamp(32px,4vw,66px);counter-increment:chapter}
 .installation-guide section h2{font-weight:550;font-size:clamp(25px,2.6vw,40px);letter-spacing:-.045em}
-.installation-guide section h2:before{content:'';display:block;width:28px;height:2px;background:#ff4b51;margin-bottom:18px;transition:width .4s}
-.installation-guide section:hover h2:before{width:56px}
 .installation-guide section p{color:#d3cfd1;line-height:1.8}
 #chapters{margin-top:30px}
 .world-chapter summary{display:flex;gap:20px;align-items:center;font-size:clamp(20px,2vw,32px);letter-spacing:-.04em;list-style:none}

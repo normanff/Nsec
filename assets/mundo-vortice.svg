@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
-<title>Vórtice — turbinas no cânion</title>
+<title>As turbinas no cânion de Vórtice</title>
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dc8368"/><stop offset="1" stop-color="#ffdfa4"/></linearGradient><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#d38960"/><stop offset="1" stop-color="#ab6252"/></linearGradient></defs>
 <rect x="0" y="0" width="480" height="320" fill="url(#sky)"/>
 <circle cx="143" cy="73" r="45" fill="#ffe6b3" />
