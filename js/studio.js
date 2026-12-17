@@ -52,7 +52,7 @@
     example.hidden=false;
     nameField.addEventListener('input',()=>{
       answer.textContent='Olá, '+nameField.value+'!';
-      if(!motion.matches)answer.animate([{color:'#fff',transform:'translateY(3px)'},{color:'var(--apricot)',transform:'none'}],{duration:270});
+      if(!motion.matches)answer.animate([{color:'#fff',transform:'translateY(3px)'},{color:'#ff8080',transform:'none'}],{duration:270});
     });
   }
   const art = document.querySelector('.drawing');
@@ -105,9 +105,9 @@
     const fade=ctx.createLinearGradient(0,0,900,0);
     fade.addColorStop(0,'rgba(205,17,32,0)');
     fade.addColorStop(.17,'rgba(218,17,28,.3)');
-    fade.addColorStop(.43,'#ff281f');
-    fade.addColorStop(.72,'#ff6b21');
-    fade.addColorStop(1,'#ffad43');
+    fade.addColorStop(.5,'#ff191e');
+    fade.addColorStop(.82,'#ff2a2a');
+    fade.addColorStop(1,'#e21225');
     ctx.globalCompositeOperation='lighter';
     let seed=519;
     const rand=()=>((seed=seed*16807%2147483647)/2147483647);
