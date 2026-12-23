@@ -79,7 +79,6 @@
 }
 .nexus h1{display:flex;align-items:center;gap:.21em;white-space:nowrap;font-size:clamp(38px,4.68vw,84px);font-weight:640;letter-spacing:-.067em}
 .nexus h1 img{width:.94em;height:auto}
-.nexus .lift-group{letter-spacing:-.055em}
 .nexus .nx-edition{font:600 clamp(13px,1.1vw,18px)/1.5 Inter,sans-serif;letter-spacing:.28em;color:#ff8882;margin:10px 0 23px}
 .nexus .actions{gap:12px 22px}
 .nexus .actions a{font-size:15px}
@@ -133,6 +132,22 @@
 #nx-assemble{min-width:166px}
 .nx-tools button:is(:hover,:focus-visible){border-color:var(--signal)}
 .nx-flow{min-width:0;grid-column:1;align-self:start;border-top:1px solid var(--line);padding-top:20px}
+.nx-report:not([hidden]){
+  scroll-margin-bottom:22px;grid-column:1/-1;display:grid;grid-template-columns:1fr 1.35fr 1.25fr;gap:4%;
+  padding:28px 0 0;margin-top:10px;border-top:1px solid var(--line);
+}
+.nx-report span{color:var(--signal);font-weight:550;font-size:14px}
+.nx-report h3{margin:8px 0 0;font-size:clamp(23px,2.1vw,36px);letter-spacing:-.045em;line-height:1.12}
+.nx-report p{font-size:16px;color:#d4d1d6;line-height:1.6}
+.nx-next{margin-top:6px}
+@media(prefers-reduced-motion:no-preference){
+  .nx-report:not([hidden]){animation:nx-reveal .38s ease-out}
+  @keyframes nx-reveal{from{opacity:.4;transform:translateY(8px)}}
+}
+@media(max-width:960px){
+  .nx-report:not([hidden]){grid-template-columns:1fr;gap:14px;padding-top:20px}
+  .nx-report p{font-size:15px}
+}
 .nx-device[hidden]+.nx-flow{grid-column:2;align-self:center}
 .nx-level{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:560}
 .nx-level output{font-size:clamp(28px,2.4vw,42px);line-height:1.2;letter-spacing:-.05em;color:var(--signal);font-variant-numeric:tabular-nums}

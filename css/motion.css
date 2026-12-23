@@ -117,16 +117,25 @@
     .site-header{backdrop-filter:blur(10px)}
   }
 }
-/* The headline remains selectable and retains its original accessible name. */
-:is(main,footer) .lift-word,main .lift-group{color:inherit}
+/* Only the letters are lit. Original metrics, links and selection stay intact. */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
-  .lift-word{display:inline-block}
-  @supports ((background-clip:text) or (-webkit-background-clip:text)) and (-webkit-text-fill-color:transparent){
-    :is(main p:not(:has(*)),.screen-card figcaption span):hover{
-      background-image:radial-gradient(ellipse 150px 75px at var(--light-x,50%) var(--light-y,50%),#ff9391 0%,#fff3ef 48%,currentColor 100%);
+  @supports (height:1lh) and (background-clip:text) and (-webkit-text-fill-color:transparent){
+    :is(.type-glint,.read-line):hover{
       background-clip:text;
-      -webkit-text-fill-color:transparent
+      -webkit-text-fill-color:transparent;
     }
-    :is(main p,.screen-card figcaption span)::selection{background:#ff9595;-webkit-text-fill-color:#10090a}
+    .type-glint:hover{
+      --glint:var(--reading-position,0px);
+      background-image:linear-gradient(90deg,currentColor calc(var(--glint) - 1.6em),
+        #ff9185 calc(var(--glint) - .4em),#ff5459 calc(var(--glint) - .12em),
+        #fff9ef var(--glint),#ff7977 calc(var(--glint) + .24em),currentColor calc(var(--glint) + 1.4em));
+    }
+    .type-glint:hover>span{ -webkit-text-fill-color:currentColor }
+    .read-line:hover{
+      --row:var(--reading-position,0px);
+      background-image:linear-gradient(180deg,currentColor calc(var(--row) - .55lh),
+        #ffe1d9 calc(var(--row) - .36lh),#fff calc(var(--row) + .36lh),currentColor calc(var(--row) + .55lh));
+    }
+    :is(.type-glint,.read-line)::selection,.type-glint *::selection{background:#ff9595;-webkit-text-fill-color:#10090a}
   }
 }

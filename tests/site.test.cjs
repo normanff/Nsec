@@ -211,11 +211,13 @@ test('only the Nexus demo loads the interactive phone and offers controls withou
     const html=fs.readFileSync('dist/'+file,'utf8');
     assert.equal(html.includes('src="js/nexus.js"'),file==='nsec-nexus.html');
     if(file!=='nsec-nexus.html')continue;
-    for(const id of ['nx-phone','nx-run','nx-assemble','branch-result','charge-value']){
+    for(const id of ['nx-phone','nx-run','nx-assemble','branch-result','charge-value','nx-report','nx-report-title']){
       assert.ok(html.includes('id="'+id+'"'));
     }
     assert.equal(html.match(/data-turn=/g).length,2);
     assert.match(html,/aria-describedby="branch-result"/);
+    assert.match(html,/aria-controls="nx-report"/);
+    assert.ok(html.includes("Resultado simulado"));
   }
   assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/nexus.js','utf8')));
 });

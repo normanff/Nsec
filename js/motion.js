@@ -12,65 +12,56 @@
     return animation;
   }
 
-  // Preserve the original text nodes' spaces, emphasis and line breaks.
+  // Follow the actual line under the pointer without splitting words or moving text.
   const hover=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
-  function setupHover(){
-    if(!hover.matches)return;
-    for(const title of document.querySelectorAll('main :is(h1,h2,h3),footer .contact h2')){
-      if(title.querySelector('a,button,input,.lift-word'))continue;
-      const nodes=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
-      const texts=[];
-      while(nodes.nextNode())if(/\p{L}/u.test(nodes.currentNode.data))texts.push(nodes.currentNode);
-      const words=[];
-      for(const text of texts){
-        const fragment=document.createDocumentFragment();
-        for(const part of text.data.split(/(\s+)/)){
-          if(!part.trim()){fragment.append(part);continue}
-          const word=document.createElement('span');
-          word.className='lift-word';
-          word.textContent=part;
-          words.push(word);
-          fragment.append(word);
-        }
-        // Keep product name and icon as two separate flex items.
-        if(text.parentElement===title && title.querySelector('img')){
-          const group=document.createElement('span');
-          group.className='lift-group';
-          group.append(fragment);
-          text.replaceWith(group);
-        }else text.replaceWith(fragment);
-      }
-      let wave=[];
-      title.addEventListener('pointerenter',event=>{
-        if(!hover.matches || event.pointerType!=='mouse')return;
-        for(const fx of wave)fx.cancel();
-        const reverse=event.clientX>title.getBoundingClientRect().left+title.offsetWidth/2;
-        wave=words.map((word,i)=>animate(word,[
-          {transform:'translateY(0)',color:'currentColor'},
-          {transform:'translateY(-.085em) rotate(-1.3deg)',color:'#ff8888',offset:.36},
-          {transform:'translateY(.015em)',offset:.74},
-          {transform:'translateY(0)',color:'currentColor'}
-        ],660,Math.min(320,(reverse?words.length-1-i:i)*65),'ease-in-out'));
-      });
-    }
+  const headings='main :is(h1,h2,h3),footer .contact h2';
+  const prose='main p,.screen-card figcaption span';
+  let lit=null, lightFrame=0, x=0, y=0, position=0, isTitle=false;
+  function clearLight(){
+    cancelAnimationFrame(lightFrame);
+    lightFrame=0;
+    if(!lit)return;
+    lit.classList.remove('type-glint','read-line');
+    lit.style.removeProperty('--reading-position');
+    lit=null;
   }
-  setupHover();
-  hover.addEventListener('change',setupHover);
-
-  // Light follows the pointer only over prose. Leave forms, links and code intact.
-  let lightFrame=0;
+  function illuminate(){
+    lightFrame=0;
+    if(!lit?.matches(':hover'))return clearLight();
+    const rect=lit.getBoundingClientRect();
+    let goal=x-rect.left;
+    if(isTitle){
+      position+=(goal-position)*.22;
+    }else{
+      const style=getComputedStyle(lit);
+      const line=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.5;
+      const top=parseFloat(style.paddingTop);
+      goal=top+(Math.floor(Math.max(0,y-rect.top-top)/line)+.5)*line;
+      position=goal;
+    }
+    lit.style.setProperty('--reading-position',position.toFixed(1)+'px');
+    if(Math.abs(goal-position)>.4)lightFrame=requestAnimationFrame(illuminate);
+  }
   document.addEventListener('pointermove',event=>{
-    if(!hover.matches || event.pointerType!=='mouse' || lightFrame)return;
-    const el=event.target.closest('main p,.screen-card figcaption span');
-    if(!el)return;
-    lightFrame=requestAnimationFrame(()=>{
-      lightFrame=0;
-      if(!el.matches(':hover'))return;
-      const rect=el.getBoundingClientRect();
-      el.style.setProperty('--light-x',event.clientX-rect.left+'px');
-      el.style.setProperty('--light-y',event.clientY-rect.top+'px');
-    });
+    if(!hover.matches || event.pointerType!=='mouse' || event.buttons)return clearLight();
+    const el=event.target.closest(headings+','+prose);
+    if(!el || el.closest('a,button') || el.querySelector('a,button,input,code,svg'))return clearLight();
+    if(lit===el && !isTitle && y===event.clientY)return;
+    x=event.clientX;y=event.clientY;
+    if(lit!==el){
+      clearLight();
+      lit=el;
+      isTitle=el.matches(headings);
+      const box=el.getBoundingClientRect();
+      position=x-box.left+(x<box.left+box.width/2?-90:90);
+      el.classList.add(isTitle?'type-glint':'read-line');
+    }
+    if(!lightFrame)lightFrame=requestAnimationFrame(illuminate);
   },{passive:true});
+  hover.addEventListener('change',clearLight);
+  document.addEventListener('pointerleave',clearLight);
+  document.addEventListener('scroll',clearLight,{passive:true});
+  window.addEventListener('blur',clearLight);
 
   // Magnetism moves the surface a few pixels, keeping the hit target stable.
   const buttons=document.querySelectorAll('.primary:not(:disabled),.talk,.button,.top,.guide-nav a,.gallery-picker button');
@@ -165,7 +156,7 @@
         running=requestAnimationFrame(draw);
       }
       zone.addEventListener('pointermove',event=>{
-        if(reduced.matches || event.pointerType!=='mouse')return;
+        if(reduced.matches || event.pointerType!=='mouse' || event.target.closest('p,h1,h2,h3'))return;
         const rect=zone.getBoundingClientRect();
         if(trail.width!==zone.clientWidth || trail.height!==zone.clientHeight){
           trail.width=zone.clientWidth;trail.height=zone.clientHeight;
