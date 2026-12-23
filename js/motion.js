@@ -73,7 +73,7 @@
   },{passive:true});
 
   // Magnetism moves the surface a few pixels, keeping the hit target stable.
-  const buttons=document.querySelectorAll('.primary:not(:disabled),.talk,.button,.top,.guide-nav a,.gallery-picker button,.world-index a');
+  const buttons=document.querySelectorAll('.primary:not(:disabled),.talk,.button,.top,.guide-nav a,.gallery-picker button');
   for(const el of buttons){
     let frame=0;
     function reset(){
@@ -112,47 +112,29 @@
 
   // Stagger panels within each section without splitting their accessible labels.
   if ('IntersectionObserver' in window){
-    const headings=document.querySelectorAll('.block h2,.contact h2,.installation-guide h2,.demo-section h2,.screen-gallery h2,.scope-section h2,.story-intro h2,.launch-notice h2,.pillars article,.panorama a');
+    const headings=document.querySelectorAll('.block h2,.contact h2,.screen-gallery h2');
     const observer=new IntersectionObserver(items=>{
       for(const {target,isIntersecting} of items){
         if(!isIntersecting)continue;
         observer.unobserve(target);
         if(target.matches(':focus-within'))continue;
-        const row=target.matches('article,a');
-        const rank=row ? Array.from(target.parentElement.children).indexOf(target) : 0;
         if(compact.matches){
-          animate(target,[{opacity:.55,transform:'translateY(15px)'},{opacity:1,transform:'none'}],490,rank*35);
+          animate(target,[{opacity:.55,transform:'translateY(15px)'},{opacity:1,transform:'none'}],490);
           continue;
         }
         animate(target,[
-          {opacity:.22,translate:'0 42px',rotate:row?'3deg':'-2deg',clipPath:'inset(0 0 78% 0)'},
+          {opacity:.22,translate:'0 42px',rotate:'-1deg',clipPath:'inset(0 0 78% 0)'},
           {opacity:1,translate:'0 0',rotate:'0deg',clipPath:'inset(-12% -12% -12% -12%)'}
-        ],780,rank*62);
+        ],620);
       }
     },{rootMargin:'0px 0px -4% 0px'});
     headings.forEach(el=>{
-      // On phones the parent section already handles these entrances.
-      if(compact.matches && el.closest('.installation-guide,.demo-section,.scope-section,.screen-gallery,.launch-notice,.contact,.pillars'))return;
+      // Only reveal a heading when its parent has no entrance of its own.
+      if(el.closest('.feature,.behind,.contact'))return;
       observer.observe(el);
     });
   }
 
-  const response=document.querySelector('#exercise-result');
-  if(response)new MutationObserver(()=>{
-    const win=response.dataset.correct==='true';
-    animate(response,win?[{scale:.92},{scale:1.04},{scale:1}]:[{translate:'0 0'},{translate:'-9px 0'},{translate:'7px 0'},{translate:'-4px 0'},{translate:'0 0'}],490);
-    if(!win || reduced.matches)return;
-    const box=response.getBoundingClientRect();
-    for(let i=0;i<26;i++){
-      const spark=document.createElement('i');
-      spark.setAttribute('aria-hidden','true');
-      spark.style.cssText='position:fixed;z-index:30;pointer-events:none;width:5px;height:10px;left:'+ (box.left+box.width/2)+'px;top:'+box.top+'px;background:'+['#ff575e','#fafafa','#80e9c4'][i%3];
-      document.body.append(spark);
-      const dx=(Math.random()-.5)*Math.min(540,innerWidth*.84);
-      const fx=animate(spark,[{opacity:1,transform:'translate(0,0)'},{opacity:1,transform:'translate('+dx*.8+'px,-'+(45+Math.random()*110)+'px) rotate(145deg)'},{opacity:0,transform:'translate('+dx+'px,65px) rotate(440deg)'}],850+Math.random()*420);
-      fx.finished.then(()=>spark.remove(),()=>spark.remove());
-    }
-  }).observe(response,{childList:true});
   // A short-lived light trace follows fast sweeps across the artwork.
   const zone=document.querySelector('.cover,.showroom,.profile');
   if(zone && matchMedia('(pointer:fine)').matches){

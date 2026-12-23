@@ -11,6 +11,14 @@
  const caption=document.getElementById('caption');
  const arrows=document.getElementById('nx-arrows');
  let selected=0, start;
+ function clearTransition(){
+   link.style.transform='';
+   for (const node of link.querySelectorAll('.shutter')) {
+     node.getAnimations().forEach(fx=>fx.cancel());
+     node.remove();
+   }
+ }
+ reduced.addEventListener('change',clearTransition);
  function show(i){
    const old=screen.src;
    selected=(i+slides.length)%slides.length;
@@ -22,8 +30,8 @@
    screen.src=link.href=slide.href;
    screen.alt=slide.dataset.alt;
    link.setAttribute('aria-label','Ampliar '+name);
+   clearTransition();
    if(link.animate && !reduced.matches && !dialog.open && old!==screen.src) {
-     link.querySelectorAll('.shutter').forEach(node=>node.remove());
      const panes=compact.matches?5:8;
      for(let j=0;j<panes;j++){
        const strip=document.createElement('img');
@@ -48,6 +56,7 @@
      if(el===reel)slides[selected].focus({preventScroll:true});
    });
    el.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+   el.addEventListener('touchcancel',()=>{start=null},{passive:true});
    el.addEventListener('touchend',e=>{
      if(!start)return;
      const end=e.changedTouches[0], dx=start.clientX-end.clientX, dy=start.clientY-end.clientY;
@@ -57,6 +66,7 @@
  }
  rig.onpointermove=e=>{
    if(e.pointerType!=='mouse'||reduced.matches)return;
+   if(dialog.open)return;
    const r=rig.getBoundingClientRect();
    link.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*9+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*7+'deg)';
  };
@@ -89,10 +99,11 @@
   const cards = [...track.children];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const number = value => String(value).padStart(2,'0');
-  let current = -1;
+  let current = -1, pending = null;
   let stride;
   function sync() {
     const index = Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft / stride)));
+    if(index===pending)pending=null;
     if (index === current) return;
     current = index;
     cards.forEach((card,i)=>card.classList.toggle('is-current',i===index));
@@ -104,16 +115,20 @@
   }
   function go(index) {
     const target = (index+cards.length)%cards.length;
-    track.scrollTo({left:stride*target,behavior:reduced.matches?'instant':'smooth'});
+    pending=target;
+    track.scrollTo({left:stride*target,behavior:reduced.matches || Math.abs(target-current)>1?'instant':'smooth'});
   }
-  prev.onclick = ()=>go(current-1);
-  next.onclick = ()=>go(current+1);
+  prev.onclick = ()=>go((pending??current)-1);
+  next.onclick = ()=>go((pending??current)+1);
+  for(const event of ['pointerdown','wheel'])track.addEventListener(event,()=>pending=null,{passive:true});
+  track.addEventListener('scrollend',()=>{if(current===pending)pending=null});
   track.addEventListener('scroll',sync,{passive:true});
   track.addEventListener('keydown',event=>{
-    if(event.target!==track || event.ctrlKey || event.altKey || event.metaKey)return;
+    if(event.ctrlKey || event.altKey || event.metaKey)return;
     const index = {ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:cards.length-1}[event.key];
     if(index===undefined)return;
     event.preventDefault();
+    if(event.target!==track)cards[(index+cards.length)%cards.length].querySelector('a').focus({preventScroll:true});
     go(index);
   });
   measure();

@@ -26,16 +26,11 @@
 .reel img{width:32%;border-radius:5px;opacity:.6;transition:.4s;outline:1px solid #ffffff40}
 .reel a:is(:hover,[aria-current]){color:#fff}
 .reel a:is(:hover,[aria-current]) img{opacity:1;transform:translateY(-3px)}
-.reel small,.panorama small{font:14px Consolas,monospace;display:block;margin-bottom:4px}
+.reel small{font:14px Consolas,monospace;display:block;margin-bottom:4px}
 .reel a[aria-current] small{color:#ff6268}
 .journey em{font:italic 1.18em Instrument,serif;letter-spacing:-.03em}
-.panorama{display:flex;gap:10px;margin-top:36px}
-.panorama a{position:relative;flex:1;min-width:0;overflow:hidden;height:clamp(260px,24vw,410px);border-radius:9px;transition:flex .62s cubic-bezier(.22,.68,.25,1);padding:16px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
-.panorama img,.launch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.panorama a:before,.launch:before{content:'';position:absolute;inset:0;background:linear-gradient(#000a,transparent 33%,transparent 60%,#000e);z-index:-1}
-.panorama a:is(:hover,:focus-visible){flex:3}
-.panorama :is(small,b){text-shadow:0 1px 6px #000}
-.panorama b{font-size:clamp(16px,1.35vw,22px);letter-spacing:-.03em}
+.launch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.launch:before{content:'';position:absolute;inset:0;background:linear-gradient(#000a,transparent 33%,transparent 60%,#000e);z-index:-1}
 .launch{position:relative;isolation:isolate;padding:6%;display:flex;justify-content:end;overflow:hidden;border-radius:12px;margin-bottom:7vw}
 .launch:before{background:linear-gradient(90deg,transparent,#09090b11 30%,#09090bd9 64%)}
 .launch div{max-width:40%}
@@ -43,11 +38,6 @@
 .launch p{margin:18px 0;color:#ddd}
 @media(min-width:781px) and (max-width:1190px){.reel{grid-template-columns:repeat(3,1fr);row-gap:0}.reel img{max-width:80px}}
 @media(max-width:1100px){
- .panorama{display:grid;grid-template-columns:repeat(4,1fr)}
- .panorama a{height:190px}
- .panorama a:last-child{grid-column:span 2;height:clamp(210px,62vw,310px)}
- .panorama a:last-child img{object-position:50% 27%}
- .panorama a:first-child img{object-position:50% 60%}
  .stage h2{font-size:5.6vw}
  .reel a{font-size:14px;gap:10px}
  .actions{gap:8px 16px}
@@ -66,7 +56,6 @@
  .reel{margin-top:36px;gap:9px;grid-template-columns:repeat(2,1fr)}
  .reel a{padding:12px 0;gap:8px;font-size:13px}
  .reel small{font-size:11px}
- .panorama{grid-template-columns:repeat(2,1fr)}
  .launch div{max-width:none}
  .launch{padding-top:160px}
  .launch:before{background:linear-gradient(transparent,#09090bee 50%)}

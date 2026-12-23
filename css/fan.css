@@ -1,4 +1,4 @@
-/* Shared lightbox for artwork and software screens. */
+/* Shared lightbox for software screens. */
 html:has(dialog.fan[open]){overflow:hidden}
 dialog.fan{
   --angle:7deg;
@@ -20,7 +20,7 @@ dialog.fan::backdrop{background:#07070af2;backdrop-filter:blur(12px)}
 }
 .fan-head,.fan-foot{position:relative;z-index:3;justify-content:space-between}
 .fan-head>div{gap:clamp(12px,2vw,30px)}
-.fan-count,.fan-world small{font:500 14px/1.2 Consolas,monospace;letter-spacing:.06em;color:#cecacf}
+.fan-count{font:500 14px/1.2 Consolas,monospace;letter-spacing:.06em;color:#cecacf}
 .fan-head strong{font-size:clamp(18px,1.8vw,32px);letter-spacing:-.04em}
 .fan button,.fan-foot a{
   cursor:pointer;justify-content:center;gap:12px;min-height:46px;
@@ -59,19 +59,8 @@ dialog.fan::backdrop{background:#07070af2;backdrop-filter:blur(12px)}
 .fan .fan-front{z-index:1;background:#09090b}
 .fan .zoom-port,.fan .zoom-port img{display:block;width:100%;height:100%}
 .fan .zoom-port img{object-fit:contain;user-select:none}
-.fan:not(.worlds,.expanded) .zoom-port img{cursor:zoom-in}
+.fan:not(.expanded) .zoom-port img{cursor:zoom-in}
 .fan .zoom-port:focus-visible{outline:2px solid #ff8888;outline-offset:-3px}
-.fan .fan-world{display:none}
-.fan.worlds{--spread:56%;--angle:8deg}
-.fan.worlds .fan-stage>*{width:min(38vw,46vh);width:min(42cqw,56cqh);aspect-ratio:2/3}
-.fan.worlds .zoom-port img{object-fit:cover}
-.fan.worlds .fan-world{
-  display:flex;flex-direction:column;justify-content:space-between;
-  position:absolute;inset:0;padding:8%;
-  background:linear-gradient(#06060a88,transparent 28%,transparent 60%,#040406ef)
-}
-.fan .fan-world b{font-size:clamp(26px,4.4vw,7vh);letter-spacing:-.055em;line-height:1.08}
-.fan .fan-world small{color:white;font-size:clamp(14px,1.3vw,22px)}
 .fan.expanded .fan-stage{touch-action:auto}
 .fan.expanded .fan-wing{display:none}
 .fan.expanded .fan-front{width:100%;height:96%;aspect-ratio:auto}
@@ -79,9 +68,7 @@ dialog.fan::backdrop{background:#07070af2;backdrop-filter:blur(12px)}
 .fan.expanded .zoom-port img{width:auto;height:auto;max-width:none;min-width:125%}
 @media(max-width:760px){
   dialog.fan[open]{padding:16px 12px;--spread:17%;--angle:6deg}
-  dialog.fan.worlds{--spread:34%;--angle:8deg}
   .fan .fan-stage>*{width:min(76vw,94vh);width:min(80cqw,132cqh)}
-  .fan.worlds .fan-stage>*{width:min(56vw,45vh);width:min(58cqw,55cqh)}
   .fan-head>div{display:grid;gap:4px}
   .fan-head{gap:8px}
   .fan button,.fan-foot a{font-size:13px;gap:6px;padding:9px;min-height:44px}
@@ -91,7 +78,6 @@ dialog.fan::backdrop{background:#07070af2;backdrop-filter:blur(12px)}
 }
 @media(max-width:760px) and (orientation:portrait){
   dialog.fan[open]:not(.expanded){height:min(100dvh,calc(66vw + 175px))}
-  dialog.fan[open].worlds{height:min(100dvh,calc(105vw + 165px))}
 }
 @media(max-width:400px){
   .fan-foot [data-prev]:before,.fan-foot [data-next]:after,.fan-foot a:after{display:none}

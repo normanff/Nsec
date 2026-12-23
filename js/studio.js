@@ -21,6 +21,7 @@
   document.addEventListener('focusin', e => {
     if (!nav.contains(e.target) && e.target !== menu) toggle(false);
   });
+  matchMedia('(max-width:780px)').addEventListener('change',()=>toggle(false));
   const copy = document.querySelector('#copy');
   if (navigator.clipboard) copy.hidden = false;
   copy.onclick = async () => {
@@ -33,6 +34,14 @@
       status.textContent = 'Selecione o endereço acima para copiar.';
     }
   };
+  const running=new Set();
+  function animate(el,frames,options){
+    if(motion.matches||!el.animate)return;
+    const fx=el.animate(frames,options);
+    running.add(fx);
+    fx.oncancel=fx.onfinish=()=>running.delete(fx);
+  }
+  motion.addEventListener('change',()=>{if(motion.matches)for(const fx of running)fx.cancel()});
   if ('IntersectionObserver' in window && Element.prototype.animate) {
     const reveal = new IntersectionObserver(entries => {
       for (const {target,isIntersecting} of entries) {
@@ -40,11 +49,11 @@
         reveal.unobserve(target);
         if (motion.matches || target.matches(':focus-within')) continue;
         const phone=matchMedia('(max-width:900px), (pointer:coarse)').matches;
-        target.animate([{opacity:phone ? .58 : .4,transform:phone?'translateY(14px)':'translateY(28px)'},{opacity:1,transform:'none'}],
+        animate(target,[{opacity:phone ? .58 : .4,transform:phone?'translateY(14px)':'translateY(28px)'},{opacity:1,transform:'none'}],
           {duration:phone?480:650,easing:'cubic-bezier(.17,.7,.24,1)'});
       }
     }, {threshold:.09});
-    document.querySelectorAll('.feature,.behind,.contact,.desk').forEach(el=>reveal.observe(el));
+    document.querySelectorAll('.feature,.behind,.contact').forEach(el=>reveal.observe(el));
   }
   const nameField=document.querySelector('#nome');
   if(nameField){
@@ -53,7 +62,7 @@
     example.hidden=false;
     nameField.addEventListener('input',()=>{
       answer.textContent='Olá, '+nameField.value+'!';
-      if(!motion.matches)answer.animate([{color:'#fff',transform:'translateY(3px)'},{color:'#ff8080',transform:'none'}],{duration:270});
+      animate(answer,[{color:'#fff',transform:'translateY(3px)'},{color:'#ff8080',transform:'none'}],{duration:270});
     });
   }
   const art = document.querySelector('.drawing');

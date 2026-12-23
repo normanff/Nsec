@@ -6,7 +6,6 @@
   const port = viewer.querySelector('.zoom-port');
   const photo = port.querySelector('img');
   const zoom = viewer.querySelector('[data-scale]');
-  const visit = viewer.querySelector('.fan-visit');
   const title = viewer.querySelector('strong');
   const wings = [...viewer.querySelectorAll('.fan-wing')];
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
@@ -42,16 +41,6 @@
     viewer.querySelector('.fan-count').textContent = number(index+1)+' / '+number(items.length);
     photo.src = item.src;
     photo.alt = item.alt;
-    const world = Boolean(item.href);
-    viewer.classList.toggle('worlds',world);
-    zoom.hidden = world;
-    visit.hidden = !world;
-    if (world) {
-      visit.href = item.href;
-      visit.setAttribute('aria-label','Explorar o mundo '+item.name);
-      viewer.querySelector('.fan-world b').textContent = item.name;
-      viewer.querySelector('.fan-world small').textContent = number(index+1);
-    }
     for (const wing of wings) {
       const neighbor = items[(index + Number(wing.dataset.dir) + items.length) % items.length];
       wing.style.backgroundImage = 'url("'+neighbor.src+'")';
@@ -94,13 +83,6 @@
     link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click',action);
   }
-  const worlds = [...document.querySelectorAll('.panorama a')];
-  const atlas = worlds.map(link=>({
-    href:link.href, src:link.querySelector('img').dataset.art,
-    name:link.querySelector('b').textContent, alt:'Ilustração de '+link.querySelector('b').textContent
-  }));
-  worlds.forEach((link,i)=>bind(link,event=>open(event,atlas,i)));
-
   const links = [...document.querySelectorAll('.screen-card a')];
   const shots = links.map(link=>({
     src:link.href, name:link.closest('figure').querySelector('strong').textContent, alt:link.querySelector('img').alt
@@ -118,7 +100,7 @@
   });
   zoom.onclick = ()=>{stop();magnify(!viewer.classList.contains('expanded'))};
   photo.onclick = ()=>{
-    if(!zoom.hidden && !viewer.classList.contains('expanded'))zoom.click();
+    if(!viewer.classList.contains('expanded'))zoom.click();
   };
   viewer.querySelector('[data-close]').onclick = ()=>viewer.close();
   viewer.onclose = ()=>{

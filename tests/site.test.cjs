@@ -86,9 +86,7 @@ test('the world trail has seven ordered and directly reachable chapters', () => 
   assert.deepEqual([...guide.matchAll(/<details id="mundo-([^"]+)"/g)].map(match => match[1]), slugs);
   for (const slug of slugs) {
     assert.ok(story.includes('href="mundos.html#mundo-' + slug + '"'));
-    const art = 'assets/mundo-' + slug + '.webp';
-    assert.ok(story.includes('data-art="'+art+'"') && guide.includes(art));
-    assert.ok(fs.statSync('dist/'+art).size > 0);
+    assert.ok(guide.includes('id="mundo-'+slug+'"'));
   }
 });
 
@@ -116,12 +114,12 @@ test('the studio links to a dedicated catalog with a page per product', () => {
   }
 });
 
-test('interactive product tour uses six real screens and seven linked illustrations', () => {
+test('interactive product tour uses six real screens and seven interactive projects', () => {
   const html = fs.readFileSync('dist/produtos.html','utf8');
   for(const screen of ['worlds','academy','battle','workshop','map','achievements']) {
     assert.ok(html.includes('href="assets/'+screen+'.webp"'));
   }
-  assert.equal([...html.matchAll(/href="mundos.html#mundo-/g)].length,7);
+  assert.equal([...html.matchAll(/class="world-info"/g)].length,7);
   assert.ok(html.includes('href="#telas"'));
   assert.ok(html.includes('id="zoom"'));
   assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/showroom.js','utf8')));
@@ -161,7 +159,7 @@ test('Nexus tour provides six local previews, a simulation and no installer',()=
   assert.ok(!fs.readdirSync('dist',{recursive:true}).some(x=>/\.(exe|msi|apk|zip)$/i.test(x)));
 });
 
-test('worlds and both product galleries share the fan viewer and retain their links', () => {
+test('both product galleries share the fan viewer and retain their links', () => {
   for (const file of ['produtos.html','nsec-nexus.html']) {
     const html=fs.readFileSync('dist/'+file,'utf8');
     assert.equal(html.split('<dialog class="fan"').length,2);
@@ -170,8 +168,28 @@ test('worlds and both product galleries share the fan viewer and retain their li
       assert.ok(html.includes(name),file+' '+name);
     }
   }
-  const catalog=fs.readFileSync('dist/produtos.html','utf8');
-  assert.equal(catalog.split('href="mundos.html#mundo-').length,8);
-  assert.ok(catalog.includes('class="fan-visit"'));
+  assert.doesNotMatch(product,/fan-world|fan-visit/);
   assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/fan.js','utf8')));
+});
+
+test('both views share seven neural targets and ship without world artwork',()=>{
+  for(const file of ['produtos.html','mundos.html']){
+    const html=fs.readFileSync('dist/'+file,'utf8');
+    assert.match(html,/class="neural-stage" hidden/);
+    assert.match(html,/src="js\/neural.js"/);
+    assert.match(html,/href="css\/neural.css"/);
+    const network=html.match(/class="synapses"[^]*?<\/div>/)[0];
+    assert.equal(network.split('<button ').length-1,7);
+    assert.doesNotMatch(html,/data-art=|mundo-[a-z-]+\.webp|world-atlas\.svg/);
+  }
+  assert.ok(!fs.readdirSync('dist/assets').some(f=>f.startsWith('mundo-')));
+  assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/neural.js','utf8')));
+});
+
+test('the accessible world index retains the same order and project links as the previews',()=>{
+  const worlds=JSON.parse(fs.readFileSync('scripts/worlds.json','utf8'));
+  const links=part=>[...part.matchAll(/href="mundos.html#([^"]+)"/g)].map(m=>m[1]);
+  const [preview,index]=product.split('class="neural-index"');
+  for(const area of [preview,index])assert.deepEqual(links(area),worlds.map(w=>w.id));
+  for(const world of worlds)assert.ok(preview.includes(world.summary));
 });

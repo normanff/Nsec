@@ -24,4 +24,4 @@ O manual de instalação está disponível e o download público permanece desat
 
 Os pedidos de aviso chegam a suporte@nsectech.com.br com o assunto “Aviso de lançamento do UNIO Code”. Ao abrir o download, a equipe deve responder individualmente aos interessados, deduplicar remetentes e excluir da fila quem pediu cancelamento. O site não dispara e-mails automaticamente.
 
-O conteúdo editorial dos sete mundos fica na lista de `scripts/worlds.json`. Durante o build, o site usa essa lista para montar as seções expansíveis de `mundos.html`.
+O conteúdo editorial dos sete mundos fica na lista de `scripts/worlds.json`. O build usa a mesma lista para a rede neural de Produtos e para os capítulos de `mundos.html`. A projeção 3D em `js/neural.js` usa Canvas e coordenadas tridimensionais. O site preserva os links e os capítulos sem JavaScript, e dispensa as imagens antigas dos mundos.

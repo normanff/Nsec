@@ -3,11 +3,7 @@
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const running = new Set();
-  const targets = document.querySelectorAll([
-    '.hero-copy', '.demo-section > div', '.gallery-heading', '.screen-card',
-    '.services .section-heading', '.pillars article', '.scope-section > div',
-    '.launch-notice', '.contact-layout > div', '.installation-guide > section'
-  ].join(', '));
+  const targets = document.querySelectorAll('.installation-guide > section');
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {

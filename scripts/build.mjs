@@ -1,3 +1,4 @@
+import {guide} from './neural.mjs';
 import {showroom,nexus} from './showroom.mjs';
 import {studio} from './studio.mjs';
 import { mkdir, copyFile, rm, readFile, writeFile, readdir } from 'node:fs/promises';
@@ -33,24 +34,15 @@ await studio();
 await writeFile('dist/produtos.html',showroom(await readFile('dist/produtos.html','utf8'),entries));
 await writeFile('dist/nsec-nexus.html',showroom(await readFile('dist/nsec-nexus.html','utf8'),entries,true));
 for(const [id] of nexus.slice(1))await copyFile('assets/nexus-'+id+'.png','dist/assets/nexus-'+id+'.png');
-for (const {id} of entries) {
-  for (const file of [id+'.webp',id+'-card.webp']) await copyFile('assets/'+file,'dist/assets/'+file);
-}
-const chapters = entries.map(({id,title,body,level,subtitle},index) =>
-  `<details id="${id}" class="world-chapter world-${index+1}">
-    <summary><img src="assets/${id}-card.webp" alt="" loading="lazy">${title}</summary>
-    <div class="chapter-body"><p>${body}</p>
-      <figure class="world-frame"><img src="assets/${id}.webp" loading="lazy" alt=""><figcaption><span>${level}</span><strong>${subtitle}</strong></figcaption></figure>
-    </div></details>`
-).join('\n');
+const chapters = guide(entries);
 const atlas = await readFile(path.join(root, 'mundos.html'), 'utf8');
 await writeFile(path.join(output, 'mundos.html'), atlas.replace('<!-- world-chapters -->', chapters));
 
 for (const asset of ['nsec.svg','editorial.woff2','Instrument-Serif-LICENSE.txt','ondas.webp','nsec-social.jpg','favicon.svg', 'ambient-particles.svg', 'ambient-particles-still.svg', 'preview-unio.jpg', 'bancada-unio.webp', 'academy.webp', 'map.webp', 'battle.webp', 'worlds.webp', 'workshop.webp', 'achievements.webp', 'InterVariable.woff2', 'Inter-LICENSE.txt']) await copyFile(path.join(root, 'assets', asset), path.join(output, 'assets', asset));
 
-await build({ entryPoints: ['css/site.css','css/studio.css','css/showroom.css','css/edition.css','css/motion.css','css/fan.css'], outdir: path.join(output, 'css'), minify: true });
+await build({ entryPoints: ['css/site.css','css/studio.css','css/showroom.css','css/edition.css','css/motion.css','css/fan.css','css/neural.css'], outdir: path.join(output, 'css'), minify: true });
 
-await build({ entryPoints: ['app', 'reveal', 'studio', 'rotas', 'showroom', 'motion', 'fan'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
+await build({ entryPoints: ['app', 'reveal', 'studio', 'rotas', 'showroom', 'motion', 'fan', 'neural'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
 
 // The browser needs the cross-document opt-in before the first external stylesheet arrives.
 const transition='<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>';
@@ -59,6 +51,9 @@ for(const file of await readdir(output)){
   if(!file.endsWith('.html'))continue;
   const page=path.join(output,file);
   let html=await readFile(page,'utf8');
+  if(html.includes('class="neural-stage"')){
+    html=html.replace('</head>','<link rel="stylesheet" href="css/neural.css">\n<script defer src="js/neural.js"></script>\n</head>');
+  }
   if(html.includes('<!-- viewer -->')){
     html=html.replace('<!-- viewer -->',gallery.replace('<!-- viewer-id -->','zoom'))
       .replace('</head>','<link rel="stylesheet" href="css/fan.css">\n<script defer src="js/fan.js"></script>\n</head>');

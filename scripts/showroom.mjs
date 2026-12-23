@@ -1,3 +1,4 @@
+import {journey} from './neural.mjs';
 const unio = [
   ["academy","Python Academy","Aula Seu primeiro sinal com a saída de print no modo Explorar","Acompanhe a saída de cada instrução."],
   ["map","Mapa mental","Mapa dos sete mundos com Gênesis selecionado","Encontre o módulo que quer estudar."],
@@ -26,6 +27,5 @@ export function showroom(html, chapters, isNexus=false){
     .replace('<!-- unio-gallery -->',()=>unio.map(([asset,name,alt,description])=>
       `<figure class="screen-card"><a href="assets/${asset}.webp" aria-label="Ampliar ${name}"><img src="assets/${asset}.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="${alt}"></a><figcaption><strong>${name}</strong><span>${description}</span></figcaption></figure>`).join('\n    '))
     .replace('<!-- caption -->','v'+nexus[0][2]+' · '+nexus[0][3])
-    .replace('<!-- worlds -->',chapters.map(({id,title},i)=>
-     `<a href="mundos.html#${id}"><img src="assets/${id}-card.webp" data-art="assets/${id}.webp" alt="" loading="lazy"><small>0${i+1}</small><b>${title}</b></a>`).join(''));
+    .replace('<!-- worlds -->',()=>journey(chapters));
 }
