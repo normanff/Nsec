@@ -78,7 +78,7 @@ h2{font-size:clamp(44px,4.7vw,80px)}
 .behind p{margin-bottom:22px}
 footer{background:#121214;border-top:1px solid var(--line)}
 .contact{align-items:center}
-.contact a{gap:15px;font-size:clamp(20px,2.2vw,34px);letter-spacing:-.035em}
+.contact a{overflow-wrap:anywhere;max-width:100%;gap:12px;font-size:clamp(17px,2.2vw,34px);letter-spacing:-.035em}
 .contact svg{color:var(--red)}
 #copy,#feedback{font-size:14px;color:var(--gray)}
 #copy{display:block;text-decoration:underline;text-underline-offset:4px;padding-block:12px}

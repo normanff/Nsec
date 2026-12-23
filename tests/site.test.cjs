@@ -26,8 +26,9 @@ for (const page of pages) {
       assert.ok(fs.existsSync(target), ref);
       if (url.hash) assert.ok(fs.readFileSync(target,'utf8').includes('id="' + url.hash.slice(1) + '"'), ref);
     }
+    for(const [,address] of html.matchAll(/href="mailto:([^"?]+)/g)) assert.equal(address,'suporte.nesectech@gmail.com',page);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-    assert.ok(graph.some(entity => entity['@type'] === 'Organization' && entity.name === 'NSEC Tech' && entity.email === 'suporte@nsectech.com.br'));
+    assert.ok(graph.some(entity => entity['@type'] === 'Organization' && entity.name === 'NSEC Tech' && entity.email === 'suporte.nesectech@gmail.com'));
     assert.ok(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>' + canonical + '</loc>'));
   });
 }
@@ -37,7 +38,7 @@ test('UNIO lives in Produtos with an integrated gallery and no download or check
   assert.match(product, /<section id="telas"/);
   assert.match(product, /<dialog[^>]+id="zoom"/);
   assert.equal([...product.matchAll(/<figure class="screen-card">/g)].length,6);
-  assert.match(product, /href="mailto:suporte@nsectech.com.br"/);
+  assert.match(product, /href="mailto:suporte\.nesectech@gmail\.com"/);
   assert.doesNotMatch(product, /unio-code\.html|#demo|exercise-form|id="comecar"|Testar desafio|target="_blank"|onclick=|\bdownload[=>]|\.(exe|msi|zip)\b|checkout/);
 });
 
@@ -74,7 +75,7 @@ test('gallery controls and launch request are available in the HTML', () => {
   assert.match(product, /<footer id="contato"/);
   assert.match(product, /aria-controls="capturas"/);
   const mail = new URL(product.match(/href="(mailto:[^"]+)" class="line-link">Pedir aviso de lançamento/)[1].replaceAll('&amp;','&'));
-  assert.equal(mail.pathname,'suporte@nsectech.com.br');
+  assert.equal(mail.pathname,'suporte.nesectech@gmail.com');
   assert.equal(mail.searchParams.get('subject'),'Aviso de lançamento do UNIO Code');
   assert.match(mail.searchParams.get('body'), /download público/);
 });
@@ -203,4 +204,18 @@ test('visible copy has no long dashes',()=>{
     const text=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<[^>]+>/gi,' ');
     assert.doesNotMatch(text,/[\u2013-\u2015]|&(?:[mn]dash|#821[1-3]|#x201[3-5]);/i,file);
   }
+});
+
+test('only the Nexus demo loads the interactive phone and offers controls without dragging',()=>{
+  for(const file of pages){
+    const html=fs.readFileSync('dist/'+file,'utf8');
+    assert.equal(html.includes('src="js/nexus.js"'),file==='nsec-nexus.html');
+    if(file!=='nsec-nexus.html')continue;
+    for(const id of ['nx-phone','nx-run','nx-assemble','branch-result','charge-value']){
+      assert.ok(html.includes('id="'+id+'"'));
+    }
+    assert.equal(html.match(/data-turn=/g).length,2);
+    assert.match(html,/aria-describedby="branch-result"/);
+  }
+  assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/nexus.js','utf8')));
 });

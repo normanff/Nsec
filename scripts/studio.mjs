@@ -1,7 +1,7 @@
 import {readFile,writeFile,access,copyFile} from 'node:fs/promises';
 
 const site='https://www.nsectech.com.br/';
-const email='suporte@nsectech.com.br';
+const email='suporte.nesectech@gmail.com';
 const pages=[
   ['index.html','Início','NSEC Tech · Estúdio de software','A NSEC Tech desenvolve ferramentas para aprender programação na prática. Conheça o estúdio e os produtos.'],
   ['produtos.html','Produtos','Produtos da NSEC Tech','Conheça o UNIO Code para estudar Python e o NSEC Nexus OMNISYSTEM para diagnóstico de Android e gestão da oficina.'],
@@ -79,6 +79,7 @@ ${home||file==='produtos.html'?'<script src="js/rotas.js"></script>':''}
 <script defer src="js/studio.js"></script>
 <link rel="stylesheet" href="css/edition.css">
 ${tour?'<link rel="stylesheet" href="css/showroom.css"><script defer src="js/showroom.js"></script>':''}
+${isNexus?'<script defer src="js/nexus.js"></script>':''}
 <link rel="stylesheet" href="css/motion.css">
 <script defer src="js/motion.js"></script>
 </head>

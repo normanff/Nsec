@@ -11,7 +11,36 @@
  const caption=document.getElementById('caption');
  const arrows=document.getElementById('nx-arrows');
  let selected=0, start;
+ // The beam reveals the selected screenshot without affecting the full-size viewer.
+ const effects=new Set();
+ const circuits=rig.querySelector('.nx-traces use');
+ function animate(el,frames,duration){
+   const fx=el.animate(frames,{duration,easing:'cubic-bezier(.22,.68,.2,1)'});
+   effects.add(fx);
+   fx.onfinish=fx.oncancel=()=>effects.delete(fx);
+   return fx;
+ }
+ function scanScreen(old,direction){
+   const speed=compact.matches?620:840;
+   const overlay=document.createElement('img');
+   overlay.src=old;
+   overlay.alt='';
+   overlay.className='shutter';
+   const beam=document.createElement('div');
+   beam.className='nx-beam';
+   link.append(overlay,beam);
+   const wipe=animate(overlay,[{clipPath:'inset(0 0 0 0)'},{clipPath:direction>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'}],speed);
+   wipe.addEventListener('finish',()=>overlay.remove());
+   const slide=animate(beam,[{transform:'translateX('+(-50*direction)+'%)'},{transform:'translateX('+(50*direction)+'%)'}],speed);
+   slide.addEventListener('finish',()=>beam.remove());
+   animate(rig,[{scale:1},{scale:.96,offset:.26},{scale:1.018,offset:.68},{scale:1}],speed+120);
+   animate(circuits,[{strokeDashoffset:direction>0?40:-1150},{strokeDashoffset:direction>0?-1150:40}],speed+300);
+   animate(caption,[{opacity:.3,translate:'0 9px'},{opacity:1,translate:'0 0'}],400);
+ }
  function clearTransition(){
+   for(const fx of effects)fx.cancel();
+   effects.clear();
+   link.querySelector('.nx-beam')?.remove();
    link.style.transform='';
    for (const node of link.querySelectorAll('.shutter')) {
      node.getAnimations().forEach(fx=>fx.cancel());
@@ -21,6 +50,7 @@
  reduced.addEventListener('change',clearTransition);
  function show(i){
    const old=screen.src;
+   const direction=i<selected?-1:1;
    selected=(i+slides.length)%slides.length;
    const slide=slides[selected];
    slides.forEach(el=>el.removeAttribute('aria-current'));
@@ -32,6 +62,7 @@
    link.setAttribute('aria-label','Ampliar '+name);
    clearTransition();
    if(link.animate && !reduced.matches && !dialog.open && old!==screen.src) {
+     if(circuits){scanScreen(old,direction);return}
      const panes=compact.matches?5:8;
      for(let j=0;j<panes;j++){
        const strip=document.createElement('img');
@@ -71,23 +102,7 @@
    link.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*9+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*7+'deg)';
  };
  rig.onpointerleave=()=>link.style.transform='';
- const charge=document.getElementById('charge');
- if(charge){
-   const value=document.getElementById('charge-value');
-   const result=document.getElementById('branch-result');
-   const flow=charge.closest('.nx-flow');
-   const update=()=>{
-     const branch=charge.valueAsNumber<25?'low':'high';
-     value.value=charge.value+'%';
-     charge.setAttribute('aria-valuetext',value.value);
-     if(flow.dataset.branch===branch)return;
-     flow.dataset.branch=branch;
-     result.textContent=branch==='low'?'O relatório recebe o nível de bateria.':'O relatório recebe o espaço livre no aparelho.';
-   };
-   charge.addEventListener('input',update);
-   charge.disabled=false;
-   update();
- }
+
 })();
 
 (() => {

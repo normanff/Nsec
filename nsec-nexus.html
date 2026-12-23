@@ -12,6 +12,25 @@
       <div class="platform"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows x64 <span>Para assistência técnica</span></div>
     </div>
     <div class="rig">
+      <svg class="nx-traces" viewBox="0 0 900 480" preserveAspectRatio="none" aria-hidden="true">
+        <g id="nx-lines">
+          <path d="M46 146H132L208 222H394L550 66H718L767 17H853"/>
+          <path d="M6 176H134L197 239H396L548 87H720L768 39H892"/>
+          <path d="M25 404H111L182 333H642L709 266H869"/>
+          <path d="M38 426H122L196 352H655L721 286H892"/>
+          <path d="M166 468H248L386 330H565L663 428H841"/>
+          <path d="M110 23H203L332 152H690L778 240H849"/>
+        </g>
+        <use href="#nx-lines"/>
+        <g class="nx-ports">
+          <circle cx="46" cy="146" r="4"/><circle cx="6" cy="176" r="3"/>
+          <circle cx="853" cy="17" r="4"/><circle cx="892" cy="39" r="3"/>
+          <circle cx="25" cy="404" r="4"/><circle cx="38" cy="426" r="3"/>
+          <circle cx="869" cy="266" r="4"/><circle cx="892" cy="286" r="3"/>
+          <circle cx="166" cy="468" r="4"/><circle cx="841" cy="428" r="4"/>
+          <circle cx="110" cy="23" r="4"/><circle cx="849" cy="240" r="4"/>
+        </g>
+      </svg>
       <a class="laptop" href="assets/nexus-painel.png" aria-label="Ampliar visão geral"><img id="screen" src="assets/nexus-painel.png" width="1512" height="948" alt="Painel do NSEC Nexus com atalhos e gráfico da sessão" fetchpriority="high"><span aria-hidden="true">⤢</span></a>
     </div>
     <div class="reel" role="group" aria-label="Telas do NSEC Nexus"><!-- slides --></div>
@@ -23,28 +42,31 @@
     </div>
   </div>
 </section>
-<section class="wrap block nx-lab" id="triagem" aria-labelledby="triage-title">
-  <div>
-    <h2 id="triage-title">Uma triagem <em>na prática</em><span>.</span></h2>
-    <p>Abaixo de 25% de carga, o Automation Studio testa a bateria. A partir de 25%, verifica o espaço livre.</p>
-    <p>Ajuste a carga para simular a triagem sem conectar um celular.</p>
+<section class="wrap block nx-lab" id="triagem" aria-labelledby="triage-title" data-branch="low">
+  <div class="nx-intro">
+    <h2 id="triage-title">Triagem <em>interativa</em><span>.</span></h2>
+    <p>Simule uma regra do Automation Studio. Abaixo de 25%, o teste verifica a bateria. A partir de 25%, confere o espaço livre.</p>
   </div>
-  <div class="nx-flow" data-branch="low">
-    <div class="nx-level"><label for="charge">Carga simulada</label><output id="charge-value" for="charge">18%</output></div>
-    <input type="range" id="charge" min="0" max="100" value="18" disabled>
-    <div class="nx-path" aria-hidden="true">
-      <span class="origin">Triagem</span>
-      <svg viewBox="0 0 100 120" preserveAspectRatio="none">
-        <path class="low" d="M0 60 C50 60 50 22 100 22"/><path class="high" d="M0 60 C50 60 50 98 100 98"/>
-      </svg>
-      <span class="low">Bateria</span><span class="high">Armazenamento</span>
-      <svg viewBox="0 0 100 120" preserveAspectRatio="none">
-        <path class="low" d="M0 22 C50 22 50 60 100 60"/><path class="high" d="M0 98 C50 98 50 60 100 60"/>
-      </svg>
-      <span class="report">Relatório</span>
+  <div class="nx-device" hidden>
+    <canvas id="nx-phone" aria-hidden="true"></canvas>
+    <div class="nx-tools" role="group" aria-label="Visualização do celular">
+      <button type="button" data-turn="-1" aria-label="Girar para a esquerda" title="Girar para a esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8.3 8.3 0 1 1 2 7M4 4v7h7"/></svg></button>
+      <button type="button" id="nx-assemble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Montar celular</span></button>
+      <button type="button" data-turn="1" aria-label="Girar para a direita" title="Girar para a direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.3 8.3 0 1 0-2 7m2-14v7h-7"/></svg></button>
     </div>
-    <p role="status" id="branch-result">O relatório recebe o nível de bateria.</p>
-    <noscript>Ative o JavaScript para alterar o nível de carga.</noscript>
+  </div>
+  <div class="nx-flow">
+    <div class="nx-level"><label for="charge">Carga simulada</label><output id="charge-value" for="charge" aria-live="off">18%</output></div>
+    <input type="range" id="charge" min="0" max="100" value="18" aria-describedby="branch-result" disabled>
+    <div class="nx-probe">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g class="low"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M22 10v4M6 10v4"/></g>
+        <g class="high"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></g>
+      </svg>
+      <p role="status" id="branch-result">Teste de bateria</p>
+      <button type="button" class="primary" id="nx-run" hidden>Executar teste<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg></button>
+    </div>
+    <noscript>Ative o JavaScript para simular a triagem.</noscript>
   </div>
 </section>
 <section class="wrap block nx-access" id="disponibilidade">
