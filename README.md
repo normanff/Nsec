@@ -22,6 +22,6 @@ O site usa o símbolo U da edição desktop, a foto da bancada e a fonte Inter h
 
 O manual de instalação está disponível e o download público permanece desativado. O suporte abre o aplicativo de e-mail do visitante. As páginas sobre a NSEC Tech, privacidade e termos de uso ficam acessíveis no rodapé de todas as páginas.
 
-Os pedidos de aviso chegam a suporte.nesectech@gmail.com com o assunto “Aviso de lançamento do UNIO Code”. Ao abrir o download, a equipe deve responder individualmente aos interessados, deduplicar remetentes e excluir da fila quem pediu cancelamento. O site não dispara e-mails automaticamente.
+Os pedidos de aviso chegam a suporte.nsectech@gmail.com com o assunto “Aviso de lançamento do UNIO Code”. Ao abrir o download, a equipe deve responder individualmente aos interessados, deduplicar remetentes e excluir da fila quem pediu cancelamento. O site não dispara e-mails automaticamente.
 
 O conteúdo editorial dos sete mundos fica na lista de `scripts/worlds.json`. O build usa a mesma lista para a rede neural de Produtos e para os capítulos de `mundos.html`. A projeção 3D em `js/neural.js` usa Canvas e coordenadas tridimensionais. O site preserva os links e os capítulos sem JavaScript, e dispensa as imagens antigas dos mundos.

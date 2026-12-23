@@ -26,9 +26,9 @@ for (const page of pages) {
       assert.ok(fs.existsSync(target), ref);
       if (url.hash) assert.ok(fs.readFileSync(target,'utf8').includes('id="' + url.hash.slice(1) + '"'), ref);
     }
-    for(const [,address] of html.matchAll(/href="mailto:([^"?]+)/g)) assert.equal(address,'suporte.nesectech@gmail.com',page);
+    for(const [,address] of html.matchAll(/href="mailto:([^"?]+)/g)) assert.equal(address,'suporte.nsectech@gmail.com',page);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-    assert.ok(graph.some(entity => entity['@type'] === 'Organization' && entity.name === 'NSEC Tech' && entity.email === 'suporte.nesectech@gmail.com'));
+    assert.ok(graph.some(entity => entity['@type'] === 'Organization' && entity.name === 'NSEC Tech' && entity.email === 'suporte.nsectech@gmail.com'));
     assert.ok(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>' + canonical + '</loc>'));
   });
 }
@@ -38,7 +38,7 @@ test('UNIO lives in Produtos with an integrated gallery and no download or check
   assert.match(product, /<section id="telas"/);
   assert.match(product, /<dialog[^>]+id="zoom"/);
   assert.equal([...product.matchAll(/<figure class="screen-card">/g)].length,6);
-  assert.match(product, /href="mailto:suporte\.nesectech@gmail\.com"/);
+  assert.match(product, /href="mailto:suporte\.nsectech@gmail\.com"/);
   assert.doesNotMatch(product, /unio-code\.html|#demo|exercise-form|id="comecar"|Testar desafio|target="_blank"|onclick=|\bdownload[=>]|\.(exe|msi|zip)\b|checkout/);
 });
 
@@ -75,7 +75,7 @@ test('gallery controls and launch request are available in the HTML', () => {
   assert.match(product, /<footer id="contato"/);
   assert.match(product, /aria-controls="capturas"/);
   const mail = new URL(product.match(/href="(mailto:[^"]+)" class="line-link">Pedir aviso de lançamento/)[1].replaceAll('&amp;','&'));
-  assert.equal(mail.pathname,'suporte.nesectech@gmail.com');
+  assert.equal(mail.pathname,'suporte.nsectech@gmail.com');
   assert.equal(mail.searchParams.get('subject'),'Aviso de lançamento do UNIO Code');
   assert.match(mail.searchParams.get('body'), /download público/);
 });

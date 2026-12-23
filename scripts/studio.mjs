@@ -1,7 +1,7 @@
 import {readFile,writeFile,access,copyFile} from 'node:fs/promises';
 
 const site='https://www.nsectech.com.br/';
-const email='suporte.nesectech@gmail.com';
+const email='suporte.nsectech@gmail.com';
 const pages=[
   ['index.html','Início','NSEC Tech · Estúdio de software','A NSEC Tech desenvolve ferramentas para aprender programação na prática. Conheça o estúdio e os produtos.'],
   ['produtos.html','Produtos','Produtos da NSEC Tech','Conheça o UNIO Code para estudar Python e o NSEC Nexus OMNISYSTEM para diagnóstico de Android e gestão da oficina.'],
