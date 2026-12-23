@@ -5,13 +5,17 @@
 }
 .neural [hidden]{display:none!important}
 .neural-stage{
-  position:relative; isolation:isolate; min-width:0; aspect-ratio:1.47;
+  position:relative; isolation:isolate; overflow:clip; overflow-clip-margin:6px; min-width:0; aspect-ratio:1.47;
   background:radial-gradient(ellipse 54% 55% at 48% 47%,#7710173b,transparent);
   touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;
 }
 .neural-stage:not(.ready) .synapses{visibility:hidden}
 .neural-stage:active{cursor:grabbing}
-.neural-stage canvas,.synapses{position:absolute;inset:0;width:100%;height:100%}
+.neural-camera,.neural-stage canvas,.synapses{position:absolute;inset:0;width:100%;height:100%}
+.neural-stage .signals{
+  mask-image:linear-gradient(transparent,#000 11% 89%,transparent),linear-gradient(90deg,transparent,#000 8% 92%,transparent);
+  mask-composite:intersect;
+}
 .neural-stage button{
   display:grid; place-items:center; min-width:44px; min-height:44px; padding:0;
   border:0;background:none; font:600 13px/1 Consolas,monospace; cursor:pointer;color:white
@@ -25,22 +29,22 @@
 .synapses button:is(:hover,:focus-visible) span{border-color:white;background:#771017}
 .synapses button[aria-pressed=true] span{
   color:#200106;background:#ffeddd;border-color:white;
-  box-shadow:0 0 0 4px #ff262ba8,0 0 0 9px #ff222633,0 0 22px 7px red;
+  box-shadow:0 0 0 3px var(--pulse),0 0 0 8px #ff222633,0 0 23px 6px var(--pulse);
 }
 .neural-tools{
   position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;
-  justify-content:space-between;pointer-events:none;color:#b7b3b8;font:500 13px/1.4 Inter,sans-serif;
+  gap:8px;pointer-events:none;color:#b7b3b8;font:500 13px/1.4 Inter,sans-serif;
 }
-.neural-tools span{display:flex;align-items:center;gap:9px}
+.neural-tools span{margin-right:auto;display:flex;align-items:center;gap:9px}
 .neural-tools svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.5;fill:none}
 .neural-tools button{pointer-events:auto;color:#c8c5cc;border:1px solid #ffffff30;border-radius:6px}
+.neural:not(.paused) [data-pause] path:last-child,.neural.paused [data-pause] path:first-child{display:none}
 .neural-tools button:hover{color:white;border-color:#ff8484}
 .world-preview{display:grid;align-items:center;max-width:460px}
 .world-info{grid-area:1/1}
 .neural .world-info[hidden]{display:block!important;visibility:hidden;pointer-events:none}
 .world-level,.world-chapter .chapter-body span{color:#ff9290;font:500 14px/1.5 Inter,sans-serif}
-.world-level{display:flex;align-items:center;gap:12px}
-.world-level:before{content:'';width:26px;height:1px;background:var(--accent)}
+.world-level{color:var(--pulse)}
 .neural h3{margin:18px 0 16px;font:540 clamp(45px,4.7vw,84px)/1.05 Inter,sans-serif;letter-spacing:-.065em}
 .world-info p{color:var(--gray);font-size:clamp(16px,1.22vw,20px);line-height:1.65;max-width:37ch}
 .world-info a{margin-top:22px;border-bottom:1px solid #ffffff50}
@@ -54,23 +58,29 @@
   padding:20px 0;color:#c6c3c6;border-top:1px solid #ffffff38;font-size:clamp(15px,1.15vw,20px);
 }
 .neural-index small,.world-chapter small{font:14px/1.3 Consolas,monospace;color:#aaa7ac}
-.neural-index a:before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.neural-index a:before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:var(--pulse,var(--accent));transform:scaleX(0);transform-origin:left}
 .neural-index a:is([aria-pressed=true],:hover,:focus-visible):before{transform:scaleX(1)}
 .neural-index a:is([aria-pressed=true],:hover,:focus-visible){color:white}
-.neural-index [aria-pressed=true] small,.world-chapter[open] small{color:#ff686e}
+.neural-index [aria-pressed=true] small{color:var(--pulse)}
+.world-chapter[open] small{color:#ff686e}
 .guide-network{align-items:start;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);margin-bottom:32px}
 .guide-network:not(:has(.neural-stage[hidden])) .neural-stage{position:sticky;top:110px}
 .guide-network .neural-stage[hidden]+div{grid-column:1/-1}
 .world-chapter .chapter-body{display:block;padding:0 0 16px}
-.world-chapter .chapter-body strong{display:block;margin-bottom:5px}
 .world-chapter summary{font-size:clamp(21px,2vw,29px);font-weight:520}
 .world-chapter summary:after{flex:none}
 .neural :focus-visible{outline:2px solid #ff9b9b;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){
   .neural-index a:before{transition:transform .34s cubic-bezier(.2,.7,.2,1)}
   .synapses span{transition:box-shadow .28s,background-color .25s}
-  .world-info:not([hidden]){animation:world-in .38s ease-out}
-  @keyframes world-in{from{opacity:.25;transform:translateY(10px)}}
+  .neural:where(:not(.paused)) .world-info:not([hidden])>*{animation:world-in .48s cubic-bezier(.15,.76,.25,1) backwards}
+  .neural .world-info:not([hidden]) h3{animation-delay:.05s}
+  .neural .world-info:not([hidden]) p{animation-delay:.1s}
+  .neural .world-info:not([hidden]) a{animation-delay:.15s}
+  @keyframes world-in{from{opacity:.15;transform:translateY(14px)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .neural-tools [data-pause]{display:none}
 }
 @media(max-width:980px){
   .neural-index a{flex-direction:column;align-items:flex-start;gap:6px}
@@ -92,5 +102,4 @@
 }
 @media(max-width:365px){
  .neural-index a{min-width:26%}
- .world-level:before{width:13px}
 }

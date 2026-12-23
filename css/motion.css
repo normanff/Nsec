@@ -35,7 +35,7 @@
   :root::view-transition-old(root){animation:recede .38s ease-in both}
   :root::view-transition-new(root){animation:aperture .48s cubic-bezier(.72,0,.12,1) both}
   .cover h1 em,.profile h1 em{display:inline-block;transform-origin:bottom left;animation:punch .86s cubic-bezier(.21,.76,.35,1) .14s backwards}
-  .logo img,.wordmark img,.product-info h2 img{animation:intro-logo .82s cubic-bezier(.26,.78,.4,1)}
+  .logo img,.wordmark img,.product-info :is(h2,.unio-title) img{animation:intro-logo .82s cubic-bezier(.26,.78,.4,1)}
   .logo:hover img,.wordmark:hover img{rotate:-12deg;scale:1.13}
   .logo img,.wordmark img{transition:rotate .32s,scale .3s}
   .scroll svg{animation:arrow-dive 1s ease-in-out 4}

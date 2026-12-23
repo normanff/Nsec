@@ -2,10 +2,10 @@
   const root = document.querySelector('.neural');
   if (!root) return;
   const stage = root.querySelector('.neural-stage');
-  const canvas = stage.querySelector('canvas');
+  const canvas = stage.querySelector('.signals');
   const ctx = canvas.getContext('2d');
   if (!ctx) return; // The chapter links and native details still work on their own.
-  const mesh = document.createElement('canvas');
+  const mesh = stage.querySelector('.fibers');
   const ink = mesh.getContext('2d');
   if (!ink) return;
   const nodes = [...root.querySelectorAll('.synapses button')];
@@ -25,7 +25,7 @@
     [.37,-.68,.44],[.86,-.15,.46],[.53,.36,.46]
   ];
   const track = [];
-  let width, height, ratio, scale, midX, midY;
+  let width, height, scale, midX, midY;
   let yaw=0, pitch=0, targetYaw=0, targetPitch=0, selected=-1;
   let frame=0, start=0, last=0, visible=false, dirty=true, drag=null;
 
@@ -98,6 +98,7 @@
     for(let i=0;i<310;i++){
       const u=(random()-.5)*2.6, v=(random()-.5)*PI;
       const a=point(...cortex(u,v),2,random()*1.8+.6);
+      sparksOnMesh.push(a);
       for(let k=0;k<3;k++){
         const b=point(...cortex(clamp(u+(random()-.5)*.68,1.56),v+(random()-.5)*.9),2,.6);
         edges[2].push([a,b]);
@@ -144,7 +145,7 @@
           b.x-=dx*push;b.y-=dy*push;
         }
         a.x=Math.max(23,Math.min(width-23,a.x));
-        a.y=Math.max(23,Math.min(height-27,a.y));
+        a.y=Math.max(23,Math.min(height-68,a.y));
       }
     }
     // Move the ends of each illuminated connection together with its nodes.
@@ -212,62 +213,215 @@
       ink.fillRect(p.sx-size/2,p.sy-size/2,size,size);
       if(!far && p.tone===2 && p.radius>1.3)shine(ink,p.sx,p.sy,size*5);
     }
-    for(const curve of track){
-      ink.beginPath();
-      for(const p of curve)ink.lineTo(p.sx,p.sy);
-      ink.lineWidth=4; ink.strokeStyle='#f814142e';ink.stroke();
-      ink.lineWidth=1; ink.strokeStyle='#ff8b7cad';ink.stroke();
-    }
     stage.classList.add('ready');
     dirty=false;
   }
-  function draw(t,fast=false){
+  // The fibers stay on their own canvas. Only light and moving signals need
+  // repainting while the camera is still.
+  const compact=matchMedia('(max-width:800px), (pointer:coarse)');
+  const colors=['#ff9a69','#ff6491','#cd97ff','#ffb452','#75dfff','#ff83bb','#ffe681'];
+  function makeSparks(){
+    return Array.from({length:88},(_,i)=>{
+      const angle=i*2.399963;
+      return {x:cos(angle),y:sin(angle),reach:.25+random()*.9,delay:random()*.18};
+    });
+  }
+  let sparks;
+  const sparksOnMesh=[];
+  const unitInterval=x=>Math.max(0,Math.min(1,x));
+  const easeOut=x=>1-(1-x)**3;
+  let flight=null, runningFX=[], scrollTimer;
+  let paused=false;
+  const gallery=document.querySelector('dialog');
+  const impactAt=.36;
+
+  function stroke(color,thickness,alpha) {
+    ctx.strokeStyle=color;
+    ctx.lineWidth=thickness;
+    ctx.globalAlpha=unitInterval(alpha);
+    ctx.stroke();
+  }
+  function signal(curve,fraction,tint,strength) {
+    const end=fraction*(curve.length-1);
+    const n=Math.min(curve.length-2,Math.floor(end));
+    const a=curve[n], b=curve[n+1], k=end-n;
+    const x=a.sx+(b.sx-a.sx)*k, y=a.sy+(b.sy-a.sy)*k;
+    ctx.beginPath();
+    for(let j=Math.max(0,n-5);j<=n;j++)ctx.lineTo(curve[j].sx,curve[j].sy);
+    ctx.lineTo(x,y);
+    stroke(tint,3,.18*strength);
+    stroke('#ffe5c7',1.15,.86*strength);
+    ctx.globalAlpha=unitInterval(strength);
+    shine(ctx,x,y,Math.min(22,scale*.135));
+  }
+
+  // A traveling bundle bends toward the destination, even between distant nodes.
+  function transfer(from,to,u,tint){
+    const dx=to.sx-from.sx, dy=to.sy-from.sy;
+    const length=Math.max(1,Math.hypot(dx,dy));
+    const bend=Math.min(length*.27,scale*.29)*(dx<0?-1:1);
+    const head=unitInterval(u/impactAt)**1.45,tail=unitInterval((u-.26)/.36);
+    let x=from.sx,y=from.sy;
+    for(let strand=-2;strand<=2;strand++){
+      ctx.beginPath();
+      for(let j=0;j<=28;j++){
+        const f=tail+(head-tail)*j/28;
+        const curve=sin(PI*f)*(bend+strand*scale*.032*sin(tau*2*f+u*13+strand));
+        const px=from.sx+dx*f+dy*curve/length,py=from.sy+dy*f-dx*curve/length;
+        ctx.lineTo(px,py);
+        if(!strand){x=px;y=py}
+      }
+      const power=1-tail;
+      if(!strand){
+        stroke(tint,10,power*.16);
+        stroke(tint,4,power*.65);
+        stroke('#fff4e2',1.8,power);
+      }else stroke(tint,.95,power*.82);
+    }
+    ctx.globalAlpha=1-tail;
+    shine(ctx,x,y,scale*.24);
+  }
+
+  function impact(to,t,tint){
+    const x=to.sx,y=to.sy;
+    const fade=(1-t)**2;
+    const radius=scale*easeOut(t);
+    ctx.globalAlpha=fade;
+    shine(ctx,x,y,scale*.98);
+    // Two expanding shock fronts followed by a scattering of short streaks.
+    for(const offset of [0,.14]){
+      const phase=t-offset;
+      if(phase<0)continue;
+      ctx.beginPath();
+      ctx.arc(x,y,scale*(.08+easeOut(phase)*.79),0,tau);
+      stroke(tint,5,fade*.15);
+      stroke('#fff0dc',1.2,fade*.78);
+    }
+    ctx.beginPath();
+    for(let i=0;i<(compact.matches?44:sparks.length);i++){
+      const p=sparks[i],age=unitInterval(t-p.delay);
+      if(!age)continue;
+      const dist=scale*easeOut(age)*p.reach;
+      const tail=dist*(.79+.19*age);
+      ctx.moveTo(x+p.x*tail,y+p.y*tail);
+      ctx.lineTo(x+p.x*dist,y+p.y*dist);
+    }
+    stroke(tint,1.3,fade);
+    // The shock wave travels through the projected surface of the cortex.
+    ctx.beginPath();
+    const band=scale*.105;
+    for(const [a,b] of edges[2]){
+      const dx=a.sx-x,dy=a.sy-y;
+      if(abs(sqrt(dx*dx+dy*dy)-radius*1.65)<band)line(ctx,a,b);
+    }
+    stroke(tint,1.5,.78*(1-t));
+  }
+
+  function draw(now,fast=false){
     if(dirty || simplified!==fast)paintMesh(fast);
     ctx.clearRect(0,0,width,height);
-    ctx.drawImage(mesh,0,0,width,height);
     ctx.globalCompositeOperation='lighter';
+    ctx.lineCap='round';
     const active=track[selected][0];
-    shine(ctx,active.sx,active.sy,scale*.38);
+    const tint=colors[selected];
+    const time=reduced.matches||paused?0:now/1000;
+    const u=flight?unitInterval((now-flight.start)/flight.duration):1;
+    const energy=sin(u*PI);
+    ctx.globalAlpha=.87+.13*sin(time*3);
+    shine(ctx,active.sx,active.sy,scale*(.44+.24*energy));
+    const budget=compact.matches?32:64;
+    for(let i=0;i<budget;i++){
+      const p=sparksOnMesh[i];
+      if(p.depth<-.1)continue;
+      const intensity=.5+.5*sin(i*5.14+time*(1.8+i%4));
+      ctx.globalAlpha=.12+intensity**4*.77;
+      shine(ctx,p.sx,p.sy,scale*(.033+.056*intensity));
+    }
     for(let i=0;i<track.length;i++){
       const curve=track[i];
-      const k=(t/2200+i*.38)%1;
-      for(let j=0;j<10;j++){
-        const f=(k-j*.009+1)%1*36,n=Math.floor(f),a=curve[n],b=curve[n+1];
-        ctx.globalAlpha=(10-j)*.085;
-        shine(ctx,a.sx+(b.sx-a.sx)*(f-n),a.sy+(b.sy-a.sy)*(f-n),j===0?16:6);
-      }
+      const near=i===selected||(i+1)%nodes.length===selected;
+      const color=near?tint:'#ff4738';
+      ctx.beginPath();
+      for(const p of curve)ctx.lineTo(p.sx,p.sy);
+      stroke(color,near?6:4,near ? .15 : .06);
+      stroke(color,near ? 1.8 : 1.2,near ? .98 : .76);
+      const phase=(time*(.4+(i%3)*.07)+i*.38)%1;
+      signal(curve,phase,color,near?1:.68);
+      if(near)signal(curve,(phase+.5)%1,color,.72);
     }
-    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    if(flight){
+      if(u<.62 && flight.from!==selected)transfer(track[flight.from][0],active,u,tint);
+      if(u>=impactAt)impact(active,(u-impactAt)/(1-impactAt),tint);
+      if(u>=1)flight=null;
+    }
+    ctx.globalAlpha=1;
   }
+
   function tick(now){
     frame=0;
-    if(!visible||document.hidden)return;
-    const age=Math.max(0,now-start);
-    const moving=!reduced.matches && age<4400;
-    const step=reduced.matches ? 1 : drag ? .72 : .24;
+    if(!visible||document.hidden||!width||!height)return;
+    if(reduced.matches && flight){stopFlight();targetYaw=yaw;targetPitch=pitch}
+    const elapsed=now-last;
+    const ambient=!reduced.matches&&!paused&&!gallery?.open;
     const dx=targetYaw-yaw,dy=targetPitch-pitch;
     const turning=abs(dx)+abs(dy)>.002;
     if(turning){
-      yaw+=dx*step; pitch+=dy*step;dirty=true;
+      const step=reduced.matches || paused ? 1 : drag ? .76 : 1-exp(-Math.min(48,elapsed)/86);
+      yaw+=dx*step;pitch+=dy*step;dirty=true;
     }
-    const fast=turning || (drag && age<90);
-    if(dirty || Boolean(fast)!==simplified || now-last>32){
-      draw(reduced.matches ? 0 : Math.min(age,4400),Boolean(fast));
+    const fast=turning || !!(drag && now-start<90);
+    const minInterval=flight ? 15 : compact.matches ? 40 : 32;
+    if(dirty || fast!==simplified || elapsed>=minInterval || !ambient){
+      draw(now,fast);
       last=now;
     }
-    if(moving || turning || simplified)frame=requestAnimationFrame(tick);
+    if(ambient || turning || simplified || flight)frame=requestAnimationFrame(tick);
   }
+
   function wake(){
     start=performance.now();
     if(!frame && visible && !document.hidden)frame=requestAnimationFrame(tick);
   }
+
+  function stopFlight(){
+    flight=null;
+    for(const animation of runningFX)animation.cancel();
+    runningFX=[];
+    clearTimeout(scrollTimer);
+  }
+  function launch(from,to){
+    stopFlight();
+    if(reduced.matches || paused || !visible || !stage.classList.contains('ready'))return;
+    const duration=compact.matches ? 1120 : 1380;
+    flight={start:performance.now(),duration,from};
+    if(!stage.animate)return;
+    const camera=stage.querySelector('.neural-camera');
+    const point=track[to][0];
+    const amount=compact.matches ? .075 : .13;
+    const panX=(midX-point.sx)*amount,panY=(midY-point.sy)*amount;
+    const direction=anchors[to][0]>=anchors[from][0]?1:-1;
+    const ease='cubic-bezier(.16,.72,.24,1)';
+    runningFX.push(camera.animate([
+      {transform:'none'},
+      {transform:'scale(.94) rotate('+(-direction*1.6)+'deg)',offset:.18,easing:'ease-in'},
+      {transform:'translate('+panX+'px,'+panY+'px) scale('+(1+amount)+') rotate('+(direction*1.3)+'deg)',offset:impactAt,easing:ease},
+      {transform:'scale(.985)',offset:.7,easing:'ease-out'},
+      {transform:'none'}
+    ],{duration,easing:'linear'}));
+    runningFX.push(nodes[to].firstElementChild.animate([
+      {transform:'scale(1)'},{transform:'scale(.8)',offset:.21},
+      {transform:'scale(1.42)',offset:impactAt},{transform:'scale(.95)',offset:.6},
+      {transform:'scale(1)'}
+    ],{duration}));
+  }
+
   function resize(){
     if(!visible)return;
     if(width===stage.clientWidth && height===stage.clientHeight && stage.classList.contains('ready'))return;
     width=stage.clientWidth;height=stage.clientHeight;
     if(!width||!height)return;
-    ratio=Math.min(devicePixelRatio||1,2);
     for(const surface of [mesh,canvas]){
+      const ratio=Math.min(devicePixelRatio||1,surface===canvas && compact.matches ? 1.5 : 2);
       surface.width=Math.round(width*ratio);surface.height=Math.round(height*ratio);
       surface.getContext('2d').setTransform(ratio,0,0,ratio,0,0);
     }
@@ -276,22 +430,34 @@
     dirty=true;wake();
   }
   function select(i,rotate=true){
+    const from=selected;
     selected=i;
+    root.style.setProperty('--pulse',colors[i]);
     nodes.forEach((node,j)=>node.setAttribute('aria-pressed',String(j===i)));
     tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(j===i)));
     panels.forEach((panel,j)=>panel.hidden=j!==i);
     if(rotate){
-      targetYaw=reduced.matches?0:-anchors[i][0]*.28;
-      targetPitch=reduced.matches?0:anchors[i][1]*.16;
+      if(!reduced.matches && !paused){
+        targetYaw=-anchors[i][0]*.33;
+        targetPitch=anchors[i][1]*.2;
+      }
+      if(from>=0)launch(from,i);
     }
-    dirty=true;wake();
+    wake();
   }
   function activate(i){
-    if(chapters.length){
-      chapters.forEach((chapter,j)=>chapter.open=i===j);
-      chapters[i].scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
-    }
     select(i);
+    if(!chapters.length)return;
+    chapters.forEach((chapter,j)=>chapter.open=i===j);
+    const reveal=()=>chapters[i].scrollIntoView({block:'nearest',behavior:reduced.matches || paused ? 'instant' : 'smooth'});
+    if(flight && innerWidth<=800)scrollTimer=setTimeout(reveal,flight.duration*.8);
+    else reveal();
+  }
+  if(chapters.length){
+    const cancelReveal=()=>clearTimeout(scrollTimer);
+    for(const event of ['pointerdown','touchstart','wheel','keydown']){
+      window.addEventListener(event,cancelReveal,{passive:true,capture:true});
+    }
   }
   function keys(e,buttons,index){
     const n=buttons.length;
@@ -318,10 +484,11 @@
     };
   });
   chapters.forEach((chapter,i)=>chapter.addEventListener('toggle',()=>{
-    if(chapter.open && !chapters.every(c=>c.open))select(i);
+    if(chapter.open && i!==selected && !chapters.every(c=>c.open))select(i);
   }));
   stage.addEventListener('pointerdown',e=>{
     if(e.target.closest('button')||!e.isPrimary||e.button!==0)return;
+    stopFlight();
     drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};
     stage.setPointerCapture(e.pointerId);
   });
@@ -332,23 +499,38 @@
     wake();
   });
   stage.addEventListener('lostpointercapture',()=>drag=null);
-  stage.querySelector('.neural-tools button').onclick=()=>{targetYaw=targetPitch=0;wake()};
+  stage.querySelector('[data-center]').onclick=()=>{
+    stopFlight();
+    targetYaw=targetPitch=0;
+    wake();
+  };
+  const pause=stage.querySelector('[data-pause]');
+  pause.onclick=()=>{
+    paused=!paused;
+    root.classList.toggle('paused',paused);
+    pause.title=paused?'Retomar animação':'Pausar animação';
+    pause.setAttribute('aria-label',pause.title);
+    stopFlight();
+    targetYaw=yaw;targetPitch=pitch;
+    wake();
+  };
+  gallery?.addEventListener('close',wake);
   reduced.addEventListener('change',()=>{
-    if(reduced.matches){targetYaw=yaw;targetPitch=pitch}
-    dirty=true;wake();
+    if(reduced.matches){stopFlight();targetYaw=yaw;targetPitch=pitch}
+    wake();
   });
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFlight();else wake()});
   stage.hidden=false;
   if(panels.length)root.querySelector('.world-preview').hidden=false;
   select(Math.max(0,chapters.findIndex(c=>c.open)),false);
   function visibility(inView){
     visible=inView;
-    if(!visible)return;
-    if(!track.length)build();
+    if(!visible){stopFlight();return}
+    if(!track.length){build();sparks=makeSparks()}
     resize();
-    if(width && height){draw(0);wake()}
+    if(width && height){draw(performance.now());wake()}
   }
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>visibility(entry.isIntersecting),{rootMargin:'90px'}).observe(stage);
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>visibility(entry.isIntersecting)).observe(stage);
   else visibility(true);
   if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);
   else window.addEventListener('resize',resize);

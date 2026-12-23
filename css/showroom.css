@@ -2,8 +2,8 @@
 .showroom{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 43% 48% at 78% 42%,#9e101c66,transparent)}
 .showroom:before{content:"";position:absolute;inset:0;z-index:-1;background:url(../assets/ondas.webp) center/100% 110% no-repeat;opacity:.76;transform:scale(1.2);mask-image:linear-gradient(90deg,transparent 31%,black 61%)}
 .stage{display:grid;grid-template-columns:39% 55%;justify-content:space-between;align-items:center;padding-top:clamp(72px,8vw,148px)}
-.stage .label{font-weight:500;line-height:1.5}
-.stage h2{font-size:clamp(54px,5.35vw,94px);font-weight:620;white-space:nowrap;gap:.22em;margin-bottom:24px}
+.unio-title img{width:1em;height:auto}
+.stage .unio-title{display:flex;align-items:center;font-size:clamp(54px,5.35vw,94px);font-weight:620;white-space:nowrap;gap:.22em;margin-bottom:24px}
 .stage .product-info p{max-width:23em}
 .stage .product-info a{margin:0}
 .actions{margin-top:32px;display:flex;align-items:center;flex-wrap:wrap;gap:15px 24px}
@@ -38,7 +38,7 @@
 .launch p{margin:18px 0;color:#ddd}
 @media(min-width:781px) and (max-width:1190px){.reel{grid-template-columns:repeat(3,1fr);row-gap:0}.reel img{max-width:80px}}
 @media(max-width:1100px){
- .stage h2{font-size:5.6vw}
+ .stage .unio-title{font-size:5.6vw}
  .reel a{font-size:14px;gap:10px}
  .actions{gap:8px 16px}
  .actions a{font-size:14px;gap:10px}
@@ -46,8 +46,7 @@
 }
 @media(max-width:780px){
  .stage{display:block;padding-top:42px}
- .stage h2{font-size:clamp(43px,12vw,72px);margin:10px 0 18px}
- .stage .label{margin-bottom:16px}
+ .stage .unio-title{font-size:clamp(43px,12vw,72px);margin:10px 0 18px}
  .actions{margin-top:20px}
  .platform{margin-top:16px;font-size:13px}
  .rig{margin:40px auto 0;max-width:540px}

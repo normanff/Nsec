@@ -2,57 +2,50 @@
   {
     "id": "mundo-genesis",
     "title": "Gênesis",
-    "body": "Planeje uma expedição com variáveis e cálculos. Quando o orçamento muda, seu relatório precisa acompanhar. No próximo mundo, o programa começa a escolher o que fazer.",
-    "level": "Mundo 1 de 7 · Dificuldade 30%",
-    "subtitle": "O jardim do primeiro código",
-    "summary": "Use variáveis para calcular o custo de uma expedição. Mude o orçamento e veja como cada escolha afeta o total."
+    "body": "Monte um relatório de despesas. Altere o preço dos itens e confira se o saldo da expedição acompanha as mudanças.",
+    "level": "Dificuldade 30%",
+    "summary": "Calcule o custo de uma expedição com variáveis e operações básicas."
   },
   {
     "id": "mundo-nexus",
     "title": "Nexus",
-    "body": "Dê caminhos diferentes a uma aventura. Condições decidem o desfecho e laços repetem ações. Quando as escolhas se acumulam, você precisa organizar os dados.",
-    "level": "Mundo 2 de 7 · Dificuldade 50%",
-    "subtitle": "A cidade das escolhas",
-    "summary": "Programe uma aventura com vários finais. Use condições e laços para decidir o que acontece a cada escolha."
+    "body": "Use condições para abrir caminhos e um laço para repetir as rodadas até o fim da aventura.",
+    "level": "Dificuldade 50%",
+    "summary": "Crie uma aventura em que cada escolha muda o final."
   },
   {
     "id": "mundo-prisma",
     "title": "Prisma",
-    "body": "Monte um estoque com histórico. Listas e dicionários guardam os itens, e o JSON preserva as alterações. Agora vale perguntar como encontrar um registro quando o estoque cresce.",
-    "level": "Mundo 3 de 7 · Dificuldade 70%",
-    "subtitle": "O arquivo de cristal",
-    "summary": "Monte um controle de estoque. Registre entradas e saídas com listas e dicionários e salve o histórico em JSON."
+    "body": "Organize o estoque com listas e dicionários. Salve os dados em JSON e confira se os saldos continuam certos ao reabrir o programa.",
+    "level": "Dificuldade 70%",
+    "summary": "Registre entradas e saídas de estoque e salve o histórico em JSON."
   },
   {
     "id": "mundo-vortice",
     "title": "Vórtice",
-    "body": "Compare estratégias em um planejador de rotas. Teste buscas, ordenações e casos extremos para explicar por que um caminho exige menos trabalho que outro.",
-    "level": "Mundo 4 de 7 · Dificuldade 80%",
-    "subtitle": "O motor dos caminhos",
-    "summary": "Compare rotas com buscas e ordenações. Descubra como o algoritmo escolhido muda o custo de cada percurso."
+    "body": "Teste rotas com distâncias iguais e destinos sem acesso. Compare quantas etapas cada algoritmo leva para encontrar um caminho.",
+    "level": "Dificuldade 80%",
+    "summary": "Compare algoritmos de busca e ordenação em um planejador de rotas."
   },
   {
     "id": "mundo-orbita",
     "title": "Órbita",
-    "body": "Leve o algoritmo para uma central de automação. Consuma uma API e repita uma sincronização interrompida sem duplicar registros. O próximo desafio é manter essa aplicação funcionando enquanto ela muda.",
-    "level": "Mundo 5 de 7 · Dificuldade 88%",
-    "subtitle": "A estação de conexões",
-    "summary": "Conecte uma aplicação a uma API. Retome uma sincronização após uma falha sem duplicar registros."
+    "body": "Interrompa a sincronização e retome o envio a partir do último registro confirmado pela API.",
+    "level": "Dificuldade 88%",
+    "summary": "Sincronize dados com uma API sem duplicar registros."
   },
   {
     "id": "mundo-aurora",
     "title": "Aurora",
-    "body": "Separe as responsabilidades de uma aplicação de tarefas. Antes de alterar uma função, escreva um teste que registre o comportamento que precisa continuar funcionando.",
-    "level": "Mundo 6 de 7 · Dificuldade 94%",
-    "subtitle": "A cidadela de engenharia",
-    "summary": "Organize uma aplicação de tarefas em partes menores. Escreva testes para mudar uma delas sem quebrar as outras."
+    "body": "Antes de alterar uma função, escreva um teste que registre o comportamento esperado. Rode a suíte depois da mudança.",
+    "level": "Dificuldade 94%",
+    "summary": "Divida um aplicativo de tarefas em módulos e escreva testes para cada um."
   },
   {
     "id": "mundo-ascensao",
     "title": "Ascensão",
-    "body": "Reúna a bagagem dos seis mundos em um projeto de dados. Compare seu modelo com uma referência, explique os erros e apresente uma análise que outra pessoa consiga reproduzir.",
-    "level": "Mundo 7 de 7 · Dificuldade 100%",
-    "subtitle": "O observatório do possível",
-    "summary": "Construa um modelo com dados, analise os erros e apresente os resultados em um projeto reproduzível."
+    "body": "Compare o modelo com uma referência simples. Documente os dados e as etapas para que outra pessoa consiga repetir a análise.",
+    "level": "Dificuldade 100%",
+    "summary": "Treine um modelo, analise os erros e apresente os resultados."
   }
 ]

@@ -178,6 +178,9 @@ test('both views share seven neural targets and ship without world artwork',()=>
     assert.match(html,/class="neural-stage" hidden/);
     assert.match(html,/src="js\/neural.js"/);
     assert.match(html,/href="css\/neural.css"/);
+    assert.match(html,/class="neural-camera"[\s\S]*?class="fibers"[\s\S]*?class="signals"/);
+    assert.match(html,/data-pause aria-label="Pausar animação"/);
+    assert.match(html,/data-center aria-label="Centralizar a rede"/);
     const network=html.match(/class="synapses"[^]*?<\/div>/)[0];
     assert.equal(network.split('<button ').length-1,7);
     assert.doesNotMatch(html,/data-art=|mundo-[a-z-]+\.webp|world-atlas\.svg/);
@@ -192,4 +195,12 @@ test('the accessible world index retains the same order and project links as the
   const [preview,index]=product.split('class="neural-index"');
   for(const area of [preview,index])assert.deepEqual(links(area),worlds.map(w=>w.id));
   for(const world of worlds)assert.ok(preview.includes(world.summary));
+});
+
+test('visible copy has no long dashes',()=>{
+  for(const file of pages){
+    const html=fs.readFileSync('dist/'+file,'utf8');
+    const text=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<[^>]+>/gi,' ');
+    assert.doesNotMatch(text,/[\u2013-\u2015]|&(?:[mn]dash|#821[1-3]|#x201[3-5]);/i,file);
+  }
 });
