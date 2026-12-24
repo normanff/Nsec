@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 600" fill="none">
+  <defs>
+    <radialGradient id="ambient"><stop stop-color="#fe142a" stop-opacity=".65"/><stop offset=".58" stop-color="#ac0a1a" stop-opacity=".34"/><stop offset="1" stop-color="#ac0a1a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#5b434a"/><stop offset=".05" stop-color="#201a20"/><stop offset=".33" stop-color="#34252a"/><stop offset=".48" stop-color="#130f14"/><stop offset=".5" stop-color="#846363"/><stop offset=".53" stop-color="#241d23"/><stop offset=".77" stop-color="#161316"/><stop offset=".98" stop-color="#402930"/><stop offset="1" stop-color="#96636c"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".8" y2=".75">
+      <stop stop-color="#655053"/><stop offset=".23" stop-color="#302b31"/><stop offset=".48" stop-color="#19181e"/><stop offset=".78" stop-color="#0f0e12"/><stop offset="1" stop-color="#2e161c"/>
+    </linearGradient>
+    <linearGradient id="lip" x2="1" y2=".4">
+      <stop stop-color="#e4cccc"/><stop offset=".29" stop-color="#70474e"/><stop offset=".64" stop-color="#ffc3b3"/><stop offset="1" stop-color="#e24149"/>
+    </linearGradient>
+    <linearGradient id="beam"><stop stop-color="#96001c"/><stop offset=".26" stop-color="#fc1930"/><stop offset=".48" stop-color="#ff4a3a"/><stop offset=".51" stop-color="#fff1c6"/><stop offset=".53" stop-color="#ff7f6b"/><stop offset=".81" stop-color="#fb1428"/><stop offset="1" stop-color="#a8070f"/></linearGradient>
+    <linearGradient id="red" x2=".9" y2=".8"><stop stop-color="#ffd1b6"/><stop offset=".24" stop-color="#ff6b5c"/><stop offset=".52" stop-color="#ff1e2d"/><stop offset=".84" stop-color="#c0081d"/><stop offset="1" stop-color="#ff3947"/></linearGradient>
+    <pattern id="net" width="40" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 11 20 0 40 11 20 22Z" stroke="#ffcfcf" stroke-opacity=".18" stroke-width=".65"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".62" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="ground"><ellipse cx="380" cy="337" rx="389" ry="266" fill="url(#fade)"/></mask>
+    <filter id="glow" x="-30%" y="-90%" width="160%" height="280%"><feGaussianBlur stdDeviation="8"/></filter>
+    <path id="plane" d="M128 248 356 123Q380 110 404 123L632 248Q653 260 632 272L404 397Q380 410 356 397L128 272Q107 260 128 248Z"/>
+    <path id="rail" d="M118 260Q118 267 128 272L356 397Q380 410 404 397L632 272Q642 267 642 260"/>
+    <path id="rim" d="M118 260V283Q118 290 128 295L356 420Q380 433 404 420L632 295Q642 290 642 283V260"/>
+    <path id="pins" d="M144 293 344 403M416 403 616 293" stroke-dasharray="2 6" stroke-width="10"/>
+    <g id="wafer">
+      <use xlink:href="#rim" fill="url(#edge)" stroke="#9c777a" stroke-width=".7"/>
+      <use xlink:href="#plane" fill="url(#face)" stroke="url(#lip)" stroke-width="1.5"/>
+      <use xlink:href="#pins" stroke="#060609"/>
+      <use xlink:href="#pins" stroke="#ffa09c" stroke-width="1" opacity=".35" transform="translate(2 -1)"/>
+    </g>
+    <path id="brand" d="M0 41 11 1h9l18 40H28L14 12 6 41zm22-40h9l7 15 4-15h10L41 41z"/>
+    <g id="network">
+      <path d="M280 376 114 468H66L0 504M284 388 126 475H83L0 521M300 391 141 479V511L47 563M308 398 154 483V520L68 568M323 405 220 462V498L110 559M270 354 115 439H36L0 459M244 354 108 429H8M232 348 121 409H74L0 368M210 347 116 399H78L0 356M210 323 116 375H90L0 325M207 303 112 355 0 293"/>
+    </g>
+    <g id="board">
+      <use xlink:href="#network"/><use xlink:href="#network" transform="translate(760 0) scale(-1 1)"/>
+      <use xlink:href="#network" transform="translate(0 680) scale(1 -1)"/><use xlink:href="#network" transform="translate(760 680) scale(-1 -1)"/>
+    </g>
+  </defs>
+  <style>
+    @keyframes pulse{to{stroke-dashoffset:0}}
+    @keyframes rise{50%{transform:translateY(-14px)}}
+    @media(prefers-reduced-motion:no-preference){
+      .flow{animation:pulse 3.8s linear infinite}
+      .top{animation:rise 5.2s ease-in-out infinite}
+    }
+  </style>
+  <ellipse cx="380" cy="335" rx="372" ry="260" fill="url(#ambient)"/>
+  <g mask="url(#ground)">
+    <path fill="url(#net)" opacity=".56" d="M0 0h760v600H0z"/>
+    <use xlink:href="#board" stroke="#82333f" stroke-width="1.3"/>
+    <use xlink:href="#board" class="flow" stroke="#ff6865" stroke-width="2" stroke-dasharray="3 11 52 354" stroke-dashoffset="-420"/>
+  </g>
+  <use xlink:href="#wafer" y="85"/>
+  <use xlink:href="#plane" fill="url(#ambient)" transform="translate(38 99) scale(.9)"/>
+  <use xlink:href="#rail" y="78" stroke="#ff091a" stroke-width="16" filter="url(#glow)"/>
+  <use xlink:href="#rail" y="78" stroke="url(#beam)" stroke-width="4"/>
+  <use xlink:href="#wafer" y="48"/>
+  <g class="top">
+    <use xlink:href="#rail" y="31" stroke="#ff0616" stroke-width="21" filter="url(#glow)"/>
+    <use xlink:href="#rail" y="31" stroke="url(#beam)" stroke-width="6"/>
+    <use xlink:href="#wafer"/>
+    <use xlink:href="#plane" transform="translate(25.65 17.55) scale(.9325)" stroke="#b08f93" stroke-width=".9" opacity=".62"/>
+    <use xlink:href="#plane" transform="translate(30.4 20.8) scale(.92)" stroke="#09080a" stroke-width="3" fill="url(#net)" fill-opacity=".25"/>
+    <path d="M358 146 380 134 402 146M358 374 380 386 402 374M171 248 149 260 171 272M589 248 611 260 589 272" stroke="#ff746c" stroke-width="2.4"/>
+    <ellipse cx="380" cy="265" rx="212" ry="105" fill="url(#ambient)" opacity=".57"/>
+    <g transform="matrix(4.7 -2.58 4.7 2.58 159 271)">
+      <use xlink:href="#brand" fill="#840316" stroke="#58010b" stroke-width="1.25"/>
+      <use xlink:href="#brand" x=".68" y="-.68" fill="#920216" stroke="#9e071a" stroke-width=".9"/>
+      <use xlink:href="#brand" x="1.3" y="-1.3" fill="#a10919" stroke="#b7091b" stroke-width=".7"/>
+      <use xlink:href="#brand" x="1.8" y="-1.8" fill="url(#red)" stroke="#ffb3a4" stroke-width=".26"/>
+    </g>
+  </g>
+</svg>

@@ -26,9 +26,7 @@ nav a:hover,nav a[aria-current]{color:#fff}
 .talk,.primary,.line-link,.scroll,.contact a{display:inline-flex;align-items:center}
 .talk,.primary{gap:23px;border-radius:var(--control-radius);font-size:15px;letter-spacing:-.02em;font-weight:560;transition:background .25s,transform .25s,border .25s}
 .talk{border:1px solid #ffffff52;padding:10px 18px;gap:17px}
-.talk svg{width:16px}
 .talk:hover{border-color:#fff;background:#1a1a1c}
-.talk:hover svg,.line-link:hover svg,.contact a:hover svg,.primary:hover svg{transform:translate(3px,-3px)}
 #menu{display:none}
 .cover{position:relative;isolation:isolate;border-bottom:1px solid var(--line);overflow:hidden}
 .cover-inner{min-height:clamp(620px,calc(92svh - 90px),960px);display:flex;flex-direction:column;justify-content:center;position:relative;padding:80px 0 115px;pointer-events:none}
@@ -49,34 +47,33 @@ h1 span,h2 span{color:var(--red)}
 .primary:active{transform:scale(.98)}
 .cover-bottom{position:absolute;inset:auto 0 34px}
 .scroll{font-size:13px;letter-spacing:.035em;color:#c5c1c2;gap:11px}
-.scroll svg{width:17px;height:20px;color:var(--red)}
-.scroll:hover svg{transform:translateY(4px)}
-.top{width:44px;height:44px;border-radius:var(--control-radius);border:1px solid #ffffff47;display:grid;place-items:center;transition:background .3s,color .3s}
+.link-mark{width:1.16em;height:auto;flex:none;pointer-events:none}
+.primary:has(.link-mark){gap:16px}
+.primary .link-mark{filter:brightness(0) invert(1)}
+.contact .link-mark{width:.9em}
+@media(prefers-reduced-motion:no-preference){
+  .link-mark{transition:transform .36s cubic-bezier(.15,.72,.22,1)}
+  a:is(:hover,:focus-visible) .link-mark{transform:rotate(-8deg) scale(1.12)}
+}
+.top{padding:0 13px;font-size:14px;height:44px;border-radius:var(--control-radius);border:1px solid #ffffff47;display:grid;place-items:center;transition:background .3s,color .3s}
 .top:hover{background:var(--text);color:#121215}
-.top svg{transform:rotate(-45deg)}
 .block,.profile,.catalog,.contact{padding-block:clamp(64px,6.6vw,120px)}
 .block+.block{border-top:1px solid var(--line)}
 h2{font-size:clamp(44px,4.7vw,80px)}
 .row{align-items:baseline}
-.line-link{gap:12px;font-size:16px;letter-spacing:-.02em;font-weight:530;padding-block:8px}
-.line-link svg{width:17px;color:var(--red)}
-.desk{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.desk{width:100%;display:block;object-fit:cover}
+.line-link{text-decoration:underline;text-decoration-color:#ff747780;text-underline-offset:5px;font-size:16px;letter-spacing:-.02em;font-weight:530;padding-block:8px}
 .product-info a{margin-top:20px}
 .product-info a:after{content:'';position:absolute;inset:0}
 .behind,.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.behind p:first-child,.mission{font-size:clamp(25px,2.55vw,46px);line-height:1.24;letter-spacing:-.04em;color:var(--text)}
+.behind p:first-child{font-size:clamp(25px,2.55vw,46px);line-height:1.24;letter-spacing:-.04em;color:var(--text)}
 .behind p{margin-bottom:22px}
 footer{background:#121214;border-top:1px solid var(--line)}
 .contact{align-items:center}
 .contact a{overflow-wrap:anywhere;max-width:100%;gap:12px;font-size:clamp(17px,2.2vw,34px);letter-spacing:-.035em}
-.contact svg{color:var(--red)}
 #copy,#feedback{font-size:14px;color:var(--gray)}
 #copy{display:block;text-decoration:underline;text-underline-offset:4px;padding-block:12px}
 #copy[hidden]{display:none}
 .base{border-top:1px solid var(--line);padding-block:32px}
-.mission{max-width:26em;margin-block:32px 52px;color:#d6d4d6}
-.desk{aspect-ratio:2.65;object-position:50% 64%}
 @keyframes arrive{from{opacity:0;transform:translateY(18px)}}
 @media(prefers-reduced-motion:no-preference){
   .intro>*{animation:arrive .76s cubic-bezier(.17,.68,.26,1) backwards}
@@ -110,7 +107,6 @@ footer{background:#121214;border-top:1px solid var(--line)}
   .scroll{min-height:44px;padding-inline:12px;font-size:12px;letter-spacing:0;gap:6px}
   .behind,.contact{grid-template-columns:1fr;gap:26px}
   .row{align-items:center;flex-wrap:wrap;gap:10px}
-  .desk{aspect-ratio:1.6}
   .base{flex-wrap:wrap}
   .base nav{width:100%;order:3;gap:8px 22px;flex-wrap:wrap;font-size:14px}
 }
@@ -122,7 +118,6 @@ footer{background:#121214;border-top:1px solid var(--line)}
 @media(max-width:370px){
   .head .logo{font-size:17px}
   .head .talk{font-size:12px;padding:8px}
-  .head .talk svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}

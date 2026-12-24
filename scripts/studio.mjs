@@ -6,9 +6,8 @@ const email='suporte.nsectech@gmail.com';
 const pages=[
   ['index.html','Início','NSEC Tech · Estúdio de software','Conheça o UNIO Code para aprender Python e o NSEC Nexus para diagnosticar celulares Android e organizar a oficina.'],
   ['produtos.html','Produtos','Produtos da NSEC Tech','Conheça o UNIO Code para estudar Python e o NSEC Nexus OMNISYSTEM para diagnóstico de Android e gestão da oficina.'],
-  ['sobre.html','Sobre','Sobre a NSEC Tech · O estúdio','Saiba como a NSEC Tech constrói ferramentas para escrever, testar e entender código enquanto você aprende.']
+  ['sobre.html','Sobre','Sobre a NSEC Tech · O estúdio','Conheça o estúdio por trás do UNIO Code e do NSEC Nexus. Experimente um desafio de Python sobre a triagem de celulares Android.']
 ];
-const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>';
 const brand='<a class="logo" href="/" aria-label="NSEC Tech, início"><img src="assets/nsec.svg" alt="" width="44" height="36">NSEC<span>Tech</span></a>';
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 
@@ -35,9 +34,9 @@ export async function studio(){
       }).join('')+'</nav>';
     const highlights=(home?catalog.slice(0,2):catalog.filter(item=>item.url!==file)).map(item=>{
       const safe=Object.fromEntries(Object.entries(item).map(([key,value])=>[key,escape(value)]));
-      return portal(safe,home?'':arrow,home?'h3':'h2');
+      return portal(safe,home?'h3':'h2');
     });
-    const body=(await readFile(file,'utf8')).replaceAll('<!-- arrow -->',arrow)
+    const body=(await readFile(file,'utf8'))
       .replace('<!-- product-switch -->',switcher)
       .replace('<!-- showcase -->',highlights.join('\n'));
     const nav=pages.map(([source,label])=>`<a href="${source==='index.html'?'/':source}"${label===tab?' aria-current="page"':''}>${label}</a>`).join('');
@@ -71,6 +70,7 @@ export async function studio(){
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script>
 ${home||file==='produtos.html'?'<script src="js/rotas.js"></script>':''}
 <script defer src="js/studio.js"></script>
+${file==='sobre.html'?'<link rel="stylesheet" href="css/studio-lab.css"><script defer src="js/studio-lab.js"></script>':''}
 <link rel="stylesheet" href="css/edition.css">
 ${tour?'<link rel="stylesheet" href="css/showroom.css"><script defer src="js/showroom.js"></script>':''}
 ${isNexus?'<script defer src="js/nexus.js"></script>':''}
@@ -84,13 +84,13 @@ ${home||tour?'<link rel="stylesheet" href="css/portal.css"><script defer src="js
 ${brand}
 <button id="menu" type="button" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
 <nav aria-label="Principal" id="nav">${nav}</nav>
-<a href="#contato" class="talk">Fale conosco ${arrow}</a>
+<a href="#contato" class="talk">Fale conosco</a>
 </div></header>
 <main id="conteudo">${body}</main>
 <footer id="contato"><div class="wrap">
 <div class="contact"><h2>Fale conosco<span>.</span></h2>
-<div><a href="mailto:${email}">${email} ${arrow}</a><button type="button" id="copy" hidden>Copiar e-mail</button><span id="feedback" role="status"></span></div></div>
-<div class="base">${brand}<nav aria-label="Rodapé"><a href="produtos.html">Produtos</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></nav><a class="top" href="#inicio" aria-label="Voltar ao início">${arrow}</a></div>
+<div><a href="mailto:${email}">${email}<img class="link-mark" src="assets/nsec.svg" alt="" width="20" height="16" aria-hidden="true"></a><button type="button" id="copy" hidden>Copiar e-mail</button><span id="feedback" role="status"></span></div></div>
+<div class="base">${brand}<nav aria-label="Rodapé"><a href="produtos.html">Produtos</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></nav><a class="top" href="#inicio" aria-label="Voltar ao início">Topo</a></div>
 </div></footer>
 </body></html>`);
   }

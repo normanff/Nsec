@@ -30,9 +30,6 @@ dialog.fan::backdrop{background:#07070af2;backdrop-filter:blur(12px)}
 .fan [hidden]{display:none}
 .fan [data-close]:after{content:'×';font:400 23px/1 Arial}
 .fan-foot{justify-content:center;gap:12px}
-.fan-foot [data-prev]:before{content:'←'}
-.fan-foot [data-next]:after{content:'→'}
-.fan-foot a:after{content:'↗'}
 .fan-foot a{background:#e2212c;border-color:#ff4b50}
 .fan :is(button,a):focus-visible{outline:3px solid #ff9499;outline-offset:4px}
 .fan-stage{
@@ -80,7 +77,6 @@ dialog.fan::backdrop{background:#07070af2;backdrop-filter:blur(12px)}
   dialog.fan[open]:not(.expanded){height:min(100dvh,calc(66vw + 175px))}
 }
 @media(max-width:400px){
-  .fan-foot [data-prev]:before,.fan-foot [data-next]:after,.fan-foot a:after{display:none}
   .fan-foot a,.fan-foot button{padding:8px}
 }
 @media(hover:hover){

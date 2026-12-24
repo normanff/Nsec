@@ -8,11 +8,6 @@
 }
 @keyframes recede {to{transform:scale(.91) rotate(-2deg);filter:brightness(.45)}}
 @keyframes sweep {0%{translate:-150% 0}100%{translate:150% 0}}
-@keyframes arrow-run {
-  34%{translate:115% -115%;opacity:0}
-  35%{translate:-115% 115%;opacity:0}
-  100%{translate:0 0;opacity:1}
-}
 @keyframes punch {
   0%{transform:perspective(980px) rotateX(70deg) translateY(55px);opacity:.1}
   72%{transform:perspective(980px) rotateX(-5deg) translateY(-5px)}
@@ -20,7 +15,6 @@
 }
 @keyframes scan {0%{background-position:115% 0}100%{background-position:-15% 0}}
 @keyframes stage-light {from{transform:scale(1.25) rotate(-9deg);opacity:.1}to{transform:scale(1.2) rotate(0deg);opacity:.76}}
-@keyframes arrow-dive {50%{translate:0 7px}}
 @keyframes intro-logo {from{rotate:-35deg;scale:.55;opacity:0}65%{scale:1.2;rotate:6deg}}
 @keyframes pop {from{scale:.91;opacity:.5}55%{scale:1.03}}
 @keyframes gallery-depth {
@@ -38,7 +32,6 @@
   .logo img,.wordmark img,.product-info :is(h2,.unio-title) img{animation:intro-logo .82s cubic-bezier(.26,.78,.4,1)}
   .logo:hover img,.wordmark:hover img{rotate:-12deg;scale:1.13}
   .logo img,.wordmark img{transition:rotate .32s,scale .3s}
-  .scroll svg{animation:arrow-dive 1s ease-in-out 4}
   .showroom:before{animation:stage-light 1.8s cubic-bezier(.18,.67,.23,1)}
   .reel a,.head nav a,.doc-nav a{animation:rail .44s ease-out backwards;animation-delay:calc(var(--slot,0) * 70ms)}
   :is(.reel,nav)>a:nth-of-type(2){--slot:1}
@@ -61,8 +54,6 @@
   }
   .screen-card a{position:relative}
   :is(.primary,.talk,.button,.laptop,.screen-card a):is(:hover,:focus-visible)::after{animation:sweep .85s ease-out}
-  .primary svg,.talk svg,.line-link svg{pointer-events:none}
-  :is(.primary,.talk,.line-link):is(:hover,:focus-visible) svg{animation:arrow-run .46s ease}
   @media (hover:hover) and (forced-colors:none){
    .line-link:hover,.contact a:hover{background:linear-gradient(100deg,currentColor 30%,#ff6266 50%,currentColor 70%) 115% 0/400% 100%;background-clip:text;-webkit-text-fill-color:transparent;animation:scan 1.05s}
   }

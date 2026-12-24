@@ -151,8 +151,8 @@ h2{font-size:clamp(2rem,3.7vw,3.9rem);font-weight:650;letter-spacing:-.065em}h2 
 .faq details {border-top:1px solid var(--line)}
 .faq summary {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem .25rem;font-weight:650;list-style:none}
 .faq summary::-webkit-details-marker {display:none}
-.faq summary::after {content:"";flex:none;width:.55rem;height:.55rem;margin-right:.4rem;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.faq details[open] summary::after {transform:rotate(225deg);border-color:var(--focus)}
+.faq summary::after {content:"Abrir";font-size:.875rem;color:var(--mute)}
+.faq details[open] summary::after {content:"Fechar"}
 .faq details p {padding:0 .25rem 1.2rem}
 @media(max-width:700px){.demo-section,.pillars{grid-template-columns:minmax(0,1fr)}}
 

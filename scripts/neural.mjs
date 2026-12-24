@@ -10,7 +10,7 @@ function scene(entries) {
       </div>
     </div>
     <div class="neural-tools">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 15c-3-1-5-2-5-4 0-5 20-5 20 0 0 4-9 5-12 5m3-3-3 3 3 3M12 3v3m0 12v3"/></svg>Arraste para girar</span>
+      <span>Arraste para girar</span>
       <button type="button" data-pause aria-label="Pausar animação" title="Pausar animação">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/><path d="M7 4l12 8-12 8Z"/></svg>
       </button>
@@ -27,7 +27,7 @@ export function journey(entries) {
         <div class="world-level">${level}</div>
         <h3>${title}</h3>
         <p>${summary}</p>
-        <a class="line-link" href="mundos.html#${id}">Ver projeto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        <a class="line-link" href="mundos.html#${id}">Ver projeto</a>
       </div>`).join('')}
     </div>
     <div class="neural-index" role="group" aria-label="Mundos do UNIO Code">

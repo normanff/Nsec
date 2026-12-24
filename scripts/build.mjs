@@ -38,11 +38,11 @@ const chapters = guide(entries);
 const atlas = await readFile(path.join(root, 'mundos.html'), 'utf8');
 await writeFile(path.join(output, 'mundos.html'), atlas.replace('<!-- world-chapters -->', chapters));
 
-for (const asset of ['nsec.svg','editorial.woff2','Instrument-Serif-LICENSE.txt','ondas.webp','nsec-social.jpg','favicon.svg', 'ambient-particles.svg', 'ambient-particles-still.svg', 'preview-unio.jpg', 'bancada-unio.webp', 'academy.webp', 'map.webp', 'battle.webp', 'worlds.webp', 'workshop.webp', 'achievements.webp', 'InterVariable.woff2', 'Inter-LICENSE.txt']) await copyFile(path.join(root, 'assets', asset), path.join(output, 'assets', asset));
+for (const asset of ['nsec.svg','nsec-chip.svg','editorial.woff2','Instrument-Serif-LICENSE.txt','ondas.webp','nsec-social.jpg','favicon.svg', 'ambient-particles.svg', 'ambient-particles-still.svg', 'preview-unio.jpg', 'bancada-unio.webp', 'academy.webp', 'map.webp', 'battle.webp', 'worlds.webp', 'workshop.webp', 'achievements.webp', 'InterVariable.woff2', 'Inter-LICENSE.txt']) await copyFile(path.join(root, 'assets', asset), path.join(output, 'assets', asset));
 
-await build({ entryPoints: ['css/site.css','css/studio.css','css/portal.css','css/showroom.css','css/edition.css','css/motion.css','css/fan.css','css/neural.css'], outdir: path.join(output, 'css'), minify: true });
+await build({ entryPoints: ['css/site.css','css/studio.css','css/portal.css','css/studio-lab.css','css/showroom.css','css/edition.css','css/motion.css','css/fan.css','css/neural.css'], outdir: path.join(output, 'css'), minify: true });
 
-await build({ entryPoints: ['app', 'reveal', 'studio', 'portal', 'rotas', 'showroom', 'motion', 'fan', 'neural', 'nexus'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
+await build({ entryPoints: ['app', 'reveal', 'studio', 'studio-lab', 'portal', 'rotas', 'showroom', 'motion', 'fan', 'neural', 'nexus'].map(name => path.join(root, 'js', name + '.js')), outdir: path.join(output, 'js'), minify: true, target: 'es2020' });
 
 // The browser needs the cross-document opt-in before the first external stylesheet arrives.
 const transition='<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>';

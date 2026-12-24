@@ -20,7 +20,7 @@ function circuit(){
     <g transform="translate(0 500) scale(1 -1)">${traces}</g>`;
 }
 
-export function portal({icon,image,name,stage,description,url,platform,alt,design}, arrow, heading){
+export function portal({icon,image,name,stage,description,url,platform,alt,design}, heading){
   const crops=panels[design]||[];
   const title=name.replace(' OMNISYSTEM','');
   const bounds=crops.map(([x,y,w,h])=>`style="--x:${x};--y:${y};--w:${w};--h:${h}"`);
@@ -39,7 +39,6 @@ export function portal({icon,image,name,stage,description,url,platform,alt,desig
       <${heading}><img src="${icon}" alt="" width="40" height="40">${title}</${heading}>
       <p>${description}</p>
       <div class="portal-meta">${stage} <span>·</span> ${platform}</div>
-      ${arrow}
     </div>
   </a>`;
 }

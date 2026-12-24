@@ -55,16 +55,6 @@
     }, {threshold:.09});
     document.querySelectorAll('.behind,.contact').forEach(el=>reveal.observe(el));
   }
-  const nameField=document.querySelector('#nome');
-  if(nameField){
-    const answer=document.querySelector('#answer');
-    const example=document.querySelector('#live-example');
-    example.hidden=false;
-    nameField.addEventListener('input',()=>{
-      answer.textContent='Olá, '+nameField.value+'!';
-      animate(answer,[{color:'#fff',transform:'translateY(3px)'},{color:'#ff8080',transform:'none'}],{duration:270});
-    });
-  }
   const art = document.querySelector('.drawing');
   if (!art) return;
   const canvas = art.querySelector('canvas');

@@ -63,8 +63,7 @@
 [data-design=nexus] .slice:nth-child(4){--offset:6%,16%,10cqw}
 .glints{background:radial-gradient(ellipse 38% 56% at var(--hot-x,50%) var(--hot-y,40%),#ffd2b524,transparent);opacity:0}
 .glints i{position:absolute;left:50%;top:50%;height:2px;width:2px;background:#fff2d8;box-shadow:0 0 6px 1px #ff5145}
-.portals .portal-info{grid-template-columns:1fr}
-.portal-info{display:grid;grid-template-columns:1fr auto;gap:14px 12px;padding-top:clamp(20px,2vw,36px)}
+.portal-info{display:grid;grid-template-columns:1fr;gap:14px;padding-top:clamp(20px,2vw,36px)}
 .portal-info :is(h2,h3){
   margin:0;display:flex;align-items:center;gap:.32em;font-weight:570;line-height:1.1;
   font-size:clamp(28px,2.9vw,52px);letter-spacing:-.055em;
@@ -73,7 +72,6 @@
 .portal-info p{grid-column:1/-1;max-width:46ch;text-wrap:pretty;color:#c6c4c8;font-size:clamp(16px,1.25vw,21px);line-height:1.52;letter-spacing:-.016em}
 .portal-meta{grid-column:1/-1;display:flex;align-items:center;gap:9px;color:#b9b5bc;font-size:14px}
 .portal-meta:before{content:"";width:6px;height:6px;background:var(--red);border-radius:50%}
-.portal-info svg{grid-area:1/2;align-self:center;width:clamp(22px,2vw,36px);height:auto;aspect-ratio:1;color:#ff6563}
 @media(max-width:780px){
   .portals,.catalog .portal{grid-template-columns:1fr;gap:0}
   .portals{row-gap:44px}
@@ -107,7 +105,6 @@
   .portal:is(.open-layers,:focus-visible) .glints{opacity:1}
   .portal:is(.open-layers,:focus-visible) .paths{transform:scale(1.09)}
   .portal:is(.open-layers,:focus-visible) .beam{animation:signal 2.4s linear infinite}
-  .portal:is(.open-layers,:focus-visible) .portal-info svg{transform:translate(3px,-3px)}
   .portal.departing .portal-art{view-transition-name:product-portal}
   :root::view-transition-group(product-portal){animation:center-portal .54s cubic-bezier(.42,0,.18,1) both;z-index:2}
   :root::view-transition-old(product-portal){

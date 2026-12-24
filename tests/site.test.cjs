@@ -235,3 +235,31 @@ test('only the Nexus demo loads the interactive phone and offers controls withou
   }
   assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/nexus.js','utf8')));
 });
+
+test('the studio lab starts with guided choices and keeps a readable example offline',()=>{
+  const html=fs.readFileSync('dist/sobre.html','utf8');
+  assert.match(html,/<section [^>]*id="live-example"/);
+  assert.match(html,/id="nome"[^>]*value="Nova" readonly/);
+  assert.match(html,/id="sandbox" hidden/);
+  assert.match(html,/id="advance" hidden/);
+  assert.deepEqual([...html.matchAll(/data-choice="(\w+)"/g)].map(m=>m[1]),['battery','storage']);
+  assert.match(html,/<noscript>[\s\S]*?<summary>Conferir resposta<\/summary>/);
+  assert.ok(html.includes('href="produtos.html#mundos"'));
+  assert.ok(html.includes('href="nsec-nexus.html#triagem"'));
+  assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/studio-lab.js','utf8')));
+  for(const page of pages){
+    const source=fs.readFileSync('dist/'+page,'utf8');
+    assert.equal(source.includes('src="js/studio-lab.js"'),page==='sobre.html');
+    assert.equal(source.includes('href="css/studio-lab.css"'),page==='sobre.html');
+  }
+});
+
+test('navigation uses words instead of arrow icons',()=>{
+  for(const page of pages){
+    const html=fs.readFileSync('dist/'+page,'utf8');
+    assert.doesNotMatch(html,/[\u2190-\u21ff\u2922]|M4 20 20 4M5 4h15v15|<!-- arrow -->/);
+  }
+  assert.match(fs.readFileSync('dist/sobre.html','utf8'),/<h2 id="lab-title">Codando<\/h2>/);
+  assert.match(product,/aria-label="Captura anterior"[^>]*>Anterior<\/button>/);
+  assert.match(product,/aria-label="Próxima captura"[^>]*>Próxima<\/button>/);
+});
