@@ -75,7 +75,7 @@
   @supports (animation-timeline:view()){
     .screen-card a{animation:gallery-depth linear both;animation-timeline:view(inline);animation-range:entry 0% exit 100%}
     .cover .drawing{animation:move-scene linear both;animation-timeline:view();animation-range:exit 0% exit 95%}
-    #destaque .photo,.launch img{animation:curtain linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    .launch img{animation:curtain linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
   }
 }
 @media(prefers-reduced-motion:reduce){
@@ -110,7 +110,7 @@
       .cover .drawing{animation-name:gentle-pan}
       .stage .rig{animation-name:gentle-fold}
       .screen-card a{animation-name:card-glide}
-      #destaque .photo,.launch img{animation-name:panel-in}
+      .launch img{animation-name:panel-in}
     }
   }
   @media (prefers-reduced-transparency:no-preference){

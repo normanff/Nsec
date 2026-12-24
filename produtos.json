@@ -1,21 +1,23 @@
 [
   {
     "name": "UNIO Code",
+    "design": "unio",
     "category": "Educação",
     "platform": "Windows x64",
     "stage": "Beta",
     "description": "Estude Python com aulas, desafios de código e oficinas de projetos.",
     "url": "produtos.html",
-    "image": "assets/bancada-unio.webp",
-    "alt": "Notebook com um exemplo de Python aberto na bancada do UNIO Code",
+    "image": "assets/worlds.webp",
+    "alt": "Os sete mundos de Python no UNIO Code",
     "icon": "assets/favicon.svg"
   },
   {
     "name": "NSEC Nexus OMNISYSTEM",
+    "design": "nexus",
     "category": "Assistência técnica Android",
     "platform": "Windows x64",
     "stage": "Em desenvolvimento",
-    "description": "Organize a oficina e teste a triagem de bateria no simulador.",
+    "description": "Teste celulares Android e acompanhe as ordens de serviço da oficina.",
     "url": "nsec-nexus.html",
     "image": "assets/nexus-painel.png",
     "alt": "Visão geral da bancada do NSEC Nexus",

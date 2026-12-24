@@ -8,7 +8,7 @@ Node.js 20+. Execute npm ci, npm run build, npm test e npm run preview. Prévia 
 
 ## Editar o catálogo
 
-A página inicial, Produtos e Sobre são montadas por `scripts/studio.mjs` usando os trechos HTML da raiz. Para adicionar um produto, duplique a entrada em `produtos.json`, preencha os dados, adicione a página HTML completa na raiz e a capa e o ícone em `assets/`. Use nomes de arquivos sem espaços. O primeiro produto aparece em destaque na home. Inclua cada nova página em `sitemap.xml` e confira a prévia antes de publicar.
+A página inicial, Produtos e Sobre são montadas por `scripts/studio.mjs` usando os trechos HTML da raiz. Para adicionar um produto, duplique a entrada em `produtos.json`, preencha os dados, adicione a página HTML completa na raiz e a capa e o ícone em `assets/`. Use nomes de arquivos sem espaços. Os dois primeiros produtos aparecem em destaque na página inicial. O campo `design` seleciona os recortes de tela definidos em `scripts/portal.mjs`. Se a interface da captura mudar, revise os retângulos em porcentagens (esquerda, topo, largura, altura). Inclua cada nova página em `sitemap.xml` e confira a prévia antes de publicar.
 
 O UNIO Code e a galeria ficam em `produtos.html#telas`. A rota antiga redireciona para Produtos na Vercel e na prévia local. O arquivo `js/rotas.js` trata os atalhos antigos. As ilustrações da home são geradas em Canvas no navegador, com imagem estática se JavaScript estiver indisponível.
 

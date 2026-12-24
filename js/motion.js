@@ -121,7 +121,7 @@
     },{rootMargin:'0px 0px -4% 0px'});
     headings.forEach(el=>{
       // Only reveal a heading when its parent has no entrance of its own.
-      if(el.closest('.feature,.behind,.contact'))return;
+      if(el.closest('.portal,.behind,.contact'))return;
       observer.observe(el);
     });
   }

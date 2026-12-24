@@ -70,8 +70,6 @@
 .product-switch a:hover img{transform:translateY(-2px) rotate(-6deg)}
 .product-switch+.showroom .stage{padding-top:clamp(48px,5vw,92px)}
 .catalog.block{padding-top:0}
-.catalog .feature{margin-top:0;padding-top:0;border:0}
-.catalog .photo img{aspect-ratio:auto}
 .nexus{background:radial-gradient(ellipse 47% 64% at 79% 44%,#86171c55,transparent)}
 .nexus:before{
   background:linear-gradient(#ff856912 1px,transparent 1px),linear-gradient(90deg,#ff856912 1px,transparent 1px);

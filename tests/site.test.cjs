@@ -115,6 +115,20 @@ test('the studio links to a dedicated catalog with a page per product', () => {
   }
 });
 
+test('both highlights link to their products with a base screen and three layers', () => {
+  const home=fs.readFileSync('dist/index.html','utf8');
+  const links=[...home.matchAll(/<a class="portal" data-design="(\w+)" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(links.map(([,id,page])=>[id,page]),[['unio','produtos.html'],['nexus','nsec-nexus.html']]);
+  for(const [,,page,markup] of links){
+    const screen=fs.readFileSync('dist/'+page,'utf8').match(/id="screen" src="([^"]+)"/)[1];
+    assert.equal(markup.split('src="'+screen+'"').length-1,4);
+    assert.equal(markup.split('class="slice"').length-1,3);
+    assert.equal(markup.split('class="well"').length-1,3);
+    assert.match(markup,/<h3>/);
+  }
+  assert.doesNotThrow(()=>new vm.Script(fs.readFileSync('dist/js/portal.js','utf8')));
+});
+
 test('interactive product tour uses six real screens and seven interactive projects', () => {
   const html = fs.readFileSync('dist/produtos.html','utf8');
   for(const screen of ['worlds','academy','battle','workshop','map','achievements']) {

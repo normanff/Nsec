@@ -53,7 +53,7 @@
           {duration:phone?480:650,easing:'cubic-bezier(.17,.7,.24,1)'});
       }
     }, {threshold:.09});
-    document.querySelectorAll('.feature,.behind,.contact').forEach(el=>reveal.observe(el));
+    document.querySelectorAll('.behind,.contact').forEach(el=>reveal.observe(el));
   }
   const nameField=document.querySelector('#nome');
   if(nameField){

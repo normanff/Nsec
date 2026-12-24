@@ -1,9 +1,10 @@
+import {portal} from './portal.mjs';
 import {readFile,writeFile,access,copyFile} from 'node:fs/promises';
 
 const site='https://www.nsectech.com.br/';
 const email='suporte.nsectech@gmail.com';
 const pages=[
-  ['index.html','Início','NSEC Tech · Estúdio de software','A NSEC Tech desenvolve ferramentas para aprender programação na prática. Conheça o estúdio e os produtos.'],
+  ['index.html','Início','NSEC Tech · Estúdio de software','Conheça o UNIO Code para aprender Python e o NSEC Nexus para diagnosticar celulares Android e organizar a oficina.'],
   ['produtos.html','Produtos','Produtos da NSEC Tech','Conheça o UNIO Code para estudar Python e o NSEC Nexus OMNISYSTEM para diagnóstico de Android e gestão da oficina.'],
   ['sobre.html','Sobre','Sobre a NSEC Tech · O estúdio','Saiba como a NSEC Tech constrói ferramentas para escrever, testar e entender código enquanto você aprende.']
 ];
@@ -21,17 +22,6 @@ export async function studio(){
       else if (!['nsec-nexus.html','index.html','produtos.html','sobre.html','mundos.html'].includes(file)) await copyFile(file,'dist/'+file);
     }
   }
-  function product(item){
-    const {icon,image,name,stage,description,url,platform,category,alt}=Object.fromEntries(Object.entries(item).map(([k,v])=>[k,escape(v)]));
-    return `<article class="feature">
-      <div class="photo"><img src="${image}" alt="${alt}" loading="lazy"></div>
-      <div class="product-info">
-        <div class="spec"><span>${stage}</span> <i>/</i> ${category} <i>/</i> ${platform}</div>
-        <h2><img src="${icon}" alt="" width="48" height="48">${name}</h2>
-        <p>${description}</p>
-        <a class="line-link" href="${url}">Conhecer ${name} ${arrow}</a>
-      </div></article>`;
-  }
   const nexusPage=['nsec-nexus.html','Produtos','NSEC Nexus OMNISYSTEM · NSEC Tech','Explore a bancada para assistência técnica Android no Windows. Veja as telas do NSEC Nexus e simule uma triagem de bateria.'];
   for(const [file,tab,title,desc] of [...pages,nexusPage]){
     const home=file==='index.html';
@@ -43,9 +33,13 @@ export async function studio(){
         const href=item.url;
         return '<a href="'+href+'"'+(href===file?' aria-current="page"':'')+'><img src="'+item.icon+'" width="22" height="22" alt="">'+escape(item.name.replace(' OMNISYSTEM',''))+'</a>';
       }).join('')+'</nav>';
+    const highlights=(home?catalog.slice(0,2):catalog.filter(item=>item.url!==file)).map(item=>{
+      const safe=Object.fromEntries(Object.entries(item).map(([key,value])=>[key,escape(value)]));
+      return portal(safe,arrow,home?'h3':'h2');
+    });
     const body=(await readFile(file,'utf8')).replaceAll('<!-- arrow -->',arrow)
       .replace('<!-- product-switch -->',switcher)
-      .replace('<!-- showcase -->',(home?catalog.slice(0,1):catalog.filter(item=>item.url!==file)).map(product).join('\n'));
+      .replace('<!-- showcase -->',highlights.join('\n'));
     const nav=pages.map(([source,label])=>`<a href="${source==='index.html'?'/':source}"${label===tab?' aria-current="page"':''}>${label}</a>`).join('');
     const graph=[
       {'@type':'Organization','@id':site+'#nsec',name:'NSEC Tech',url:site,email},
@@ -82,6 +76,7 @@ ${tour?'<link rel="stylesheet" href="css/showroom.css"><script defer src="js/sho
 ${isNexus?'<script defer src="js/nexus.js"></script>':''}
 <link rel="stylesheet" href="css/motion.css">
 <script defer src="js/motion.js"></script>
+${home||tour?'<link rel="stylesheet" href="css/portal.css"><script defer src="js/portal.js"></script>':''}
 </head>
 <body id="inicio">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
