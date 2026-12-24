@@ -35,7 +35,7 @@ export async function studio(){
       }).join('')+'</nav>';
     const highlights=(home?catalog.slice(0,2):catalog.filter(item=>item.url!==file)).map(item=>{
       const safe=Object.fromEntries(Object.entries(item).map(([key,value])=>[key,escape(value)]));
-      return portal(safe,arrow,home?'h3':'h2');
+      return portal(safe,home?'':arrow,home?'h3':'h2');
     });
     const body=(await readFile(file,'utf8')).replaceAll('<!-- arrow -->',arrow)
       .replace('<!-- product-switch -->',switcher)
