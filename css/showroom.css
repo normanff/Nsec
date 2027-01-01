@@ -251,4 +251,4 @@
  .screen-card figcaption{display:grid;font-size:15px;margin-top:12px}
 }
 
-@media(max-width:780px){.showroom:before{background-image:url(../assets/previews/onda-840.webp)}}
+@media(max-width:780px){.showroom:not(.nexus):before{background-image:url(../assets/previews/onda-840.webp)}}

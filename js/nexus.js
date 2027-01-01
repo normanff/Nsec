@@ -200,7 +200,9 @@
     const {sin,cos,PI}=Math;
     const tau=2*PI;
     const dial=new Path2D('M-5 -15h12l-6 11h9L-5 15l4-12h-10Z');
-    const metal=['#4d505a','#f4efee','#565663','#191a21','#7b818a','#25262e','#88868c','#343840','#e9e3de','#353844'];
+    const metal=['#090a0d','#62646a','#242629','#090a0b','#353639','#121316','#404145','#1c1d20','#808184','#101114'];
+    // Scale the width of the 220 × 436 drawing to a 70.6 × 147 mm body.
+    const widthScale=(70.6/147)*(436/220);
     function gradient(c,colors,x=-110,y=-180,x2=110,y2=140){
       const g=c.createLinearGradient(x,y,x2,y2);
       colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));
@@ -267,8 +269,12 @@
       box(c,-101,-209,202,418,26,'#13141a','#87868e',1.4);
       box(c,-96,-205,192,410,24,'#0b0b10','#494951');
       for(let i=0;i<22;i++)box(c,-69+i*6.5,175,3.6,13,1,'#d59a5e');
-      box(c,-74,-190,145,78,12,'#24242e','#57585f');
-      lens(c,-44,-150,20);lens(c,3,-149,17);lens(c,45,-149,14);
+      for (const y of [-161,-108,-55]) {
+        box(c,-82,y-24,48,48,12,'#090a0e','#47484c');
+        lens(c,-58,y,19);
+      }
+      ring(c,-13,-161,7,'#9c9280',2);
+      glow(c,-13,-161,8,'#fff3cb');
       for(const side of [-1,1]){
         for(let k=-3;k<=3;k++)box(c,side*95-2,k*41,4,20,1,'#575765');
         for(const y of [-181,-100,110,181])c.drawImage(screw,side*97-6,y-6,12,12);
@@ -280,7 +286,7 @@
       box(c,-89,-97,178,241,13,gradient(c,['#2d2f35','#121218','#292a30']),'#42444b');
       for(let i=-81;i<88;i+=5)box(c,i,-89,1,225,0,'#ffffff08');
       const copper=gradient(c,['#623424','#f3b576','#804030','#b86842','#51251f'],-80,-35,90,105);
-      for(let i=0;i<18;i++)ring(c,0,23,40+i*2.3,copper,1.7);
+      for(let i=0;i<13;i++)ring(c,0,23,39+i*3.3,copper,2.3);
       ring(c,0,23,81,'#60616a',1.8);
       box(c,19,93,25,74,3,'#9e512c');
       for(let i=0;i<5;i++)box(c,22+4*i,99,1.4,63,0,'#f4b668');
@@ -349,39 +355,22 @@
       c.fillText('Li-ion',0,28);
       box(c,-54,-61,108,4,1,'#777783');
     },168,148);
-    // The milled carrier has an open center so the battery remains visible.
-    const carrier=texture(c=>{
-      const rim=gradient(c,metal);
-      box(c,-107,-215,214,430,32,null,rim,5);
-      box(c,-101,-209,202,418,27,null,'#7f838b',1.5);
-      for(const side of [-1,1]){
-        box(c,side*99-3,-120,6,240,2,'#41444d','#a7a9ac');
-        for(const y of [-166,-92,0,92,166])c.drawImage(screw,side*98-6,y-6,12,12);
-      }
-      for(const y of [-190,190]){
-        box(c,-96,y-9,192,18,6,rim,'#d7d7dc');
-        box(c,-50,y-6,100,12,4,'#131519');
-        for(let i=-7;i<=7;i++)box(c,i*6-1,y-4,2,8,1,'#636671');
-      }
-    });
-    const cover=texture(c=>{
-      box(c,-110,-218,220,436,34,gradient(c,['#e0efff20','#ffffff02','#b7dcef0e']),'#e7efffbf',1.5);
-      box(c,-107,-215,214,430,32,null,'#879aaa70');
-      box(c,-17,-211,34,3,1.5,'#040508','#88898c');
-      for(const side of [-1,1])for(let i=0;i<3;i++){
-        box(c,side*102-1,73+i*8,2,5,1,'#d7f4ffbd');
-      }
-    });
     const glass=texture(c=>{
-      box(c,-110,-218,220,436,34,gradient(c,['#9497a65a','#090b14bd','#090b14da','#40415180']),'#e4e2e9',1.4);
-      box(c,-104,-212,208,424,30,null,'#080a11',6);
-      box(c,-100,-208,200,416,26,null,'#fcfcff5a');
-      box(c,-24,-203,48,11,6,'#050609','#767681');
-      ring(c,16,-197,2,'#505873',2);
-      box(c,-32,196,64,3,2,'#dedee9');
-      for(let i=0;i<5;i++)box(c,60+i*4,-186-i*1.7,2.5,3+i*1.7,1,'#ffffffb5');
-      for(let i=0;i<3;i++)box(c,-75+i*7,-188,4,4,2,'#ffffffa8');
-      c.fillStyle='#f0edef';
+      box(c,-110,-218,220,436,32,gradient(c,metal),'#74767a',1);
+      box(c,-108,-216,216,432,30,'#020204','#121317');
+      box(c,-104,-212,208,424,26,gradient(c,['#14151b','#050608','#070809','#131418']),'#35363b',.7);
+      box(c,-18,-215,36,1.5,.75,'#34353a');
+      ring(c,0,-196,6,'#323338',1);
+      ring(c,0,-196,3.6,'#020204',4);
+      ring(c,0,-196,2,'#182130',2);
+      glow(c,-1,-197,1.6,'#9bbefa');
+      box(c,-32,199,64,3,1.5,'#dedee9');
+      for(let i=0;i<4;i++)box(c,53+i*4,-194-i*1.7,2.5,3+i*1.7,1,'#ffffffc4');
+      box(c,73,-199,13,7,2,null,'#ffffffc4');
+      box(c,75,-197,9,3,1,'#ffffffc4');
+      c.fillStyle='#e5e6e9';c.font='600 9px system-ui';c.textAlign='left';
+      c.fillText('NEXUS',-85,-192);
+      c.fillStyle='#ec283b';
       c.fill(new Path2D('M-13 -119v-25h6l14 15v-15h6v25H7l-14-15v15Z'));
       for(let i=0;i<64;i++){
         c.rotate(tau/64);
@@ -390,37 +379,30 @@
     });
     function drawImage(image){ctx.drawImage(image,-120,-225,240,450)}
     function resize(){
-      const ratio=Math.min(devicePixelRatio||1,mobile.matches?1.65:2);
+      const ratio=Math.min(2, Math.max(1.5, devicePixelRatio || 1));
       const w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
       if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h}
     }
     function paint({angle,travel,charge,phase,progress,burst}){
       const low=charge<25;
       const color=low?'#ff635d':'#42e7db';
-      // Cumulative gaps keep all seven modules aligned on reversal.
-      const lens=smooth(0,.28,travel);
-      const screen=smooth(.08,.43,travel);
-      const frameLift=smooth(.2,.55,travel);
-      const lift=smooth(.32,.69,travel);
-      const release=smooth(.35,.59,travel);
-      const pcb=smooth(.51,.89,travel);
-      const coilLift=smooth(.72,1,travel);
-      const coilGap=31*coilLift,boardGap=57*pcb,cellGap=29*lift;
-      const frameGap=33*frameLift,panelGap=32*screen,coverGap=34*lens;
-      const gaps=coilGap+boardGap+cellGap+frameGap+panelGap+coverGap;
-      const open=gaps/216;
-      const bottom=-8-gaps*.5;
-      const coilZ=bottom+1+coilGap;
-      const boardZ=coilZ+4+boardGap;
-      const cellZ=boardZ+7+cellGap;
-      const carrierZ=cellZ+1+frameGap;
-      const top=carrierZ+4+panelGap;
-      const coverZ=top+1+coverGap;
-      const roll=.047*sin(screen*PI)**2;
-      const c=cos(angle),s=sin(angle),tilt=.63-.145*open;
-      const zoom=canvas.width/650*(1+.11*(1-open)+burst*.028);
+      // Five coaxial assemblies: chassis, induction coil, PCB, cell and display.
+      const screen=smooth(0,.44,travel);
+      const lift=smooth(.16,.63,travel);
+      const pcb=smooth(.34,.84,travel);
+      const coilLift=smooth(.56,1,travel);
+      const gaps=54*coilLift+66*pcb+52*lift+78*screen;
+      const open=gaps/250;
+      // Centre the full stack, including the 8-unit base and 16-unit electronics.
+      const bottom=-4-gaps/2;
+      const coilZ=bottom+1+54*coilLift;
+      const boardZ=coilZ+4+66*pcb;
+      const cellZ=boardZ+7+52*lift;
+      const top=cellZ+4+78*screen;
+      const c=cos(angle),s=sin(angle),tilt=.76-.415*open;
+      const zoom=canvas.width/650*(1+.12*(1-open)+burst*.028);
       const cx=canvas.width/2,cy=canvas.height/2;
-      const flat=(z=0)=>ctx.setTransform(zoom*c,zoom*s*tilt,-zoom*s,zoom*c*tilt,cx,cy-z*zoom);
+      const flat=(z=0)=>ctx.setTransform(zoom*c*widthScale,zoom*s*tilt*widthScale,-zoom*s,zoom*c*tilt,cx,cy-z*zoom);
       const front=(z=0)=>ctx.setTransform(zoom,0,0,zoom,cx,cy-z*zoom);
       ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);
       front();
@@ -437,26 +419,27 @@
       // Machined rim with USB-C, speaker grille, antenna breaks and side buttons.
       flat(bottom);
       const edge=gradient(ctx,metal,-110*c-105*s,110*s-105*c,110*c+105*s,-110*s+105*c);
-      for(let j=14;j>=0;j-=2){
+      for(let j=8;j>=0;j-=1){
         flat(bottom-j);
-        box(ctx,-110,-218,220,436,34,edge,j===14?'#898a92':null);
+        box(ctx,-110,-218,220,436,34,edge,j===8?'#898a92':null);
       }
+      const rimCenter = bottom + 8*(1-screen);
       if(c>.02){
-        ctx.setTransform(zoom*c,zoom*s*tilt,0,zoom,cx-s*218*zoom,cy+(c*218*tilt-bottom)*zoom);
-        box(ctx,-19,3,38,9,4,'#08080e','#b9baca');
-        box(ctx,-13,7,26,2,1,'#787887');
+        ctx.setTransform(zoom*c*widthScale,zoom*s*tilt*widthScale,0,zoom,cx-s*218*zoom,cy+(c*218*tilt-rimCenter)*zoom);
+        box(ctx,-15,1,30,6,3,'#08080e','#b9baca');
+        box(ctx,-10,3.5,20,1,0.5,'#787887');
         for(const side of [-1,1]){
-          for(let i=0;i<6;i++)box(ctx,(34+i*7)*side-2,5,4,5,2,'#0d0e12');
-          box(ctx,side*73,0,2,14,0,'#171820');
+          for(let i=0;i<6;i++)box(ctx,(34+i*7)*side-2,2,4,4,2,'#0d0e12');
+          box(ctx,side*73,0,2,8,0,'#171820');
         }
       }
       if(Math.abs(s)>.02){
         const side=Math.sign(s);
-        ctx.setTransform(-zoom*s,zoom*c*tilt,0,zoom,cx+side*c*110*zoom,cy+(Math.abs(s)*110*tilt-bottom)*zoom);
-        for(const y of [-152,153])box(ctx,y,0,3,14,0,'#171820');
-        for(const [y,len] of side>0?[[-126,65],[-43,33]]:[[-68,55]]){
-          box(ctx,y,3,len,9,3,'#070910','#a7a8b1');
-          box(ctx,y+2,4,len-4,6,2,gradient(ctx,['#eee','#484952','#a6a7b2'],y,4,y+len,9));
+        ctx.setTransform(-zoom*s,zoom*c*tilt,0,zoom,cx+side*c*110*widthScale*zoom,cy+(Math.abs(s)*110*widthScale*tilt-rimCenter)*zoom);
+        for(const y of [-152,153])box(ctx,y,0,3,8,0,'#171820');
+        for(const [y,len] of side>0?[[-126,65],[-43,33]]:[]){
+          box(ctx,y,1,len,6,3,'#070910','#a7a8b1');
+          box(ctx,y+2,2,len-4,4,2,gradient(ctx,['#eee','#484952','#a6a7b2'],y,4,y+len,9));
         }
       }
       if(screen>0)drawInternals();
@@ -467,12 +450,14 @@
         if(pcb>0){
           front();
           for(const [x,y] of mounts){
-            const px=c*x-s*y,py=(s*x+c*y)*tilt;
+            const px=c*x*widthScale-s*y,py=(s*x*widthScale+c*y)*tilt;
             ctx.fillStyle=color+'91';
             for(let z=bottom;z<boardZ;z+=8)ctx.fillRect(px,py-z,1.3,3);
             glow(ctx,px,py-bottom-(boardZ-bottom)*((phase*.75+(x+y)*.1+40)%1),9,color);
           }
         }
+        flat(coilZ-3);
+        box(ctx,-89,-97,178,241,13,'#08090c','#515155');
         flat(coilZ);drawImage(coil);
         flat(boardZ-4);
         box(ctx,-103,-209,206,418,29,'#272832',color,1.3);
@@ -491,15 +476,7 @@
         }
         box(ctx,-80,-19,160,141,7,'rgba(0,0,0,'+(.7-.47*lift)+')');
         for(const [x,y] of mounts){
-          front(boardZ);
-          const px=c*x-s*y,py=(s*x+c*y)*tilt,h=release*20;
-          if(h>1){
-            ctx.fillStyle='#8b8a92';ctx.fillRect(px-1.65,py-h,3.3,h);
-            ctx.fillStyle='#24252a';
-            for(let k=1;k<h;k+=3)ctx.fillRect(px-2,py-k,4,1);
-          }
-          flat(boardZ+h);ctx.translate(x,y);ctx.rotate(release*tau*1.5);
-          ctx.drawImage(screw,-7,-7,14,14);
+          ctx.drawImage(screw,x-6,y-6,12,12);
         }
         // Battery side wall, foil pack and the folded flat flex connector.
         flat(cellZ-6);box(ctx,-80,-19,160,140,7,'#090a0e','#85828c');
@@ -517,18 +494,10 @@
         box(ctx,27,-36,26,23,2,'#bd692d','#e19d5b');
         for(let i=0;i<6;i++)box(ctx,29+i*4,-35,1.4,21,0,'#ffe29a');
         box(ctx,25,-42,30,8,1,'#201914','#dca065');
-        flat(carrierZ);drawImage(carrier);
       }
-      // The display tilts briefly during release and darkens as it seals.
-      function panel(offset){
-        ctx.setTransform(zoom*c,zoom*s*tilt,-zoom*s*cos(roll),
-          zoom*(c*tilt*cos(roll)+Math.sqrt(1-tilt*tilt)*sin(roll)),cx,cy-(top-offset)*zoom);
-      }
-      ctx.globalAlpha=1-.86*screen;
-      panel(4);box(ctx,-110,-218,220,436,34,'#080911',color,1.8);
-      panel(2);box(ctx,-110,-218,220,436,34,'#25252f','#c2c0c6');
-      ctx.globalAlpha=1;
-      panel(0);
+      flat(top-3);
+      box(ctx,-110,-218,220,436,32,'#090a0c','#414245');
+      flat(top);
       drawImage(glass);
       glow(ctx,0,0,108,color+'55');
       ring(ctx,0,0,71,'#ffffff2f',7);
@@ -540,9 +509,9 @@
       ctx.fillText(charge+'%',0,0);
       for(let j=-17;j<=17;j++){
         const length=4+Math.abs(cos(j*.66+phase*4)*sin(phase*3+j*.12))*30;
-        ctx.fillStyle=color;ctx.fillRect(4*j,145-length*.5,2.4,length);
+        ctx.fillStyle=color;ctx.fillRect(4*j-1.2,145-length*.5,2.4,length);
       }
-      flat(coverZ);drawImage(cover);
+      flat(top);
       const reflection=115*sin(angle+.5)+140*screen-180;
       box(ctx,-104,-211,208,422,30,gradient(ctx,['#ffffff00','#ffffff04','#ffffff20','#ffffff07','#ffffff00'],0,reflection-115,85,reflection+60));
       if(burst>0){
