@@ -84,7 +84,6 @@ ${home||tour?'<link rel="stylesheet" href="css/portal.css"><script defer src="js
 ${brand}
 <button id="menu" type="button" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
 <nav aria-label="Principal" id="nav">${nav}</nav>
-<a href="#contato" class="talk">Fale conosco</a>
 </div></header>
 <main id="conteudo">${body}</main>
 <footer id="contato"><div class="wrap">

@@ -3,6 +3,27 @@
   const menu = document.querySelector('#menu');
   const nav = document.querySelector('#nav');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const head = nav.closest('.head');
+  for (const link of nav.querySelectorAll('a')) {
+    const label = link.textContent;
+    link.setAttribute('aria-label', label);
+    link.replaceChildren(...Array.from(label, (letter, index) => {
+      const span = document.createElement('span');
+      span.setAttribute('aria-hidden', 'true');
+      span.style.setProperty('--letter', index);
+      span.textContent = letter;
+      return span;
+    }));
+  }
+  let beamFrame;
+  head.addEventListener('pointermove', event => {
+    if (motion.matches || event.pointerType !== 'mouse') return;
+    cancelAnimationFrame(beamFrame);
+    beamFrame = requestAnimationFrame(() => {
+      const bounds = head.getBoundingClientRect();
+      head.style.setProperty('--beam', (event.clientX - bounds.left) + 'px');
+    });
+  });
   function toggle(open) {
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');

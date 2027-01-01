@@ -64,7 +64,7 @@
   window.addEventListener('blur',clearLight);
 
   // Magnetism moves the surface a few pixels, keeping the hit target stable.
-  const buttons=document.querySelectorAll('.primary:not(:disabled),.talk,.button,.top,.guide-nav a,.gallery-picker button');
+  const buttons=document.querySelectorAll('.primary:not(:disabled),.button,.top,.guide-nav a,.gallery-picker button');
   for(const el of buttons){
     let frame=0;
     function reset(){

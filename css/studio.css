@@ -10,23 +10,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff9c9e;outline-offset:5p
 .skip{position:absolute;top:-120px;left:10px;z-index:5;padding:12px;background:#111}
 .skip:focus{top:10px}
 .wrap{max-width:1536px;width:calc(100% - var(--margin) * 2);margin-inline:auto}
-.bar{position:relative;z-index:3;border-bottom:1px solid var(--line);background:#09090b}
 .head,.base,.row,.contact,.cover-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.head{height:clamp(78px,6.4vw,105px)}
 .logo{display:inline-flex;align-items:center;font-size:clamp(22px,1.9vw,30px);font-weight:760;letter-spacing:-.055em;line-height:1}
 .logo span{font-weight:440;margin-left:.19em}
 .logo img{margin-right:.42em;width:1.54em;height:auto;transition:transform .25s}
 .logo:hover img{transform:skew(-8deg)}
 nav{display:flex;gap:clamp(24px,3vw,60px);align-items:center;font-size:15px;color:#bdbcbf;font-weight:500}
-.head nav{position:absolute;left:50%;transform:translateX(-50%)}
 nav a{display:block;position:relative;padding-block:12px;transition:color .2s}
 nav a:hover,nav a[aria-current]{color:#fff}
-.head nav a::after{content:"";position:absolute;bottom:3px;height:2px;left:0;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .27s}
-.head nav a:hover:after,.head nav [aria-current]:after{transform:scaleX(1)}
-.talk,.primary,.line-link,.scroll,.contact a{display:inline-flex;align-items:center}
-.talk,.primary{gap:23px;border-radius:var(--control-radius);font-size:15px;letter-spacing:-.02em;font-weight:560;transition:background .25s,transform .25s,border .25s}
-.talk{border:1px solid #ffffff52;padding:10px 18px;gap:17px}
-.talk:hover{border-color:#fff;background:#1a1a1c}
+.primary,.line-link,.scroll,.contact a{display:inline-flex;align-items:center}
+.primary{gap:23px;border-radius:var(--control-radius);font-size:15px;letter-spacing:-.02em;font-weight:560;transition:background .25s,transform .25s,border .25s}
 #menu{display:none}
 .cover{position:relative;isolation:isolate;border-bottom:1px solid var(--line);overflow:hidden}
 .cover-inner{min-height:clamp(620px,calc(92svh - 90px),960px);display:flex;flex-direction:column;justify-content:center;position:relative;padding:80px 0 115px;pointer-events:none}
@@ -87,15 +80,10 @@ footer{background:#121214;border-top:1px solid var(--line)}
 @media(min-width:781px){.drawing{mask-image:linear-gradient(to right,transparent 32%,black 55%)}}
 @media(max-width:780px){
   :root{--margin:max(21px,5.5vw)}
-  .head{gap:15px;height:auto;min-height:72px;flex-wrap:wrap}
-  .head nav{position:static;transform:none;order:4;width:100%;padding-bottom:12px}
-  .head .talk{font-size:14px;gap:7px;padding:7px 11px;margin-left:auto}
   .js #menu{order:3;display:grid;width:40px;height:44px;align-content:center;gap:6px;justify-items:center;margin-right:-8px}
   #menu i{height:1.5px;background:white;width:23px;transition:transform .3s}
   #menu[aria-expanded=true] i:first-child{transform:translateY(3.75px) rotate(45deg)}
   #menu[aria-expanded=true] i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
-  .js .head nav{display:none;position:absolute;inset:100% 0 auto;padding:14px var(--margin) 26px;background:#101012;border-bottom:1px solid var(--line)}
-  .js .head nav.open{display:grid;gap:6px;justify-items:start;animation:arrive .28s}
   .cover-inner{min-height:auto;padding:56px 0 clamp(315px,72vw,455px)}
   .drawing{top:auto;height:clamp(335px,79vw,490px);background:radial-gradient(ellipse 60% 55% at 65% 53%,#32080c88,transparent)}
   .drawing img{width:172%;left:-68%}
@@ -111,15 +99,124 @@ footer{background:#121214;border-top:1px solid var(--line)}
   .base nav{width:100%;order:3;gap:8px 22px;flex-wrap:wrap;font-size:14px}
 }
 @media(max-width:420px){
-  .head{gap:9px}
   .head .logo{font-size:19px}
-  .head .talk{font-size:13px;padding:6px 9px}
 }
 @media(max-width:370px){
   .head .logo{font-size:17px}
-  .head .talk{font-size:12px;padding:8px}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Navegação flutuante do estúdio */
+html { scroll-padding-top: 108px }
+.skip:focus { z-index: 51 }
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 14px 0 8px;
+  pointer-events: none;
+}
+.head {
+  pointer-events: auto;
+  position: relative;
+  isolation: isolate;
+  width: min(940px, 95%);
+  min-height: 76px;
+  padding: 0 clamp(24px, 3vw, 38px);
+  border: 2px solid transparent;
+  border-radius: 48px;
+  background: linear-gradient(105deg,#170b0ff5,#0c0b0ef5 55%,#190b10f5) padding-box,
+              linear-gradient(110deg,#ff162b,#40232b 37%,#332128 65%,#ed1429) border-box;
+  box-shadow: 0 10px 34px #0006, 0 0 28px #ef0c2314;
+}
+.head .logo { font-size: 23px; font-weight: 850; letter-spacing: -.045em }
+.head .logo span { font-weight: inherit }
+.head .logo img { width: 1.32em }
+#nav { gap: clamp(26px,4vw,48px); font-size: 18px; font-weight: 610 }
+#nav a { line-height: 1.35; perspective: 160px }
+#nav [aria-current] { font-weight: 760 }
+#nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 6px;
+  height: 3px;
+  background: #ff283c;
+  border-radius: 4px;
+  transform: translateX(-50%) scaleX(0);
+}
+#nav [aria-current]::after { transform: translateX(-50%) scaleX(2) }
+#nav a:is(:hover,:focus-visible)::after { transform: translateX(-50%) scaleX(6) }
+#nav span { display: inline-block }
+@media(max-width:780px) {
+  html { scroll-padding-top: 88px }
+  .bar { padding: 10px 0 6px }
+  .head { min-height: 62px; padding: 6px 22px; gap: 0; flex-wrap: wrap; border-radius: 32px }
+  .head .logo { font-size: 20px }
+  #nav { width: 100%; justify-content: space-between; gap: 8px; font-size: 16px }
+  .js #nav {
+    display: none;
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto;
+    background: #110e12;
+    border: 1px solid #a51e30;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px #0009;
+    padding: 12px 24px;
+    max-height: calc(100dvh - 100px);
+    overflow: auto;
+  }
+  .js #nav.open { display: grid; grid-template-columns: 1fr; gap: 0 }
+  .js #nav a { text-align: center; padding: 15px 0; font-size: 18px }
+  .js #nav a + a { border-top: 1px solid #ffffff15 }
+  .js #nav a::after { bottom: 8px }
+  .js #menu i { transition: transform .42s cubic-bezier(.3,1.8,.35,1) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .head { animation: dock-in .85s cubic-bezier(.2,.92,.24,1.22) }
+  .head::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(150px 80px at var(--beam,75%) 100%,#fe163442,transparent);
+    opacity: 0;
+    transition: opacity .35s;
+  }
+  .head:hover::before { opacity: 1 }
+  .head .logo:is(:hover,:focus-visible) img { animation: spin-mark .75s ease-in-out }
+  #nav a::after { transition: transform .46s cubic-bezier(.2,1.9,.28,1); box-shadow: 0 0 9px #ff193c }
+  #nav a:is(:hover,:focus-visible) span {
+    animation: flip-letter .62s cubic-bezier(.22,.78,.22,1) backwards;
+    animation-delay: calc(var(--letter) * 32ms);
+  }
+  #nav a { animation: fan-link .62s cubic-bezier(.2,.85,.24,1.22) backwards }
+  #nav a:nth-child(2) { animation-delay: 85ms }
+  #nav a:nth-child(3) { animation-delay: 170ms }
+  #nav.open { transform-origin: top right; animation: unfold-nav .48s cubic-bezier(.2,.9,.32,1.16) }
+}
+@keyframes dock-in {
+  from { transform: translateY(-90%) scaleX(.52) rotate(-4deg); opacity: 0 }
+  65% { transform: translateY(5px) scaleX(1.035) }
+}
+@keyframes fan-link {
+  from { transform: translateY(-20px) rotateX(85deg); opacity: 0 }
+}
+@keyframes unfold-nav {
+  from { transform: scale(.32,.1) rotate(-7deg); opacity: 0 }
+}
+@keyframes flip-letter {
+  35% { transform: translateY(-9px) rotateX(150deg); color: #ff4050 }
+  75% { transform: translateY(3px) rotateX(345deg); color: #ff929a }
+  to { transform: rotateX(360deg) }
+}
+@keyframes spin-mark {
+  50% { transform: perspective(120px) rotateY(210deg) scale(1.45); filter: drop-shadow(0 0 7px #ff142e) }
+  to { transform: perspective(120px) rotateY(360deg) }
 }
