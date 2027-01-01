@@ -3,6 +3,38 @@
   const menu = document.querySelector('#menu');
   const nav = document.querySelector('#nav');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Track only product images, including changes made by the slide viewer.
+  const previews = document.querySelectorAll(
+    '.glass > img, #screen, .screen-card img, .zoom-port img, .reel img'
+  );
+  const visibleLoaders = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('shimmer', entry.isIntersecting && entry.target.classList.contains('is-loading'));
+        }
+      })
+    : null;
+  function syncPreview(image) {
+    const pending = image.hasAttribute('src') && !image.complete;
+    image.classList.toggle('is-loading', pending);
+    if (pending) {
+      image.parentElement.setAttribute('aria-busy', 'true');
+      visibleLoaders?.observe(image);
+    } else {
+      image.parentElement.removeAttribute('aria-busy');
+      visibleLoaders?.unobserve(image);
+      image.classList.remove('shimmer');
+    }
+  }
+  const sourceChanges = new MutationObserver(records => {
+    for (const {target} of records) syncPreview(target);
+  });
+  for (const image of previews) {
+    image.addEventListener('load', () => syncPreview(image));
+    image.addEventListener('error', () => syncPreview(image));
+    sourceChanges.observe(image, {attributes: true, attributeFilter: ['src', 'srcset']});
+    syncPreview(image);
+  }
   const head = nav.closest('.head');
   for (const link of nav.querySelectorAll('a')) {
     const label = link.textContent;

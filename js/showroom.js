@@ -49,7 +49,7 @@
  }
  reduced.addEventListener('change',clearTransition);
  function show(i){
-   const old=screen.src;
+   const old=screen.currentSrc || screen.src;
    const direction=i<selected?-1:1;
    selected=(i+slides.length)%slides.length;
    const slide=slides[selected];
@@ -57,11 +57,15 @@
    slide.setAttribute('aria-current','true');
    const name=slide.dataset.title;
    if(caption)caption.textContent=slide.dataset.caption;
-   screen.src=link.href=slide.href;
+   if (link.href !== slide.href) {
+     screen.src = slide.href;
+     screen.removeAttribute('srcset');
+     link.href = slide.href;
+   }
    screen.alt=slide.dataset.alt;
    link.setAttribute('aria-label','Ampliar '+name);
    clearTransition();
-   if(link.animate && !reduced.matches && !dialog.open && old!==screen.src) {
+   if(link.animate && !reduced.matches && !dialog.open && old!==screen.src && !screen.srcset) {
      if(circuits){scanScreen(old,direction);return}
      const panes=compact.matches?5:8;
      for(let j=0;j<panes;j++){

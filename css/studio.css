@@ -116,6 +116,7 @@ html { scroll-padding-top: 108px }
   position: sticky;
   top: 0;
   z-index: 50;
+  overflow-x: clip;
   padding: 14px 0 8px;
   pointer-events: none;
 }
@@ -219,4 +220,26 @@ html { scroll-padding-top: 108px }
 @keyframes spin-mark {
   50% { transform: perspective(120px) rotateY(210deg) scale(1.45); filter: drop-shadow(0 0 7px #ff142e) }
   to { transform: perspective(120px) rotateY(360deg) }
+}
+
+/* Estrutura da captura durante a transferência. */
+body img.is-loading {
+  background-color: #151519;
+  background-image:
+    linear-gradient(105deg, transparent 40%, #ffffff0d 50%, transparent 60%),
+    linear-gradient(#44232a 0 0),
+    repeating-linear-gradient(#2b2b32 0 8%, transparent 8% 20%),
+    linear-gradient(#26262d 0 0),
+    linear-gradient(#25252c 0 0),
+    linear-gradient(#212126 0 0);
+  background-size: 250% 100%, 14% 6%, 14% 51%, 38% 8%, 70% 50%, 70% 10%;
+  background-position: 100% 0, 4% 12%, 4% 52%, 39% 12%, 81% 48%, 81% 90%;
+  background-repeat: no-repeat;
+  color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body img.is-loading.shimmer { animation: preview-shimmer 1.65s ease-in-out infinite }
+  @keyframes preview-shimmer {
+    to { background-position: 0 0, 4% 12%, 4% 52%, 39% 12%, 81% 48%, 81% 90% }
+  }
 }

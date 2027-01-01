@@ -25,12 +25,13 @@ export function portal({icon,image,name,stage,description,url,platform,alt,desig
   const title=name.replace(' OMNISYSTEM','');
   const bounds=crops.map(([x,y,w,h])=>`style="--x:${x};--y:${y};--w:${w};--h:${h}"`);
   const wells=bounds.map(box=>`<span class="well" ${box}></span>`).join('');
-  const layers=bounds.map(box=>`<span class="slice" ${box}><img src="${image}" alt="" loading="lazy" decoding="async"></span>`).join('');
+  const preview = design === 'nexus' ? ' srcset="assets/previews/painel.webp"' : '';
+  const layers=bounds.map(box=>`<span class="slice" ${box}><img src="${image}"${preview} alt="" loading="lazy" decoding="async"></span>`).join('');
   return `<a class="portal" data-design="${design||'unio'}" href="${url}" aria-label="Conhecer ${name}">
     <div class="portal-art">
       <svg class="paths" viewBox="0 0 800 500" aria-hidden="true">${design==='nexus'?circuit():orbit()}</svg>
       <div class="projection">
-        <div class="glass"><img src="${image}" alt="${alt}" loading="lazy" decoding="async">${wells}</div>
+        <div class="glass"><img src="${image}"${preview} alt="${alt}" loading="lazy" decoding="async">${wells}</div>
         ${layers}
       </div>
       <span class="glints" aria-hidden="true"></span>

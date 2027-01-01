@@ -1,7 +1,7 @@
 import {guide} from './neural.mjs';
 import {showroom,nexus} from './showroom.mjs';
 import {studio} from './studio.mjs';
-import { mkdir, copyFile, rm, readFile, writeFile, readdir } from 'node:fs/promises';
+import { cp, mkdir, copyFile, rm, readFile, writeFile, readdir } from 'node:fs/promises';
 
 import { fileURLToPath } from 'node:url';
 
@@ -30,6 +30,7 @@ for (const file of ['manual-instalacao.html', 'privacidade.html', 'termos.html',
 
 const entries = JSON.parse(await readFile(path.join(root, 'scripts/worlds.json'), 'utf8'));
 if (entries.length !== 7) throw new Error('A trilha precisa conter os sete mundos.');
+await cp('assets/previews','dist/assets/previews',{recursive:true});
 await studio();
 await writeFile('dist/produtos.html',showroom(await readFile('dist/produtos.html','utf8'),entries));
 await writeFile('dist/nsec-nexus.html',showroom(await readFile('dist/nsec-nexus.html','utf8'),entries,true));

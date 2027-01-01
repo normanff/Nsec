@@ -19,9 +19,10 @@ export function showroom(html, chapters, isNexus=false){
   const tour = isNexus ? nexus : [3,0,2,4,1,5].map(index=>unio[index]);
   const screens=tour.map(([asset,title,detail,description],i)=>{
     const src=isNexus?'assets/nexus-'+asset+'.png':'assets/'+asset+'.webp';
+    const thumbnail = 'assets/previews/' + (isNexus ? 'nexus-' : '') + asset + '.webp';
     const caption=isNexus?'v'+detail+' · '+description:'';
     const label=isNexus?title+'. '+description:detail;
-    return `<a href="${src}" ${i===0?'aria-current="true"':''} data-title="${title}" data-caption="${caption}" data-alt="${label}"><img src="${src}" alt=""><span><small>0${i+1}</small>${title}</span></a>`;
+    return `<a href="${src}" ${i===0?'aria-current="true"':''} data-title="${title}" data-caption="${caption}" data-alt="${label}"><img src="${thumbnail}" alt="" loading="lazy" decoding="async" width="200" height="125"><span><small>0${i+1}</small>${title}</span></a>`;
   });
   return html.replace('<!-- slides -->',screens.join(''))
     .replace('<!-- unio-gallery -->',()=>unio.map(([asset,name,alt,description])=>
