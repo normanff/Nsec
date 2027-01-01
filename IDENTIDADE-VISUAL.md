@@ -1,20 +1,12 @@
-# NSEC Tech
+# Identidade visual da NSEC Tech
 
-A marca do estúdio usa o monograma em `assets/nsec.svg`, preto carbono #09090b, vermelho #ff3c41 e branco #f6f5f2. A Inter é combinada com Instrument Serif itálica, ambas locais e acompanhadas das licenças. O símbolo U identifica apenas o produto.
+O menu flutuante e o rodapé institucional usam o [monograma da NSEC Tech](assets/nsec.svg). A paleta combina preto carbono `#09090B`, vermelho `#FF3C41` e branco `#F6F5F2`.
 
-Os botões seguem um formato retangular com cantos de 6 px. A variável `--control-radius` em `css/edition.css` define esse padrão para as oito páginas.
+A Inter é a fonte principal. A Instrument Serif em itálico destaca trechos dos títulos. As duas fontes e suas licenças ficam em `assets/`.
 
-# UNIO Code · Obsidian Red
+## Produtos
 
-O símbolo U do aplicativo aparece no cabeçalho, no rodapé, no manual e no ícone da aba. Use o arquivo vetorial `assets/favicon.svg` para preservar a forma e a cor do original.
+- [UNIO Code](assets/favicon.svg) usa o símbolo U vermelho.
+- [NSEC Nexus](assets/nexus-icon.png) usa o ícone do chip preto e vermelho.
 
-| Uso | Cor |
-| --- | --- |
-| Fundo | `#030304` |
-| Superfícies | `#151518` |
-| Destaque | `#FF5B55` |
-| Texto principal | `#F6F3F4` |
-
-O menu e os painéis usam vidro fosco sobre o fundo carbono. O texto dos botões de destaque usa `#17080B`. O fundo do editor usa `#0B0B0E`.
-
-A fotografia enviada para o site foi otimizada em WebP. Na abertura, o texto ocupa a área escura ao lado do notebook. Em telas estreitas, a foto aparece acima do título. A galeria contém seis capturas da ferramenta e permite ampliar as imagens em um visualizador na própria página. O movimento acompanha a preferência de acessibilidade do visitante.
+As galerias usam miniaturas WebP em `assets/previews/` e abrem as capturas originais em `assets/`. Ao substituir uma captura, atualize a miniatura e confira os recortes dos destaques em [portal.mjs](scripts/portal.mjs).
