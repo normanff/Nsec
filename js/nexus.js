@@ -12,7 +12,7 @@
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const mobile=matchMedia('(max-width:760px), (pointer:coarse)');
   const render=ctx && ctx.roundRect ? phoneRenderer(canvas,ctx) : null;
-  let angle=.87, target=angle, parted=true, drag=null;
+  let angle=Math.PI/4, target=angle, parted=true, drag=null;
   let visible=false, frame=0, previous=0, until=0, scan=null, task;
   let phase=0, first=true, spin=null;
 
@@ -391,16 +391,21 @@
       const lift=smooth(.16,.63,travel);
       const pcb=smooth(.34,.84,travel);
       const coilLift=smooth(.56,1,travel);
-      const gaps=54*coilLift+66*pcb+52*lift+78*screen;
+      const coilGap=53*coilLift, boardGap=60*pcb;
+      const cellGap=52*lift, displayGap=103*screen;
+      const gaps=coilGap+boardGap+cellGap+displayGap;
       const open=gaps/250;
       // Centre the full stack, including the 8-unit base and 16-unit electronics.
       const bottom=-4-gaps/2;
-      const coilZ=bottom+1+54*coilLift;
-      const boardZ=coilZ+4+66*pcb;
-      const cellZ=boardZ+7+52*lift;
-      const top=cellZ+4+78*screen;
-      const c=cos(angle),s=sin(angle),tilt=.76-.415*open;
-      const zoom=canvas.width/650*(1+.12*(1-open)+burst*.028);
+      const coilZ=bottom+1+coilGap;
+      const boardZ=coilZ+4+boardGap;
+      const cellZ=boardZ+7+cellGap;
+      const top=cellZ+4+displayGap;
+      // At 45 degrees both axes have the same foreshortening.
+      const c=cos(angle),s=sin(angle),tilt=.91-.51*open;
+      const bodyHeight = Math.hypot(436, 220*widthScale)*tilt;
+      const fit = 500/(bodyHeight+gaps+24);
+      const zoom=canvas.width/650*Math.min(fit, 1.08)*(1+burst*.018);
       const cx=canvas.width/2,cy=canvas.height/2;
       const flat=(z=0)=>ctx.setTransform(zoom*c*widthScale,zoom*s*tilt*widthScale,-zoom*s,zoom*c*tilt,cx,cy-z*zoom);
       const front=(z=0)=>ctx.setTransform(zoom,0,0,zoom,cx,cy-z*zoom);
