@@ -126,7 +126,7 @@ function renderBag() {
   list.replaceChildren();
   let units = 0;
   let subtotal = 0;
-  const message = ["Olá! Montei esta sacola no Catálogo Bruno:", ""];
+  const message = ["Olá! Montei esta sacola no catálogo da EBruno Cosméticos:", ""];
   for (const [id, qty] of bag) {
     const product = products.get(id);
     units += qty;
